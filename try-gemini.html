@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 바로 열기 시험</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:20px;max-width:560px}a{display:block;margin:14px 0;padding:14px 16px;border:2px solid #2563eb;border-radius:12px;color:#2563eb;font-weight:600;text-decoration:none}p{color:#475569}</style></head>
+<body><h2>Gemini 바로 열기 시험</h2>
+<p>아래 네 개를 하나씩 눌러 보고, 번호마다 어떻게 됐는지 알려 주세요. (Gemini 가 열렸는지 / 입력창에 "Count me in" 질문 글이 들어갔는지 / 아무 일도 없었는지)</p>
+<div id="links"></div>
+<script>
+var text = '영어 표현 "Count me in. What time?" 에서 count 의 원래 뜻을 한국어로 짧게 설명해 주세요.';
+var q = encodeURIComponent(text), pkg = "com.google.android.apps.bard";
+var L = [
+  ["1번: 앱으로 글 바로 보내기", "intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=" + pkg + ";S.android.intent.extra.TEXT=" + q + ";end"],
+  ["2번: 주소에 질문 넣기 (q)", "https://gemini.google.com/app?q=" + q],
+  ["3번: 주소에 질문 넣기 (prompt)", "https://gemini.google.com/app?prompt=" + q],
+  ["4번: 앱에서 주소 열기", "intent://gemini.google.com/app?q=" + q + "#Intent;scheme=https;package=" + pkg + ";end"]
+];
+document.getElementById("links").innerHTML = L.map(function (x) { return '<a href="' + x[1].replace(/"/g, "&quot;") + '">' + x[0] + "</a>"; }).join("");
+</script></body></html>
