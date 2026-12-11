@@ -1,9 +1,11 @@
-// 레슨 페이지 렌더러. 데이터는 lessons/data.js (tools/lesson.py build 가 생성), 복습 일정은 lessons/chunks.js (tools/srs.py 가 생성).
+// 레슨 페이지 렌더러.
+// 레슨 데이터는 레슨마다 YYYY-MM/<id>.js, 레슨 목록은 manifest.js (lessons/manifest.py 가 html 을 훑어 생성),
+// 복습 일정은 chunks.js (tools/srs.py 가 생성). index.html 은 고정 파일이고 목록은 manifest.js 에서 읽는다.
 (function () {
   "use strict";
-  var LESSONS = window.LESSONS || [], SCHEMAS = window.SCHEMAS || {}, CHUNKS = window.CHUNKS || [];
+  var LESSONS = window.LESSONS = window.LESSONS || {}, MANIFEST = window.MANIFEST || [], CHUNKS = window.CHUNKS || [];
   var app = document.getElementById("app");
-  var page = document.body.dataset.page, pageId = document.body.dataset.id;
+  var page = document.body.dataset.page, pageId = document.body.dataset.id, base = document.body.dataset.base || "";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -57,7 +59,7 @@
     return '<div class="scene emoji" style="background:' + esc(bg) + '"><span class="em">' + sc.emoji.map(esc).join(" ") + "</span>" +
       (sc.caption ? '<span class="cap">' + esc(sc.caption) + "</span>" : "") + "</div>";
   }
-  function schema(name) { return SCHEMAS[name] ? SCHEMAS[name].svg : ""; }
+  function schema(name) { var S = window.SCHEMAS || {}; return S[name] ? S[name].svg : ""; }
 
   // ---- 조각 ----
   function orderRow(label, toks) {
@@ -106,15 +108,33 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   // 복습 = 표현 은행에서 복습일이 된 표현(대화에서 얻은 표현 + 레슨 표현). 레슨 표현(ref)은 그 레슨의 장면 그림을 쓴다
   var byRef = {};
-  LESSONS.forEach(function (L) { L.items.forEach(function (it) { byRef[it.ref] = { it: it, L: L }; }); });
+  MANIFEST.forEach(function (m) { m.refs.forEach(function (r) { byRef[r] = m; }); });
   function dueChunks(ymd) { return CHUNKS.filter(function (c) { return c.next <= ymd; }); }
+  // 장면 그림은 그 레슨의 데이터 파일에 있으므로, 필요한 레슨만 그때 불러온다
+  function loadLessons(ids, done) {
+    var left = ids.filter(function (id, i) { return !LESSONS[id] && ids.indexOf(id) === i; }), n = left.length;
+    if (!n) return done();
+    left.forEach(function (id) {
+      var m = MANIFEST.find(function (x) { return x.id === id; }), sc = document.createElement("script");
+      sc.src = base + m.path.replace(/\.html$/, ".js");
+      sc.onload = sc.onerror = function () { if (!--n) done(); };
+      document.head.appendChild(sc);
+    });
+  }
   function reviewCards(chunks) {
     var cards = chunks.map(function (c) {
-      var hit = c.ref && byRef[c.ref];
-      return recallCard({ scene: hit && hit.it.scene, situation: c.situation, en: c.en }, hit ? hit.L.date + " · " + hit.L.title : "대화에서 얻은 표현");
+      var m = c.ref && byRef[c.ref], L = m && LESSONS[m.id];
+      var it = L && L.items.find(function (x) { return x.ref === c.ref; });
+      return recallCard({ scene: it && it.scene, situation: c.situation, en: c.en }, m ? m.date + " · " + m.title : "대화에서 얻은 표현");
     });
     return cards.length ? '<div class="grid recall">' + shuffle(cards).join("") + "</div>"
       : '<p class="empty">오늘 복습할 표현이 없어요.</p>';
+  }
+  function fillReview(chunks) {
+    var box = document.getElementById("review");
+    if (!box) return;
+    loadLessons(chunks.filter(function (c) { return c.ref && byRef[c.ref]; }).map(function (c) { return byRef[c.ref].id; }),
+      function () { box.innerHTML = reviewCards(chunks); });
   }
   function toolbar() {
     return '<div class="toolbar"><button id="t-ko">한국어 뜻 모두 보기</button><button id="t-all">정답 모두 보기</button></div>';
@@ -122,13 +142,13 @@
 
   // ---- 페이지 ----
   function renderLesson(L) {
-    var idx = LESSONS.indexOf(L), n = 0;
-    var h = '<div class="top"><a href="index.html">← 레슨 모음</a>' + toolbar() + "</div>" +
-      '<div class="lead">' + esc(L.date) + " · 레슨 " + (idx + 1) + "</div><h1>" + esc(L.title) + '</h1>' + para(L.intro, "lead");
+    var idx = MANIFEST.findIndex(function (m) { return m.id === L.id; }), n = 0;
+    var h = '<div class="top"><a href="' + base + 'index.html">← 레슨 모음</a>' + toolbar() + "</div>" +
+      '<div class="lead">' + esc(L.date) + (idx >= 0 ? " · 레슨 " + (idx + 1) : "") + "</div><h1>" + esc(L.title) + '</h1>' + para(L.intro, "lead");
     var own = L.items.map(function (it) { return it.ref; });
     var due = dueChunks(todayYmd()).filter(function (c) { return own.indexOf(c.ref) < 0; });
     if (due.length) h += '<h2><span class="num">' + (++n) + "</span>먼저 복습: 장면 보고 영어로 말하기</h2>" +
-      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요. 그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + reviewCards(due);
+      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요. 그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + '<div id="review"></div>';
     h += '<h2><span class="num">' + (++n) + "</span>영어식 사고 포인트</h2>" + thinking(L.thinking);
     h += '<h2><span class="num">' + (++n) + "</span>오늘의 표현</h2>" +
       '<p class="lead">그림 → 상황 → 영어 순서로 보세요. 한국어 뜻은 가려 두었어요. 🔊로 듣고 따라 말하기 3번.</p>' +
@@ -148,24 +168,33 @@
         '<p class="gem-note">오늘 표현이 필요한 쪽으로 Gemini가 대화를 이끌고, 한국어로 말하면 바로 영어 표현을 주고 따라 말하게 해요. 복습할 차례가 된 표현은 대화 초반에 Gemini가 상황만 말해 주면 바로 영어로 말해 보는 식으로 나와요. 끝에 따로 정리는 없어요.</p>' +
         '<details><summary>프롬프트 전문 보기</summary><pre id="gem-text">' + esc(L.gemini) + "</pre></details></div>";
     }
-    var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
-    h += '<div class="nav"><span>' + (prev ? '<a href="' + prev.id + '.html">← ' + esc(prev.title) + "</a>" : "") + "</span><span>" +
-      (next ? '<a href="' + next.id + '.html">' + esc(next.title) + " →</a>" : "") + "</span></div>";
+    var prev = idx > 0 && MANIFEST[idx - 1], next = idx >= 0 && MANIFEST[idx + 1];
+    h += '<div class="nav"><span>' + (prev ? '<a href="' + base + prev.path + '">← ' + esc(prev.title) + "</a>" : "") + "</span><span>" +
+      (next ? '<a href="' + base + next.path + '">' + esc(next.title) + " →</a>" : "") + "</span></div>";
     app.innerHTML = h;
+    fillReview(due);
   }
+  function monthLabel(ym) { return ym.slice(0, 4) + "년 " + (+ym.slice(5)) + "월"; }
   function renderIndex() {
-    var today = todayYmd(), due = dueChunks(today);
-    var total = LESSONS.reduce(function (s, L) { return s + L.items.length; }, 0);
+    var today = todayYmd(), due = dueChunks(today), months = [], by = {};
+    MANIFEST.slice().reverse().forEach(function (m) { if (!by[m.month]) { by[m.month] = []; months.push(m.month); } by[m.month].push(m); });
+    var total = MANIFEST.reduce(function (s, m) { return s + m.items.length; }, 0);
     var h = '<div class="top"><span>영어식 사고 레슨</span>' + toolbar() + "</div><h1>레슨 모음</h1>" +
-      '<p class="lead">레슨 ' + LESSONS.length + "개 · 표현 " + total + "개 · 오늘 " + esc(today) + "</p>" +
+      '<p class="lead">레슨 ' + MANIFEST.length + "개 · 표현 " + total + "개 · 오늘 " + esc(today) + "</p>" +
       '<h2><span class="num">1</span>오늘의 복습</h2>' +
-      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' + reviewCards(due) +
-      '<h2><span class="num">2</span>모든 레슨</h2><div class="grid list">' + LESSONS.slice().reverse().map(function (L) {
-        var k = due.filter(function (c) { return c.ref && byRef[c.ref] && byRef[c.ref].L === L; }).length;
-        return '<a class="card lcard" href="' + L.id + '.html"><div class="d">' + esc(L.date) + (k ? '<span class="due">복습 ' + k + "</span>" : "") +
-          '</div><div class="t">' + esc(L.title) + '</div><div class="p">' + L.items.map(function (it) { return esc(it.en); }).join(" · ") + "</div></a>";
-      }).join("") + "</div>";
+      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' +
+      '<div id="review"></div><h2><span class="num">2</span>모든 레슨</h2>' +
+      (months.length ? "" : '<p class="empty">아직 레슨이 없어요.</p>') +
+      months.map(function (ym, i) {
+        return '<details class="month"' + (i ? "" : " open") + "><summary>" + monthLabel(ym) + '<span class="cnt">레슨 ' + by[ym].length + '개</span></summary><div class="grid list">' +
+          by[ym].map(function (m) {
+            var k = due.filter(function (c) { return c.ref && byRef[c.ref] === m; }).length;
+            return '<a class="card lcard" href="' + esc(m.path) + '"><div class="d">' + esc(m.date) + (k ? '<span class="due">복습 ' + k + "</span>" : "") +
+              '</div><div class="t">' + esc(m.title) + '</div><div class="p">' + m.items.map(esc).join(" · ") + "</div></a>";
+          }).join("") + "</div></details>";
+      }).join("");
     app.innerHTML = h;
+    fillReview(due);
   }
 
   // ---- 동작 ----
@@ -175,7 +204,7 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
   }
   document.addEventListener("click", function (ev) {
-    if (ev.target.id === "copy-gem") { var L0 = LESSONS.find(function (x) { return x.id === pageId; }); copyText(L0.gemini, ev.target); return; }
+    if (ev.target.id === "copy-gem") { copyText(LESSONS[pageId].gemini, ev.target); return; }
     var b = ev.target.closest("[data-say]");
     if (b) { speak(b.dataset.say, +(b.dataset.rate || 0.95)); return; }
     var v = ev.target.closest(".veil");
@@ -190,7 +219,7 @@
 
   if (page === "index") renderIndex();
   else {
-    var L = LESSONS.find(function (x) { return x.id === pageId; });
-    if (L) renderLesson(L); else app.innerHTML = '<p>레슨을 찾을 수 없어요: ' + esc(pageId) + ' · <a href="index.html">레슨 모음</a></p>';
+    var L = LESSONS[pageId];
+    if (L) renderLesson(L); else app.innerHTML = '<p>레슨을 찾을 수 없어요: ' + esc(pageId) + ' · <a href="' + base + 'index.html">레슨 모음</a></p>';
   }
 })();

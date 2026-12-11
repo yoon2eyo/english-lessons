@@ -53,8 +53,8 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .en { font-size: 23px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -0.2px; }
 .pattern { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f1f5f9; padding: 1px 8px; border-radius: 6px; color: #334155; }
 .veil { cursor: pointer; border-radius: 6px; transition: .15s; }
-.veil.hid { color: transparent !important; background: #e2e8f0; user-select: none; }
-.veil.hid::after { content: "  눌러서 보기"; color: var(--sub); font-size: 12px; }
+.veil.hid { color: transparent !important; background: #e2e8f0; user-select: none; position: relative; min-height: 1.7em; }
+.veil.hid::after { content: "눌러서 보기"; color: var(--sub); font-size: 12px; font-weight: 500; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
 .ko { margin: 6px 0; font-weight: 500; }
 .nuance { margin: 8px 0; font-size: 15px; }
 .trap { border-left: 4px solid var(--bad); background: #fef2f2; padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 14px; }
@@ -67,7 +67,7 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .note { font-size: 14px; background: #f0f9ff; border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
 
 /* 단어 */
-.words { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+.words { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
 .word li .spk { padding: 0 6px; font-size: 12px; }
 .word { padding: 14px 16px; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; }
 .word svg { width: 120px; height: 90px; background: #f8fafc; border-radius: 10px; }
@@ -119,3 +119,26 @@ button.copy:hover { background: #5b21b6; }
 .gem-note { font-size: 14px; color: var(--sub); margin: 12px 0 6px; }
 .gem summary { cursor: pointer; font-size: 14px; color: #6d28d9; }
 .gem pre { white-space: pre-wrap; font: 13px/1.55 ui-monospace, Consolas, monospace; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; max-height: 420px; overflow: auto; }
+
+/* 월별 묶음 */
+.month { margin: 12px 0; }
+.month > summary { cursor: pointer; font-size: 17px; font-weight: 700; padding: 10px 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.month > summary .cnt { font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 10px; }
+
+/* 휴대폰 */
+@media (max-width: 600px) {
+  main { padding: 16px 14px 60px; }
+  h1 { font-size: 24px; } h2 { font-size: 18px; margin-top: 32px; }
+  .en { font-size: 20px; }
+  .thinking, .mission, .gem { padding: 16px; }
+  .expr .body { padding: 14px 16px; }
+  .scene { min-height: 160px; }
+  .recall { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .word { grid-template-columns: 84px 1fr; } .word svg { width: 84px; height: 63px; }
+  .spk { padding: 6px 12px; font-size: 17px; }
+  .word li .spk { padding: 3px 8px; font-size: 14px; }
+  button.copy { width: 100%; padding: 12px; font-size: 16px; }
+  .order .lab { width: 100%; }
+  .tok { padding: 4px 9px; }
+  .nav { flex-direction: column; gap: 10px; }
+}
