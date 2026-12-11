@@ -140,7 +140,15 @@
     h += '<h2><span class="num">' + (++n) + "</span>인출 연습: 장면만 보고 말하기</h2>" +
       '<p class="lead">순서를 섞었어요. 3초 안에 입으로 말해 보고, 막히면 눌러서 확인 → 다시 말하기.</p>' +
       '<div class="grid recall">' + shuffle(L.items.map(function (it) { return recallCard(it); })).join("") + "</div>";
-    if (L.mission) h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2><div class="card mission">' + para(L.mission) + "</div>";
+    if (L.mission || L.gemini) {
+      h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2>';
+      if (L.mission) h += '<div class="card mission">' + para(L.mission) + "</div>";
+      if (L.gemini) h += '<div class="card gem"><div class="gem-head"><div><b>🎙️ 이 레슨 맞춤 Gemini 프롬프트</b>' +
+        '<ol><li>복사 버튼을 누른다</li><li>Gemini 새 채팅에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작 → 약 15분 → "wrap up"</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
+        '<button class="copy" id="copy-gem">📋 프롬프트 복사</button></div>' +
+        '<p class="gem-note">오늘 표현이 필요한 쪽으로 Gemini가 대화를 이끌고, 한국어로 말하면 바로 영어 표현을 주고 따라 말하게 해요. 지난 레슨 복습 표현도 대화 속에 섞여 나와요.</p>' +
+        '<details><summary>프롬프트 전문 보기</summary><pre id="gem-text">' + esc(L.gemini) + "</pre></details></div>";
+    }
     var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
     h += '<div class="nav"><span>' + (prev ? '<a href="' + prev.id + '.html">← ' + esc(prev.title) + "</a>" : "") + "</span><span>" +
       (next ? '<a href="' + next.id + '.html">' + esc(next.title) + " →</a>" : "") + "</span></div>";
@@ -161,7 +169,13 @@
   }
 
   // ---- 동작 ----
+  function copyText(text, btn) {
+    function done() { var o = btn.textContent; btn.textContent = "✅ 복사됨"; setTimeout(function () { btn.textContent = o; }, 1800); }
+    function legacy() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+  }
   document.addEventListener("click", function (ev) {
+    if (ev.target.id === "copy-gem") { var L0 = LESSONS.find(function (x) { return x.id === pageId; }); copyText(L0.gemini, ev.target); return; }
     var b = ev.target.closest("[data-say]");
     if (b) { speak(b.dataset.say, +(b.dataset.rate || 0.95)); return; }
     var v = ev.target.closest(".veil");

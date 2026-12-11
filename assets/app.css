@@ -108,3 +108,13 @@ ul.pts li { background: #f8fafc; border-left: 4px solid var(--v); border-radius:
 .trap .wrong { display: block; margin-bottom: 4px; }
 .trap .ln { margin: 2px 0; }
 .mission p.txt { margin: 4px 0; }
+
+/* Gemini 프롬프트 */
+.gem { padding: 18px 22px; margin-top: 14px; background: #f5f3ff; border-color: #ddd6fe; }
+.gem-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.gem ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+button.copy { background: #6d28d9; color: #fff; border-color: #6d28d9; padding: 8px 18px; font-weight: 600; }
+button.copy:hover { background: #5b21b6; }
+.gem-note { font-size: 14px; color: var(--sub); margin: 12px 0 6px; }
+.gem summary { cursor: pointer; font-size: 14px; color: #6d28d9; }
+.gem pre { white-space: pre-wrap; font: 13px/1.55 ui-monospace, Consolas, monospace; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; max-height: 420px; overflow: auto; }
