@@ -83,6 +83,7 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .rc .q { font-size: 14px; }
 .rc .a { font-weight: 700; font-size: 16px; }
 .rc .from { font-size: 11px; color: var(--sub); }
+.rc.txt { border-top: 6px solid var(--amber); } .rc.txt .q { font-size: 16px; }
 .mission { padding: 18px 22px; background: #fffbeb; border-color: #fde68a; }
 .empty { color: var(--sub); font-size: 14px; }
 

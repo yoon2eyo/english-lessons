@@ -1,8 +1,7 @@
-// 레슨 페이지 렌더러. 데이터는 lessons/data.js (tools/lesson.py build 가 생성).
+// 레슨 페이지 렌더러. 데이터는 lessons/data.js (tools/lesson.py build 가 생성), 복습 일정은 lessons/chunks.js (tools/srs.py 가 생성).
 (function () {
   "use strict";
-  var LESSONS = window.LESSONS || [], SCHEMAS = window.SCHEMAS || {};
-  var INTERVALS = [1, 3, 7, 14, 30, 60]; // tools/lesson.py 와 같게 유지
+  var LESSONS = window.LESSONS || [], SCHEMAS = window.SCHEMAS || {}, CHUNKS = window.CHUNKS || [];
   var app = document.getElementById("app");
   var page = document.body.dataset.page, pageId = document.body.dataset.id;
 
@@ -30,7 +29,6 @@
     flush();
     return h;
   }
-  function dayNum(ymd) { var p = ymd.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
   function todayYmd() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   // ---- 소리 ----
@@ -101,22 +99,22 @@
       "</div></div>";
   }
   function recallCard(it, from) {
-    return '<div class="card rc">' + scene(it.scene) + '<div class="b"><div class="q">🎬 ' + esc(it.situation) + "</div>" +
+    return '<div class="card rc' + (it.scene ? "" : " txt") + '">' + (it.scene ? scene(it.scene) : "") + '<div class="b"><div class="q">🎬 ' + esc(it.situation) + "</div>" +
       '<div class="a veil hid">' + esc(it.en) + "</div>" + '<div>' + spk(it.en) + "</div>" +
       (from ? '<div class="from">' + esc(from) + "</div>" : "") + "</div></div>";
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function dueLessons(baseYmd) {
-    var b = dayNum(baseYmd);
-    return LESSONS.filter(function (L) { return INTERVALS.indexOf(b - dayNum(L.date)) >= 0; });
-  }
-  function reviewCards(baseYmd) {
-    var cards = [];
-    dueLessons(baseYmd).forEach(function (L) {
-      L.items.forEach(function (it) { cards.push(recallCard(it, L.date + " · " + L.title)); });
+  // 복습 = 표현 은행에서 복습일이 된 표현(대화에서 얻은 표현 + 레슨 표현). 레슨 표현(ref)은 그 레슨의 장면 그림을 쓴다
+  var byRef = {};
+  LESSONS.forEach(function (L) { L.items.forEach(function (it) { byRef[it.ref] = { it: it, L: L }; }); });
+  function dueChunks(ymd) { return CHUNKS.filter(function (c) { return c.next <= ymd; }); }
+  function reviewCards(chunks) {
+    var cards = chunks.map(function (c) {
+      var hit = c.ref && byRef[c.ref];
+      return recallCard({ scene: hit && hit.it.scene, situation: c.situation, en: c.en }, hit ? hit.L.date + " · " + hit.L.title : "대화에서 얻은 표현");
     });
     return cards.length ? '<div class="grid recall">' + shuffle(cards).join("") + "</div>"
-      : '<p class="empty">오늘 복습할 지난 레슨이 없어요. (1·3·7·14·30·60일 전 레슨이 복습 대상)</p>';
+      : '<p class="empty">오늘 복습할 표현이 없어요.</p>';
   }
   function toolbar() {
     return '<div class="toolbar"><button id="t-ko">한국어 뜻 모두 보기</button><button id="t-all">정답 모두 보기</button></div>';
@@ -127,9 +125,10 @@
     var idx = LESSONS.indexOf(L), n = 0;
     var h = '<div class="top"><a href="index.html">← 레슨 모음</a>' + toolbar() + "</div>" +
       '<div class="lead">' + esc(L.date) + " · 레슨 " + (idx + 1) + "</div><h1>" + esc(L.title) + '</h1>' + para(L.intro, "lead");
-    var due = dueLessons(L.date);
+    var own = L.items.map(function (it) { return it.ref; });
+    var due = dueChunks(todayYmd()).filter(function (c) { return own.indexOf(c.ref) < 0; });
     if (due.length) h += '<h2><span class="num">' + (++n) + "</span>먼저 복습: 장면 보고 영어로 말하기</h2>" +
-      '<p class="lead">그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + reviewCards(L.date);
+      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요. 그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + reviewCards(due);
     h += '<h2><span class="num">' + (++n) + "</span>영어식 사고 포인트</h2>" + thinking(L.thinking);
     h += '<h2><span class="num">' + (++n) + "</span>오늘의 표현</h2>" +
       '<p class="lead">그림 → 상황 → 영어 순서로 보세요. 한국어 뜻은 가려 두었어요. 🔊로 듣고 따라 말하기 3번.</p>' +
@@ -144,9 +143,9 @@
       h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2>';
       if (L.mission) h += '<div class="card mission">' + para(L.mission) + "</div>";
       if (L.gemini) h += '<div class="card gem"><div class="gem-head"><div><b>🎙️ 이 레슨 맞춤 Gemini 프롬프트</b>' +
-        '<ol><li>복사 버튼을 누른다</li><li>Gemini 새 채팅에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작 → 약 15분 → "wrap up"</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
+        '<ol><li>복사 버튼을 누른다</li><li>Gemini 새 채팅에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작: 지난 이야기 다시 말하기 → 복습 표현 빠르게 말하기 → 오늘 이야기 → 다시 말하기 → 교정</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
         '<button class="copy" id="copy-gem">📋 프롬프트 복사</button></div>' +
-        '<p class="gem-note">오늘 표현이 필요한 쪽으로 Gemini가 대화를 이끌고, 한국어로 말하면 바로 영어 표현을 주고 따라 말하게 해요. 지난 레슨 복습 표현도 대화 속에 섞여 나와요.</p>' +
+        '<p class="gem-note">오늘 표현이 필요한 쪽으로 Gemini가 대화를 이끌고, 한국어로 말하면 바로 영어 표현을 주고 따라 말하게 해요. 복습할 차례가 된 표현은 대화 초반에 Gemini가 상황만 말해 주면 바로 영어로 말해 보는 식으로 나와요. 끝에 따로 정리는 없어요.</p>' +
         '<details><summary>프롬프트 전문 보기</summary><pre id="gem-text">' + esc(L.gemini) + "</pre></details></div>";
     }
     var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
@@ -155,14 +154,15 @@
     app.innerHTML = h;
   }
   function renderIndex() {
-    var today = todayYmd(), dueIds = dueLessons(today).map(function (L) { return L.id; });
+    var today = todayYmd(), due = dueChunks(today);
     var total = LESSONS.reduce(function (s, L) { return s + L.items.length; }, 0);
     var h = '<div class="top"><span>영어식 사고 레슨</span>' + toolbar() + "</div><h1>레슨 모음</h1>" +
       '<p class="lead">레슨 ' + LESSONS.length + "개 · 표현 " + total + "개 · 오늘 " + esc(today) + "</p>" +
       '<h2><span class="num">1</span>오늘의 복습</h2>' +
-      '<p class="lead">1·3·7·14·30·60일 전에 배운 레슨이 돌아왔어요. 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' + reviewCards(today) +
+      '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' + reviewCards(due) +
       '<h2><span class="num">2</span>모든 레슨</h2><div class="grid list">' + LESSONS.slice().reverse().map(function (L) {
-        return '<a class="card lcard" href="' + L.id + '.html"><div class="d">' + esc(L.date) + (dueIds.indexOf(L.id) >= 0 ? '<span class="due">복습</span>' : "") +
+        var k = due.filter(function (c) { return c.ref && byRef[c.ref] && byRef[c.ref].L === L; }).length;
+        return '<a class="card lcard" href="' + L.id + '.html"><div class="d">' + esc(L.date) + (k ? '<span class="due">복습 ' + k + "</span>" : "") +
           '</div><div class="t">' + esc(L.title) + '</div><div class="p">' + L.items.map(function (it) { return esc(it.en); }).join(" · ") + "</div></a>";
       }).join("") + "</div>";
     app.innerHTML = h;
