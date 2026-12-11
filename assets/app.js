@@ -126,13 +126,15 @@
   // 이 표현을 Gemini 에게 물어보기: 질문 글을 복사하고 Gemini 를 연다(휴대폰에서는 Gemini 앱이 열린다). 입력창에 붙여 넣으면 된다.
   // Gemini 앱은 주소에 담긴 질문을 읽지 않아서, 글을 넘기는 길은 복사나 공유 창뿐이다
   function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button><small>질문 글이 복사돼요. Gemini 입력창에 붙여 넣으세요.</small></div>'; }
+  // 지침은 영어로(Gemini 가 더 정확히 따른다), 설명은 한국어로 받는다
   function askPrompt(en) {
-    return '영어 표현 "' + en + '" 을 원어민처럼 느끼고 싶어요. 적절한 이미지와 영상을 활용해서 개념 이해를 도와주세요.\n' +
-      "1) 이 표현의 핵심 단어가 원어민 머릿속에서 어떤 그림(핵심 감각)인지, 어원과 함께 한두 문장으로\n" +
-      "2) 그 감각을 눈으로 체험할 수 있는 이미지나 영상\n" +
-      "3) 그 감각이 이 표현의 뜻으로 어떻게 이어지는지\n" +
-      "4) 같은 감각으로 쓰는 일상 회화 예문 3개(한국어 뜻 함께)\n" +
-      "설명은 한국어로, 예문은 영어로 해 주세요. 답한 뒤에는 제가 이어서 질문할게요.";
+    return 'I am a Korean learner of English. I want to feel the expression "' + en + '" the way a native speaker does, not just translate it. ' +
+      "Use fitting images and videos so I can experience the concept, not only read about it.\n" +
+      "1. Pick the key word of this expression. In one or two sentences, describe the core mental picture a native speaker has for it, including its etymology.\n" +
+      "2. Show images or a video that let me see that picture.\n" +
+      "3. Explain how that picture leads to the meaning of this expression.\n" +
+      "4. Give 3 everyday spoken examples that use the same sense, each with a Korean translation.\n" +
+      "Write all explanations in Korean. Keep the example sentences in English. Keep it short. I will ask follow-up questions after your answer.";
   }
   function askGemini(btn) {
     // 페이지를 떠나기 전에 복사가 끝나야 하므로, 바로 끝나는 방식으로 먼저 복사한다(시험 페이지에서 휴대폰으로 확인한 순서)
