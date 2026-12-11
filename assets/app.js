@@ -247,6 +247,9 @@
     var total = MANIFEST.reduce(function (s, m) { return s + m.items.length; }, 0);
     var h = '<div class="top"><span>영어식 사고 레슨</span>' + toolbar() + "</div><h1>레슨 모음</h1>" +
       '<p class="lead">레슨 ' + MANIFEST.length + "개 · 표현 " + total + "개 · 오늘 " + esc(today) + "</p>" +
+      (window.WEEKLY_PROMPT ? '<div class="card gem"><div class="gem-head"><div><b>🎙️ 일상 대화 (이번 주 Gemini 지침)</b>' +
+        '<ol><li>버튼을 누르면 지침이 복사되고 Gemini 가 열린다</li><li>새 채팅에 붙여 넣고 전송 → 같은 채팅에서 <b>Live</b></li><li>지금 상황을 아무 주제로나 말하기. 구호: <b>how do I say</b> · <b>practice meeting</b> · <b>wrap up</b></li><li>집에서 PC의 Gemini 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
+        '<button class="copy" id="weekly-gem">💬 일상 대화 시작</button></div></div>' : "") +
       '<h2><span class="num">1</span>오늘의 복습</h2>' +
       '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' +
       '<div id="review"></div><h2><span class="num">2</span>표현 자료실</h2>' +
@@ -355,6 +358,7 @@
 
   // ---- 동작 ----
   document.addEventListener("click", function (ev) {
+    if (ev.target.id === "weekly-gem") return openGemini(window.WEEKLY_PROMPT, ev.target);
     if (ev.target.id === "ask-gem") return openGemini(LESSONS[pageId].gemini, ev.target);
     var ask = ev.target.closest("[data-ask]");
     if (ask) return askGemini(ask);
