@@ -1,0 +1,97 @@
+:root {
+  --bg: #f7f5f0; --card: #fff; --ink: #1f2937; --sub: #64748b; --line: #e5e1d8;
+  --blue: #2563eb; --amber: #f59e0b; --s: #2563eb; --v: #ea580c; --o: #16a34a; --x: #94a3b8;
+  --bad: #dc2626; --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+a { color: var(--blue); }
+h1 { font-size: 30px; margin: 4px 0 6px; letter-spacing: -0.5px; }
+h2 { font-size: 21px; margin: 44px 0 6px; display: flex; align-items: center; gap: 10px; }
+h2 .num { background: var(--ink); color: #fff; border-radius: 99px; width: 28px; height: 28px; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; }
+.lead { color: var(--sub); margin: 0 0 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--sub); font-size: 14px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 5px 14px; color: var(--ink); }
+button:hover { border-color: var(--blue); }
+button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.spk { border: none; background: #eef2ff; padding: 2px 9px; font-size: 15px; margin-left: 4px; vertical-align: middle; }
+.spk.slow { background: #fef3c7; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.grid { display: grid; gap: 16px; }
+
+/* 영어식 사고 */
+.thinking { padding: 22px 24px; }
+.thinking h3 { margin: 0 0 8px; font-size: 19px; }
+.thinking p { margin: 6px 0; }
+.order { margin: 16px 0 4px; display: grid; gap: 10px; }
+.order .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.order .lab { width: 74px; flex: none; font-size: 13px; color: var(--sub); }
+.tok { padding: 6px 12px; border-radius: 10px; font-weight: 600; border: 2px solid; background: #fff; }
+.tok.S { border-color: var(--s); color: var(--s); } .tok.V { border-color: var(--v); color: var(--v); }
+.tok.O { border-color: var(--o); color: var(--o); } .tok.X { border-color: var(--x); color: #475569; }
+.tok small { display: block; font-size: 10px; font-weight: 500; opacity: .8; line-height: 1; }
+.order .arr { color: var(--sub); }
+.legend { font-size: 12px; color: var(--sub); margin-top: 6px; }
+.legend b.S { color: var(--s); } .legend b.V { color: var(--v); } .legend b.O { color: var(--o); }
+.custom-svg { margin-top: 14px; } .custom-svg svg { width: 100%; height: auto; max-height: 280px; }
+
+/* 표현 카드 */
+.expr { display: grid; grid-template-columns: 260px 1fr; overflow: hidden; }
+@media (max-width: 720px) { .expr { grid-template-columns: 1fr; } }
+.scene { background: #fdf6e3; display: flex; align-items: center; justify-content: center; min-height: 200px; position: relative; }
+.scene svg { width: 100%; height: 100%; display: block; }
+.scene.emoji .em { font-size: 64px; letter-spacing: 6px; text-align: center; line-height: 1.2; padding: 16px; }
+.scene .cap { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--sub); background: rgba(255,255,255,.85); padding: 1px 8px; border-radius: 99px; }
+.expr .body { padding: 18px 22px; }
+.idx { font-size: 12px; color: var(--sub); }
+.sit { color: var(--sub); font-size: 14px; }
+.en { font-size: 23px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -0.2px; }
+.pattern { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f1f5f9; padding: 1px 8px; border-radius: 6px; color: #334155; }
+.veil { cursor: pointer; border-radius: 6px; transition: .15s; }
+.veil.hid { color: transparent !important; background: #e2e8f0; user-select: none; }
+.veil.hid::after { content: "  눌러서 보기"; color: var(--sub); font-size: 12px; }
+.ko { margin: 6px 0; font-weight: 500; }
+.nuance { margin: 8px 0; font-size: 15px; }
+.trap { border-left: 4px solid var(--bad); background: #fef2f2; padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 14px; }
+.trap .wrong { color: var(--bad); text-decoration: line-through; font-weight: 600; }
+.ex { margin: 8px 0 0; padding-left: 18px; } .ex li { margin: 2px 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 10px 3px 4px; font-size: 14px; background: #fafaf9; }
+.chip svg { width: 42px; height: 32px; } .chip b { font-weight: 700; }
+.src { font-size: 12px; color: var(--sub); margin-top: 12px; }
+.note { font-size: 14px; background: #f0f9ff; border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
+
+/* 단어 */
+.words { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+.word li .spk { padding: 0 6px; font-size: 12px; }
+.word { padding: 14px 16px; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; }
+.word svg { width: 120px; height: 90px; background: #f8fafc; border-radius: 10px; }
+.word .w { font-size: 20px; font-weight: 700; }
+.word .core { font-size: 14px; margin: 2px 0 6px; }
+.word ul { margin: 0; padding-left: 16px; font-size: 14px; }
+
+/* 인출 연습 / 복습 */
+.recall { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.rc { overflow: hidden; display: flex; flex-direction: column; }
+.rc .scene { min-height: 140px; } .rc .scene.emoji .em { font-size: 44px; }
+.rc .b { padding: 10px 14px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.rc .q { font-size: 14px; }
+.rc .a { font-weight: 700; font-size: 16px; }
+.rc .from { font-size: 11px; color: var(--sub); }
+.mission { padding: 18px 22px; background: #fffbeb; border-color: #fde68a; }
+.empty { color: var(--sub); font-size: 14px; }
+
+/* 목록 */
+.list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.lcard { padding: 16px 18px; text-decoration: none; color: inherit; display: block; }
+.lcard:hover { border-color: var(--blue); }
+.lcard .d { font-size: 13px; color: var(--sub); }
+.lcard .t { font-size: 18px; font-weight: 700; margin: 2px 0 4px; }
+.lcard .p { font-size: 14px; color: var(--sub); }
+.due { font-size: 11px; background: var(--amber); color: #fff; border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+.nav { display: flex; justify-content: space-between; margin-top: 50px; font-size: 14px; }
