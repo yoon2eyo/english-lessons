@@ -121,10 +121,7 @@
     "I'm not feeling great.",
     "I'm feeling a lot better today."
    ],
-   "source": {
-    "label": "코치 교정 자료 (한국인 영어 연구 보고서)",
-    "url": null
-   },
+   "watch": null,
    "scene": {
     "emoji": [
      "😮‍💨",
@@ -160,10 +157,7 @@
     "I have a cold.",
     "I have a sore back."
    ],
-   "source": {
-    "label": "코치 교정 자료 (한국인 영어 연구 보고서)",
-    "url": null
-   },
+   "watch": null,
    "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#e0f2fe'/><path d='M80 200 Q130 128 180 200 Z' fill='#60a5fa' stroke='#334155' stroke-width='2'/><circle cx='130' cy='96' r='38' fill='#fcd9b6' stroke='#334155' stroke-width='2'/><path d='M110 98 q7 6 14 0 M136 98 q7 6 14 0' stroke='#334155' stroke-width='2.5' fill='none' stroke-linecap='round'/><path d='M118 120 q12 -8 24 0' stroke='#334155' stroke-width='2.5' fill='none' stroke-linecap='round'/><ellipse cx='146' cy='66' rx='24' ry='11' fill='#fcd9b6' stroke='#334155' stroke-width='2' transform='rotate(-18 146 66)'/><g stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M74 44 l10 8 -10 7 10 8'/><path d='M186 40 l-10 8 10 7 -10 8'/><path d='M120 30 l4 -12 M140 28 l0 -13 M158 32 l6 -11'/></g></svg>",
    "note": null,
    "words": [
@@ -194,10 +188,7 @@
     "My feet are killing me.",
     "My shoulder's been bothering me."
    ],
-   "source": {
-    "label": "코치 교정 자료 (한국인 영어 연구 보고서)",
-    "url": null
-   },
+   "watch": null,
    "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#ecfccb'/><circle cx='220' cy='38' r='18' fill='#fde047'/><rect y='150' width='260' height='50' fill='#86efac'/><ellipse cx='214' cy='152' rx='10' ry='3' fill='#14532d'/><line x1='214' y1='152' x2='214' y2='80' stroke='#334155' stroke-width='3'/><path d='M214 80 l30 10 -30 10z' fill='#ef4444'/><g stroke='#334155' stroke-width='4' stroke-linecap='round' fill='none'><circle cx='92' cy='74' r='15' fill='#fcd9b6'/><path d='M102 86 Q122 96 140 118'/><path d='M140 118 L126 150'/><path d='M140 118 L156 150'/><path d='M112 96 L104 120'/><path d='M118 100 Q136 104 146 112'/></g><line x1='104' y1='120' x2='70' y2='150' stroke='#64748b' stroke-width='3'/><g stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M150 96 l8 6 -8 6 8 6'/><path d='M162 92 l10 -4'/><path d='M164 106 l11 1'/></g></svg>",
    "note": null,
    "words": [
@@ -226,9 +217,9 @@
     "I think I'm getting a cold.",
     "I was coming down with a cold yesterday."
    ],
-   "source": {
-    "label": "제나쌤 Jenna Kang — 전화로 병가 내기 영어ㅣ일상 영어회화 영작하고 말하기 23",
-    "url": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=257s"
+   "watch": {
+    "url": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=254s",
+    "label": "제나쌤 Jenna Kang — 전화로 병가 내기 영어ㅣ일상 영어회화 영작하고 말하기 23"
    },
    "scene": {
     "emoji": [
@@ -266,9 +257,9 @@
     "Maybe I read it wrong.",
     "I must have seen it wrong."
    ],
-   "source": {
-    "label": "라이브 아카데미 — 영어 뇌 만들기 문장 6개 - \"발을 잘못 디뎠어.\", \"사람을 잘못 봤어.\"",
-    "url": "https://www.youtube.com/watch?v=8ZrdXoE9r9c&t=15s"
+   "watch": {
+    "url": "https://www.youtube.com/watch?v=8ZrdXoE9r9c&t=12s",
+    "label": "라이브 아카데미 — 영어 뇌 만들기 문장 6개 - \"발을 잘못 디뎠어.\", \"사람을 잘못 봤어.\""
    },
    "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#ede9fe'/><rect x='196' y='26' width='34' height='34' rx='17' fill='#fff' stroke='#334155' stroke-width='2'/><path d='M213 32 v11 l7 5' stroke='#334155' stroke-width='2' fill='none'/><rect x='24' y='128' width='212' height='36' rx='8' fill='#a78bfa' stroke='#334155' stroke-width='2'/><rect x='24' y='164' width='10' height='24' fill='#334155'/><rect x='226' y='164' width='10' height='24' fill='#334155'/><ellipse cx='64' cy='122' rx='32' ry='12' fill='#fff' stroke='#334155' stroke-width='2'/><g stroke='#334155' stroke-width='4' stroke-linecap='round' fill='none'><path d='M140 128 L140 92'/><path d='M140 104 L116 122'/><path d='M140 100 L160 80'/></g><circle cx='146' cy='70' r='16' fill='#fcd9b6' stroke='#334155' stroke-width='2' transform='rotate(25 146 70)'/><path d='M140 72 q4 3 8 0' stroke='#334155' stroke-width='2' fill='none'/><path d='M120 84 l-8 -6 6 -4 -8 -6' stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><text x='60' y='70' font-size='22' fill='#7c3aed' opacity='0.45'>z z</text></svg>",
    "note": null,
@@ -297,9 +288,9 @@
    "examples": [
     "I'm going to see a doctor today."
    ],
-   "source": {
-    "label": "제나쌤 Jenna Kang — 전화로 병가 내기 영어ㅣ일상 영어회화 영작하고 말하기 23",
-    "url": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=394s"
+   "watch": {
+    "url": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=391s",
+    "label": "제나쌤 Jenna Kang — 전화로 병가 내기 영어ㅣ일상 영어회화 영작하고 말하기 23"
    },
    "scene": {
     "emoji": [

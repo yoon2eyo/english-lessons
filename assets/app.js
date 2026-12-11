@@ -91,7 +91,7 @@
     if (it.words.length) h += '<div class="chips">' + it.words.map(function (w) {
       return '<span class="chip">' + (w.schema ? schema(w.schema) : "") + "<span><b>" + esc(w.w) + "</b> " + esc(w.m) + "</span></span>";
     }).join("") + "</div>";
-    h += '<div class="src">출처: ' + (it.source.url ? '<a href="' + esc(it.source.url) + '" target="_blank">' + esc(it.source.label) + " ▶</a>" : esc(it.source.label)) + "</div>";
+    if (it.watch) h += watchLink(it.watch.url, it.watch.label);
     return h + "</div></article>";
   }
   function wordCard(w) {
@@ -100,9 +100,13 @@
       (w.examples && w.examples.length ? "<ul>" + w.examples.map(function (e) { return "<li>" + esc(e) + " " + spk(e) + "</li>"; }).join("") + "</ul>" : "") +
       "</div></div>";
   }
-  function recallCard(it, from) {
+  // 그 표현을 실제로 말하는 영상 장면. 복습 카드에서는 정답(.veil)을 열어야 보인다(css)
+  function watchLink(url, label) {
+    return '<div class="watch"><a href="' + esc(url) + '" target="_blank" rel="noopener">▶ 영상에서 보기</a>' + (label ? '<small title="' + esc(label) + '">' + esc(label) + "</small>" : "") + "</div>";
+  }
+  function recallCard(it, from, watch) {
     return '<div class="card rc' + (it.scene ? "" : " txt") + '">' + (it.scene ? scene(it.scene) : "") + '<div class="b"><div class="q">🎬 ' + esc(it.situation) + "</div>" +
-      '<div class="a veil hid">' + esc(it.en) + "</div>" + '<div>' + spk(it.en) + "</div>" +
+      '<div class="a veil hid">' + esc(it.en) + "</div>" + '<div>' + spk(it.en) + "</div>" + (watch ? watchLink(watch) : "") +
       (from ? '<div class="from">' + esc(from) + "</div>" : "") + "</div></div>";
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -125,7 +129,7 @@
     var cards = chunks.map(function (c) {
       var m = c.ref && byRef[c.ref], L = m && LESSONS[m.id];
       var it = L && L.items.find(function (x) { return x.ref === c.ref; });
-      return recallCard({ scene: it && it.scene, situation: c.situation, en: c.en }, m ? m.date + " · " + m.title : "대화에서 얻은 표현");
+      return recallCard({ scene: it && it.scene, situation: c.situation, en: c.en }, m ? m.date + " · " + m.title : "대화에서 얻은 표현", c.watch);
     });
     return cards.length ? '<div class="grid recall">' + shuffle(cards).join("") + "</div>"
       : '<p class="empty">오늘 복습할 표현이 없어요.</p>';
