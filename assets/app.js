@@ -250,7 +250,7 @@
       '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' +
       '<div id="review"></div><h2><span class="num">2</span>표현 자료실</h2>' +
       '<p class="lead">강의와 실제 개발 영상, 생활 장면에서 모은 표현을 주제별로 찾아보세요. ▶ 표시가 있으면 그 말을 하는 영상 장면을 바로 볼 수 있어요.</p>' +
-      '<div class="shortcuts">' + ["meeting", "dev", "ai", "drive", "family", "golf", "movie", "travel", "all"].map(function (t) {
+      '<div class="shortcuts">' + ["meeting", "dev", "ai", "drive", "family", "golf", "movie", "game", "travel", "all"].map(function (t) {
         return '<a href="library.html#' + t + '">' + TOPIC_KO[t] + "</a>";
       }).join("") + "</div>" +
       '<h2><span class="num">3</span>모든 레슨</h2>' +
@@ -272,8 +272,8 @@
   var TOPIC_KO = { meeting: "회의", dev: "개발", ai: "코딩 에이전트", all: "전체", daily: "일상", work: "일", golf: "골프", sports: "운동",
     feeling: "기분", health: "몸 상태", food: "음식", shopping: "쇼핑", travel: "여행", family: "가족", friends: "친구", phone: "전화",
     learning: "공부", opinion: "의견", request: "부탁", reaction: "맞장구", smalltalk: "스몰토크", plan: "계획", problem: "문제",
-    time: "시간", money: "돈", weather: "날씨", home: "집", drive: "운전·출퇴근", movie: "영화" };
-  var MAIN_TOPICS = ["meeting", "dev", "ai", "drive", "family", "golf", "movie", "travel"], PAGE_SIZE = 60;
+    time: "시간", money: "돈", weather: "날씨", home: "집", drive: "운전·출퇴근", movie: "영화", game: "게임" };
+  var MAIN_TOPICS = ["meeting", "dev", "ai", "drive", "family", "golf", "movie", "game", "travel"], PAGE_SIZE = 60;
   function renderLibrary(rows) {
     var byId = {}, counts = {};
     rows.forEach(function (e) {
