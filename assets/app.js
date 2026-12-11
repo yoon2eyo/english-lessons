@@ -11,6 +11,25 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  // 설명 글: 영어 조각은 강조, 문장마다 줄바꿈, "- " 로 시작하는 줄은 목록
+  var LAT = /([A-Za-z](?:[A-Za-z0-9'’ ,()+?!\-]*[A-Za-z0-9)?!'’])?)/;
+  function rich(s) {
+    return String(s).split(LAT).map(function (p, i) { return i % 2 ? '<span class="lat">' + esc(p) + "</span>" : esc(p); }).join("");
+  }
+  function lines(s) {
+    var parts = String(s).split(/\n|(?<=[.!?])\s+(?=[^a-z\s])/).filter(function (x) { return x.trim(); });
+    return parts.map(function (x) { return '<span class="ln">' + rich(x.trim()) + "</span>"; }).join("");
+  }
+  function para(list, cls) {
+    var h = "", bullets = [];
+    function flush() { if (bullets.length) { h += '<ul class="pts">' + bullets.join("") + "</ul>"; bullets = []; } }
+    (Array.isArray(list) ? list : [list]).forEach(function (p) {
+      if (/^- /.test(p)) bullets.push("<li>" + rich(p.slice(2)) + "</li>");
+      else { flush(); h += '<p class="' + (cls || "txt") + '">' + lines(p) + "</p>"; }
+    });
+    flush();
+    return h;
+  }
   function dayNum(ymd) { var p = ymd.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
   function todayYmd() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
@@ -50,7 +69,7 @@
     }).join("") + "</div>";
   }
   function thinking(th) {
-    var h = '<div class="card thinking"><h3>' + esc(th.title) + "</h3>" + th.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var h = '<div class="card thinking"><h3>' + esc(th.title) + "</h3>" + para(th.body);
     if (th.ko_order && th.en_order) {
       h += '<div class="order">' + orderRow("한국어 생각", th.ko_order) + orderRow("영어 생각", th.en_order) + "</div>" +
         '<div class="legend"><b class="S">주어</b> · <b class="V">동사</b> · <b class="O">목적어</b> — 영어는 "누가 + 어쩐다"를 먼저 정하고 나머지를 뒤에 붙인다</div>';
@@ -65,10 +84,10 @@
       '<div class="en">' + esc(it.en) + " " + spk(it.en) + "</div>" +
       (it.pattern ? '<span class="pattern">' + esc(it.pattern) + "</span>" : "") +
       '<div class="ko veil hid ko-text">' + esc(it.ko) + "</div>" +
-      (it.nuance ? '<p class="nuance">💡 ' + esc(it.nuance) + "</p>" : "");
-    if (it.trap) h += '<div class="trap">❌ <span class="wrong">' + esc(it.trap.wrong) + "</span><br>" + esc(it.trap.why) + "</div>";
+      (it.nuance ? '<div class="nuance"><span class="ic">💡</span><div>' + lines(it.nuance) + "</div></div>" : "");
+    if (it.trap) h += '<div class="trap"><span class="wrong">❌ ' + esc(it.trap.wrong) + "</span>" + lines(it.trap.why) + "</div>";
     if (it.examples.length) h += '<ul class="ex">' + it.examples.map(function (e) { return "<li>" + esc(e) + " " + spk(e) + "</li>"; }).join("") + "</ul>";
-    if (it.note) h += '<div class="note">' + esc(it.note) + "</div>";
+    if (it.note) h += '<div class="note">' + lines(it.note) + "</div>";
     if (it.words.length) h += '<div class="chips">' + it.words.map(function (w) {
       return '<span class="chip">' + (w.schema ? schema(w.schema) : "") + "<span><b>" + esc(w.w) + "</b> " + esc(w.m) + "</span></span>";
     }).join("") + "</div>";
@@ -77,7 +96,7 @@
   }
   function wordCard(w) {
     return '<div class="card word">' + (w.svg || schema(w.schema)) + '<div><div class="w">' + esc(w.w) + "</div>" +
-      '<div class="core">' + esc(w.core) + "</div>" +
+      '<div class="core">' + lines(w.core) + "</div>" +
       (w.examples && w.examples.length ? "<ul>" + w.examples.map(function (e) { return "<li>" + esc(e) + " " + spk(e) + "</li>"; }).join("") + "</ul>" : "") +
       "</div></div>";
   }
@@ -107,7 +126,7 @@
   function renderLesson(L) {
     var idx = LESSONS.indexOf(L), n = 0;
     var h = '<div class="top"><a href="index.html">← 레슨 모음</a>' + toolbar() + "</div>" +
-      '<div class="lead">' + esc(L.date) + " · 레슨 " + (idx + 1) + "</div><h1>" + esc(L.title) + '</h1><p class="lead">' + esc(L.intro) + "</p>";
+      '<div class="lead">' + esc(L.date) + " · 레슨 " + (idx + 1) + "</div><h1>" + esc(L.title) + '</h1>' + para(L.intro, "lead");
     var due = dueLessons(L.date);
     if (due.length) h += '<h2><span class="num">' + (++n) + "</span>먼저 복습: 장면 보고 영어로 말하기</h2>" +
       '<p class="lead">그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + reviewCards(L.date);
@@ -121,7 +140,7 @@
     h += '<h2><span class="num">' + (++n) + "</span>인출 연습: 장면만 보고 말하기</h2>" +
       '<p class="lead">순서를 섞었어요. 3초 안에 입으로 말해 보고, 막히면 눌러서 확인 → 다시 말하기.</p>' +
       '<div class="grid recall">' + shuffle(L.items.map(function (it) { return recallCard(it); })).join("") + "</div>";
-    if (L.mission) h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2><div class="card mission">' + esc(L.mission) + "</div>";
+    if (L.mission) h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2><div class="card mission">' + para(L.mission) + "</div>";
     var prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
     h += '<div class="nav"><span>' + (prev ? '<a href="' + prev.id + '.html">← ' + esc(prev.title) + "</a>" : "") + "</span><span>" +
       (next ? '<a href="' + next.id + '.html">' + esc(next.title) + " →</a>" : "") + "</span></div>";

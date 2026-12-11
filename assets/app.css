@@ -95,3 +95,16 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .lcard .p { font-size: 14px; color: var(--sub); }
 .due { font-size: 11px; background: var(--amber); color: #fff; border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
 .nav { display: flex; justify-content: space-between; margin-top: 50px; font-size: 14px; }
+
+/* 설명 글 읽기 쉽게 */
+.ln { display: block; margin: 3px 0; }
+.lat { font-weight: 600; color: #1e3a8a; }
+.thinking p, p.txt, p.lead { max-width: 70ch; line-height: 1.75; margin: 10px 0; }
+.thinking p + p { border-top: 1px dashed var(--line); padding-top: 10px; }
+ul.pts { margin: 6px 0 10px; padding: 0; list-style: none; display: grid; gap: 6px; }
+ul.pts li { background: #f8fafc; border-left: 4px solid var(--v); border-radius: 0 8px 8px 0; padding: 6px 12px; }
+.nuance { display: flex; gap: 8px; margin: 10px 0; font-size: 15px; }
+.nuance .ic { flex: none; }
+.trap .wrong { display: block; margin-bottom: 4px; }
+.trap .ln { margin: 2px 0; }
+.mission p.txt { margin: 4px 0; }

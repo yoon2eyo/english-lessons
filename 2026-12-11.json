@@ -6,54 +6,184 @@
     "title": "한국어는 '머리가 아파', 영어는 'I have a headache'",
     "body": [
       "한국어는 아픈 부위나 상태를 주인공으로 둡니다. '머리가 아파', '컨디션이 안 좋아'. 그대로 옮기면 My head is sick, My condition is bad 처럼 어색한 문장이 나옵니다.",
-      "영어는 먼저 '누가 + 어쩐다'를 정합니다. 몸 이야기의 주인공은 거의 항상 I 입니다. 그 뒤에 have(증상을 가지고 있다), feel(느낌), 또는 생생한 동사가 붙습니다.",
-      "세 가지 틀만 입에 붙이면 대부분의 몸 상태를 말할 수 있어요. I have a + 증상 / I'm (not) feeling + 상태 / My + 부위 + is killing me."
+      "영어는 먼저 '누가 + 어쩐다'를 정합니다. 몸 이야기의 주인공은 거의 항상 I 입니다. 그 뒤에 증상은 have, 느낌은 feel, 아니면 생생한 동사가 붙습니다.",
+      "이 세 가지 틀만 입에 붙이면 대부분의 몸 상태를 말할 수 있어요.",
+      "- I have a + 증상 → I have a headache.",
+      "- I'm (not) feeling + 상태 → I'm not feeling well.",
+      "- My + 부위 + is killing me → My back is killing me."
     ],
-    "ko_order": [["(나)", "X"], ["오늘", "X"], ["머리가", "S"], ["아파", "V"]],
-    "en_order": [["I", "S"], ["have", "V"], ["a headache", "O"], ["today", "X"]],
+    "ko_order": [
+      [
+        "(나)",
+        "X"
+      ],
+      [
+        "오늘",
+        "X"
+      ],
+      [
+        "머리가",
+        "S"
+      ],
+      [
+        "아파",
+        "V"
+      ]
+    ],
+    "en_order": [
+      [
+        "I",
+        "S"
+      ],
+      [
+        "have",
+        "V"
+      ],
+      [
+        "a headache",
+        "O"
+      ],
+      [
+        "today",
+        "X"
+      ]
+    ],
     "svg": "<svg viewBox='0 0 640 210' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='210' rx='14' fill='#f8fafc'/><g stroke='#334155' stroke-width='3' stroke-linecap='round' fill='none'><circle cx='90' cy='70' r='18' fill='#fff'/><line x1='90' y1='88' x2='90' y2='140'/><line x1='66' y1='110' x2='114' y2='110'/><line x1='90' y1='140' x2='74' y2='176'/><line x1='90' y1='140' x2='106' y2='176'/></g><text x='90' y='202' text-anchor='middle' font-size='20' font-weight='700' fill='#2563eb'>I</text><g stroke='#2563eb' stroke-width='3' fill='none'><path d='M130 90 C190 40 220 40 260 42'/><path d='M130 105 L260 105'/><path d='M130 120 C190 170 220 170 260 168'/></g><g font-size='19' font-weight='700'><rect x='262' y='20' width='340' height='44' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='278' y='49' fill='#ea580c'>have</text><text x='336' y='49' fill='#1f2937'>a headache / a cold / a fever</text><rect x='262' y='83' width='340' height='44' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='278' y='112' fill='#ea580c'>feel</text><text x='326' y='112' fill='#1f2937'>off / tired / a lot better</text><rect x='262' y='146' width='340' height='44' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='278' y='175' fill='#ea580c'>am coming down</text><text x='446' y='175' fill='#1f2937'>with a cold</text></g></svg>"
   },
   "items": [
     {
       "ref": "coach-korean-traps:41",
-      "scene": {"emoji": ["😮‍💨", "🛋️"], "caption": "아침부터 몸이 처진다", "bg": "linear-gradient(135deg,#e0e7ff,#c7d2fe)"},
-      "words": [{"w": "feel well", "m": "몸 상태가 좋다 (well = 건강한)"}]
+      "scene": {
+        "emoji": [
+          "😮‍💨",
+          "🛋️"
+        ],
+        "caption": "아침부터 몸이 처진다",
+        "bg": "linear-gradient(135deg,#e0e7ff,#c7d2fe)"
+      },
+      "words": [
+        {
+          "w": "feel well",
+          "m": "몸 상태가 좋다 (well = 건강한)"
+        }
+      ]
     },
     {
       "ref": "coach-korean-traps:55",
       "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#e0f2fe'/><path d='M80 200 Q130 128 180 200 Z' fill='#60a5fa' stroke='#334155' stroke-width='2'/><circle cx='130' cy='96' r='38' fill='#fcd9b6' stroke='#334155' stroke-width='2'/><path d='M110 98 q7 6 14 0 M136 98 q7 6 14 0' stroke='#334155' stroke-width='2.5' fill='none' stroke-linecap='round'/><path d='M118 120 q12 -8 24 0' stroke='#334155' stroke-width='2.5' fill='none' stroke-linecap='round'/><ellipse cx='146' cy='66' rx='24' ry='11' fill='#fcd9b6' stroke='#334155' stroke-width='2' transform='rotate(-18 146 66)'/><g stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M74 44 l10 8 -10 7 10 8'/><path d='M186 40 l-10 8 10 7 -10 8'/><path d='M120 30 l4 -12 M140 28 l0 -13 M158 32 l6 -11'/></g></svg>",
-      "words": [{"w": "have", "m": "(증상을) 가지고 있다", "schema": "have"}]
+      "words": [
+        {
+          "w": "have",
+          "m": "(증상을) 가지고 있다",
+          "schema": "have"
+        }
+      ]
     },
     {
       "ref": "coach-korean-traps:21",
       "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#ecfccb'/><circle cx='220' cy='38' r='18' fill='#fde047'/><rect y='150' width='260' height='50' fill='#86efac'/><ellipse cx='214' cy='152' rx='10' ry='3' fill='#14532d'/><line x1='214' y1='152' x2='214' y2='80' stroke='#334155' stroke-width='3'/><path d='M214 80 l30 10 -30 10z' fill='#ef4444'/><g stroke='#334155' stroke-width='4' stroke-linecap='round' fill='none'><circle cx='92' cy='74' r='15' fill='#fcd9b6'/><path d='M102 86 Q122 96 140 118'/><path d='M140 118 L126 150'/><path d='M140 118 L156 150'/><path d='M112 96 L104 120'/><path d='M118 100 Q136 104 146 112'/></g><line x1='104' y1='120' x2='70' y2='150' stroke='#64748b' stroke-width='3'/><g stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M150 96 l8 6 -8 6 8 6'/><path d='M162 92 l10 -4'/><path d='M164 106 l11 1'/></g></svg>",
-      "words": [{"w": "kill", "m": "is killing me = 죽을 만큼 아프다/힘들다 (과장)"}]
+      "words": [
+        {
+          "w": "kill",
+          "m": "is killing me = 죽을 만큼 아프다/힘들다 (과장)"
+        }
+      ]
     },
     {
       "ref": "YNuvYpTtMjQ:07",
-      "scene": {"emoji": ["🤧", "🌡️", "📉"], "caption": "감기가 슬슬 내려앉는 중", "bg": "linear-gradient(135deg,#fef3c7,#fecaca)"},
-      "words": [{"w": "come down with", "m": "(병이) 슬슬 걸리기 시작하다", "schema": "down"}]
+      "scene": {
+        "emoji": [
+          "🤧",
+          "🌡️",
+          "📉"
+        ],
+        "caption": "감기가 슬슬 내려앉는 중",
+        "bg": "linear-gradient(135deg,#fef3c7,#fecaca)"
+      },
+      "words": [
+        {
+          "w": "come down with",
+          "m": "(병이) 슬슬 걸리기 시작하다",
+          "schema": "down"
+        }
+      ]
     },
     {
       "ref": "8ZrdXoE9r9c:01",
       "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#ede9fe'/><rect x='196' y='26' width='34' height='34' rx='17' fill='#fff' stroke='#334155' stroke-width='2'/><path d='M213 32 v11 l7 5' stroke='#334155' stroke-width='2' fill='none'/><rect x='24' y='128' width='212' height='36' rx='8' fill='#a78bfa' stroke='#334155' stroke-width='2'/><rect x='24' y='164' width='10' height='24' fill='#334155'/><rect x='226' y='164' width='10' height='24' fill='#334155'/><ellipse cx='64' cy='122' rx='32' ry='12' fill='#fff' stroke='#334155' stroke-width='2'/><g stroke='#334155' stroke-width='4' stroke-linecap='round' fill='none'><path d='M140 128 L140 92'/><path d='M140 104 L116 122'/><path d='M140 100 L160 80'/></g><circle cx='146' cy='70' r='16' fill='#fcd9b6' stroke='#334155' stroke-width='2' transform='rotate(25 146 70)'/><path d='M140 72 q4 3 8 0' stroke='#334155' stroke-width='2' fill='none'/><path d='M120 84 l-8 -6 6 -4 -8 -6' stroke='#dc2626' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><text x='60' y='70' font-size='22' fill='#7c3aed' opacity='0.45'>z z</text></svg>",
-      "words": [{"w": "wrong", "m": "동사 뒤에 붙여 '잘못 ~했다' (slept wrong, heard wrong)"}]
+      "words": [
+        {
+          "w": "wrong",
+          "m": "동사 뒤에 붙여 '잘못 ~했다' (slept wrong, heard wrong)"
+        }
+      ]
     },
     {
       "ref": "YNuvYpTtMjQ:11",
-      "scene": {"emoji": ["🧑‍⚕️", "🩺"], "caption": "동네 병원 진료", "bg": "linear-gradient(135deg,#dcfce7,#bbf7d0)"},
-      "words": [{"w": "go see", "m": "가서 보다 = 진료 받으러 가다 (go to see에서 to 생략)", "schema": "go"}]
+      "scene": {
+        "emoji": [
+          "🧑‍⚕️",
+          "🩺"
+        ],
+        "caption": "동네 병원 진료",
+        "bg": "linear-gradient(135deg,#dcfce7,#bbf7d0)"
+      },
+      "words": [
+        {
+          "w": "go see",
+          "m": "가서 보다 = 진료 받으러 가다 (go to see에서 to 생략)",
+          "schema": "go"
+        }
+      ]
     }
   ],
   "words": [
-    {"w": "have", "core": "내 영역 안에 가지고 있음. 물건만이 아니라 증상·경험·계획도 '가지고' 있다고 말한다.", "schema": "have",
-     "examples": ["I have a headache.", "I have a fever.", "I have plans tonight."]},
-    {"w": "down", "core": "아래로 내려감 → 상태가 나빠지거나 가라앉음. 병이 '내려앉는' 그림.", "schema": "down",
-     "examples": ["I'm coming down with a cold.", "I feel a little down today.", "Calm down."]},
-    {"w": "off", "core": "붙어 있던 정상 상태에서 떨어져 나감 → '뭔가 평소랑 다르다'.", "schema": "off",
-     "examples": ["I feel a bit off today.", "Your voice sounds a little off.", "My game was way off today."]},
-    {"w": "get", "core": "어떤 것이 나에게 와서 생김. get some rest = 휴식을 '얻다'.", "schema": "get",
-     "examples": ["Get some rest.", "I got a cold.", "I'm getting better."]}
+    {
+      "w": "have",
+      "core": "내 영역 안에 가지고 있음. 물건만이 아니라 증상·경험·계획도 '가지고' 있다고 말한다.",
+      "schema": "have",
+      "examples": [
+        "I have a headache.",
+        "I have a fever.",
+        "I have plans tonight."
+      ]
+    },
+    {
+      "w": "down",
+      "core": "아래로 내려감 → 상태가 나빠지거나 가라앉음. 병이 '내려앉는' 그림.",
+      "schema": "down",
+      "examples": [
+        "I'm coming down with a cold.",
+        "I feel a little down today.",
+        "Calm down."
+      ]
+    },
+    {
+      "w": "off",
+      "core": "붙어 있던 정상 상태에서 떨어져 나감 → '뭔가 평소랑 다르다'.",
+      "schema": "off",
+      "examples": [
+        "I feel a bit off today.",
+        "Your voice sounds a little off.",
+        "My game was way off today."
+      ]
+    },
+    {
+      "w": "get",
+      "core": "어떤 것이 나에게 와서 생김. get some rest = 휴식을 '얻다'.",
+      "schema": "get",
+      "examples": [
+        "Get some rest.",
+        "I got a cold.",
+        "I'm getting better."
+      ]
+    }
   ],
-  "mission": "오늘 Gemini와 대화할 때 몸 상태를 'I'로 시작해서 말해 보세요. I have a ___ / I'm not feeling ___ / My ___ is killing me. 한 문장으로 끝내지 말고 because 나 so 로 한 번 더 이어 붙이기. 예: My back is killing me because I played 18 holes yesterday."
+  "mission": [
+    "오늘 Gemini와 대화할 때 몸 상태를 I 로 시작해서 말해 보세요.",
+    "- I have a ___",
+    "- I'm not feeling ___",
+    "- My ___ is killing me",
+    "한 문장으로 끝내지 말고 because 나 so 로 한 번 더 이어 붙이기. 예: My back is killing me because I played 18 holes yesterday."
+  ]
 }

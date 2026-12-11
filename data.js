@@ -7,8 +7,11 @@ window.LESSONS = [
    "title": "한국어는 '머리가 아파', 영어는 'I have a headache'",
    "body": [
     "한국어는 아픈 부위나 상태를 주인공으로 둡니다. '머리가 아파', '컨디션이 안 좋아'. 그대로 옮기면 My head is sick, My condition is bad 처럼 어색한 문장이 나옵니다.",
-    "영어는 먼저 '누가 + 어쩐다'를 정합니다. 몸 이야기의 주인공은 거의 항상 I 입니다. 그 뒤에 have(증상을 가지고 있다), feel(느낌), 또는 생생한 동사가 붙습니다.",
-    "세 가지 틀만 입에 붙이면 대부분의 몸 상태를 말할 수 있어요. I have a + 증상 / I'm (not) feeling + 상태 / My + 부위 + is killing me."
+    "영어는 먼저 '누가 + 어쩐다'를 정합니다. 몸 이야기의 주인공은 거의 항상 I 입니다. 그 뒤에 증상은 have, 느낌은 feel, 아니면 생생한 동사가 붙습니다.",
+    "이 세 가지 틀만 입에 붙이면 대부분의 몸 상태를 말할 수 있어요.",
+    "- I have a + 증상 → I have a headache.",
+    "- I'm (not) feeling + 상태 → I'm not feeling well.",
+    "- My + 부위 + is killing me → My back is killing me."
    ],
    "ko_order": [
     [
@@ -90,7 +93,13 @@ window.LESSONS = [
     ]
    }
   ],
-  "mission": "오늘 Gemini와 대화할 때 몸 상태를 'I'로 시작해서 말해 보세요. I have a ___ / I'm not feeling ___ / My ___ is killing me. 한 문장으로 끝내지 말고 because 나 so 로 한 번 더 이어 붙이기. 예: My back is killing me because I played 18 holes yesterday.",
+  "mission": [
+   "오늘 Gemini와 대화할 때 몸 상태를 I 로 시작해서 말해 보세요.",
+   "- I have a ___",
+   "- I'm not feeling ___",
+   "- My ___ is killing me",
+   "한 문장으로 끝내지 말고 because 나 so 로 한 번 더 이어 붙이기. 예: My back is killing me because I played 18 holes yesterday."
+  ],
   "date": "2026-12-11",
   "items": [
    {
