@@ -126,15 +126,15 @@
   // 이 표현을 Gemini 에게 물어보기: 질문 글을 복사하고 Gemini 를 연다(휴대폰에서는 Gemini 앱이 열린다). 입력창에 붙여 넣으면 된다.
   // Gemini 앱은 주소에 담긴 질문을 읽지 않아서, 글을 넘기는 길은 복사나 공유 창뿐이다
   function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button><small>질문 글이 복사돼요. Gemini 입력창에 붙여 넣으세요.</small></div>'; }
-  // 지침은 영어로(Gemini 가 더 정확히 따른다), 설명은 한국어로 받는다
+  // 지침은 영어로(Gemini 가 더 정확히 따른다), 설명은 한국어로 받는다.
+  // 흐름은 방법론(research/reports)의 순서: 그림으로 이해(짧게) -> 내 삶의 문장 -> 상황만 듣고 소리 내어 말하기 -> 바로 교정 -> 다시 꺼내기
   function askPrompt(en) {
-    return 'I am a Korean learner of English. I want to feel the expression "' + en + '" the way a native speaker does, not just translate it. ' +
-      "Use fitting images and videos so I can experience the concept, not only read about it.\n" +
-      "1. Pick the key word of this expression. In one or two sentences, describe the core mental picture a native speaker has for it, including its etymology.\n" +
-      "2. Show images or a video that let me see that picture.\n" +
-      "3. Explain how that picture leads to the meaning of this expression.\n" +
-      "4. Give 3 everyday spoken examples that use the same sense, each with a Korean translation.\n" +
-      "Write all explanations in Korean. Keep the example sentences in English. Keep it short. I will ask follow-up questions after your answer.";
+    return 'I am a Korean learner of English. Help me make the expression "' + en + '" come out of my mouth directly, without translating from Korean. ' +
+      "Write explanations in Korean. Keep every example sentence and every situation cue in English. Go one step at a time and wait for my answer before moving on.\n\n" +
+      "Step 1 - Picture (keep it short). Pick the key word or sentence frame of this expression. In 2-3 Korean sentences, describe the core mental picture a native speaker has for it. Mention the word origin only if it makes the picture clearer. Show one image or short video that lets me see that picture. Then show the sentence frame with a blank and 3 everyday variations of it.\n\n" +
+      "Step 2 - My life. Ask me in Korean for one real moment from my own work or day when I could have said this. Turn my moment into one natural English sentence that uses the expression, and have me say it out loud and send it back.\n\n" +
+      "Step 3 - Say it from the situation. Give me 4 short situations in English, one at a time, with no Korean and without showing the answer. I answer with a full sentence that starts with the subject and verb. After each answer, reply with More natural: '...' and a one-line reason in Korean, then have me repeat it. If I answer in Korean or get stuck, do not ask me to try again: give me the sentence right away and have me repeat it.\n\n" +
+      "Step 4 - Check. Ask again, in a new order, for the 2 situations I struggled with most. Finish with one line: the sentence frame and when to use it.";
   }
   function askGemini(btn) {
     // 페이지를 떠나기 전에 복사가 끝나야 하므로, 바로 끝나는 방식으로 먼저 복사한다(시험 페이지에서 휴대폰으로 확인한 순서)
