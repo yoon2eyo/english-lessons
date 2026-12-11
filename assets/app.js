@@ -123,19 +123,21 @@
   function watchLink(url, label) {
     return '<div class="watch"><a href="' + esc(url) + '" target="_blank" rel="noopener">▶ 영상에서 보기</a>' + (label ? '<small title="' + esc(label) + '">' + esc(label) + "</small>" : "") + "</div>";
   }
-  // 이 표현을 Gemini 에게 바로 물어보기: 질문 글을 휴대폰 공유 창으로 넘긴다(안드로이드에서 Gemini 를 고르면 입력된다).
-  // 공유가 안 되는 브라우저에서는 질문 글을 복사하고 Gemini 를 연다
-  function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button></div>'; }
+  // 이 표현을 Gemini 에게 물어보기: 질문 글을 복사하고 Gemini 를 연다(휴대폰에서는 Gemini 앱이 열린다). 입력창에 붙여 넣으면 된다.
+  // Gemini 앱은 주소에 담긴 질문을 읽지 않아서, 글을 넘기는 길은 복사나 공유 창뿐이다
+  function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button><small>질문 글이 복사돼요. Gemini 입력창에 붙여 넣으세요.</small></div>'; }
   function askPrompt(en) {
     return '영어 표현 "' + en + '" 에 대해 물어볼게요.\n설명은 한국어로, 예문은 영어로 짧게 해 주세요.\n' +
       "1) 이 표현에 쓰인 핵심 단어의 원래(사전적) 뜻과, 그 뜻이 이 표현에서 어떻게 이어지는지\n" +
       "2) 같은 단어를 쓰는 일상 회화 예문 3개(한국어 뜻 함께)\n답한 뒤에는 제가 이어서 질문할게요.";
   }
   function askGemini(btn) {
-    var text = askPrompt(btn.getAttribute("data-ask"));
-    function fallback() { copyText(text, btn); window.open("https://gemini.google.com/app", "_blank", "noopener"); }
-    if (!navigator.share) return fallback();
-    navigator.share({ text: text }).catch(function (e) { if (e.name !== "AbortError") fallback(); });
+    // 페이지를 떠나기 전에 복사가 끝나야 하므로, 바로 끝나는 방식으로 먼저 복사한다(시험 페이지에서 휴대폰으로 확인한 순서)
+    var text = askPrompt(btn.getAttribute("data-ask")), ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(function () {});
+    btn.textContent = "✅ 복사됨. Gemini 를 엽니다";
+    location.href = "https://gemini.google.com/app";
   }
   // 소리 버튼은 정답 안에 있어서, 정답을 열기 전에는 영상 링크처럼 숨는다(css)
   function recallCard(it, from, watch) {
