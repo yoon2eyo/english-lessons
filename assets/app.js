@@ -137,9 +137,10 @@
       "Step 2 - My life. Ask me in Korean for one real moment from my own work or day when I could have said this. Turn my moment into one natural English sentence that uses the expression, and have me say it out loud and send it back.\n\n" +
       "Step 3 - Use it twice. Give me 2 short situations in English, one at a time, with no Korean and without showing the answer. Make the two clearly different (one from work, one from everyday life) so that each needs a different variation of the frame, not the same sentence again. I answer with a full sentence that starts with the subject and verb. After each answer, reply with the line \u25b6 More natural: ... and a one-line reason in Korean. If I answer in Korean or get stuck, do not ask me to try again: give me the sentence right away. After the second one, finish with one line: the sentence frame and when to use it.";
   }
-  function askGemini(btn) {
+  function askGemini(btn) { openGemini(askPrompt(btn.getAttribute("data-ask")), btn); }
+  function openGemini(text, btn) {
     // 페이지를 떠나기 전에 복사가 끝나야 하므로, 바로 끝나는 방식으로 먼저 복사한다(시험 페이지에서 휴대폰으로 확인한 순서)
-    var text = askPrompt(btn.getAttribute("data-ask")), ta = document.createElement("textarea");
+    var ta = document.createElement("textarea");
     ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(function () {});
     btn.textContent = "✅ 복사됨. Gemini 를 엽니다";
@@ -225,8 +226,8 @@
       h += sec("mission", "미션", "오늘의 말하기 미션");
       if (L.mission) h += '<div class="card mission">' + para(L.mission) + "</div>";
       if (L.gemini) h += '<div class="card gem"><div class="gem-head"><div><b>🎙️ 이 레슨 맞춤 Gemini 프롬프트</b>' +
-        '<ol><li>복사 버튼을 누른다</li><li>Gemini 새 채팅에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작: 지난 이야기 다시 말하기 → 복습 표현 빠르게 말하기 → 오늘 이야기 → 다시 말하기 → 교정</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
-        '<button class="copy" id="copy-gem">📋 프롬프트 복사</button></div>' +
+        '<ol><li>아래 버튼을 누르면 지침이 복사되고 Gemini 가 열린다</li><li>새 채팅 입력창에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작: 지난 이야기 다시 말하기 → 복습 표현 빠르게 말하기 → 오늘 이야기 → 다시 말하기 → 교정</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
+        '<button class="copy" id="ask-gem">💬 Gemini에게 물어보기</button></div>' +
         '<p class="gem-note">오늘 표현이 필요한 쪽으로 Gemini가 대화를 이끌고, 한국어로 말하면 바로 영어 표현을 주고 따라 말하게 해요. 복습할 차례가 된 표현은 대화 초반에 Gemini가 상황만 말해 주면 바로 영어로 말해 보는 식으로 나와요. 끝에 따로 정리는 없어요.</p>' +
         '<details><summary>프롬프트 전문 보기</summary><pre id="gem-text">' + esc(L.gemini) + "</pre></details></div>";
     }
@@ -353,13 +354,8 @@
   }
 
   // ---- 동작 ----
-  function copyText(text, btn) {
-    function done() { var o = btn.textContent; btn.textContent = "✅ 복사됨"; setTimeout(function () { btn.textContent = o; }, 1800); }
-    function legacy() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
-  }
   document.addEventListener("click", function (ev) {
-    if (ev.target.id === "copy-gem") { copyText(LESSONS[pageId].gemini, ev.target); return; }
+    if (ev.target.id === "ask-gem") return openGemini(LESSONS[pageId].gemini, ev.target);
     var ask = ev.target.closest("[data-ask]");
     if (ask) return askGemini(ask);
     var b = ev.target.closest("[data-say]");
