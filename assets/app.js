@@ -1,6 +1,7 @@
 // 레슨 페이지 렌더러.
 // 레슨 데이터는 레슨마다 YYYY-MM/<id>.js, 레슨 목록은 manifest.js (lessons/manifest.py 가 html 을 훑어 생성),
 // 복습 일정은 chunks.js (tools/srs.py 가 생성). index.html 은 고정 파일이고 목록은 manifest.js 에서 읽는다.
+// 자료실 화면(library.html)은 library.js (tools/lesson.py build 가 생성)를 읽는다.
 (function () {
   "use strict";
   var LESSONS = window.LESSONS = window.LESSONS || {}, MANIFEST = window.MANIFEST || [], CHUNKS = window.CHUNKS || [];
@@ -40,16 +41,30 @@
     voice = vs.find(function (v) { return /natural|online/i.test(v.name); }) || vs[0] || null;
   }
   if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function speak(text, rate) {
-    if (!("speechSynthesis" in window)) return;
+  function speak(text, rate, ended) {
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US"; u.rate = rate; if (voice) u.voice = voice;
+    u.onend = u.onerror = ended;
     speechSynthesis.speak(u);
   }
-  function spk(text) {
-    var t = esc(text);
-    return '<button class="spk" data-say="' + t + '" title="듣기">🔊</button><button class="spk slow" data-say="' + t + '" data-rate="0.65" title="천천히">🐢</button>';
+  // 소리 버튼 하나: 처음엔 보통 속도, 같은 문장을 재생 중이나 끝난 직후(4초 안)에 다시 누르면 천천히, 또 누르면 보통 속도
+  var said = { text: "", slow: false, end: 0 };
+  function sayToggle(b) {
+    if (!("speechSynthesis" in window)) return;
+    var text = b.dataset.say, again = said.text === text && (speechSynthesis.speaking || Date.now() - said.end < 4000);
+    var me = said = { text: text, slow: again && !said.slow, end: Infinity };
+    document.querySelectorAll(".spk.slowly").forEach(function (x) { x.classList.remove("slowly"); });
+    b.classList.toggle("slowly", me.slow);
+    speak(text, me.slow ? 0.65 : 0.95, function () { if (said === me) { me.end = Date.now(); b.classList.remove("slowly"); } });
+  }
+  var SPK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>' +
+    '<path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  // 문장 + 끝에 소리 버튼. 마지막 단어와 버튼을 붙여 두어 버튼만 다음 줄로 떨어지지 않는다
+  function sayLine(text) {
+    var s = String(text), i = s.lastIndexOf(" ") + 1;
+    return esc(s.slice(0, i)) + '<span class="nw">' + esc(s.slice(i)) +
+      '<button class="spk" data-say="' + esc(s) + '" aria-label="듣기 (다시 누르면 천천히)">' + SPK_ICON + "</button></span>";
   }
 
   // ---- 그림 ----
@@ -77,16 +92,20 @@
     if (th.svg) h += '<div class="custom-svg">' + th.svg + "</div>";
     return h + "</div>";
   }
+  // 뉘앙스 · 함정 · 예문: 레슨 표현 카드와 자료실 화면이 같이 쓴다
+  function explain(it) {
+    var h = it.nuance ? '<div class="nuance"><span class="ic">💡</span><div>' + lines(it.nuance) + "</div></div>" : "";
+    if (it.trap) h += '<div class="trap"><span class="wrong">❌ ' + esc(it.trap.wrong) + "</span>" + lines(it.trap.why) + "</div>";
+    if (it.examples.length) h += '<ul class="ex">' + it.examples.map(function (e) { return "<li>" + sayLine(e) + "</li>"; }).join("") + "</ul>";
+    return h;
+  }
   function exprCard(it, i) {
     var h = '<article class="card expr">' + scene(it.scene) + '<div class="body">' +
       '<div class="idx">표현 ' + (i + 1) + " · L" + it.level + "</div>" +
       '<div class="sit">🎬 ' + esc(it.situation) + "</div>" +
-      '<div class="en">' + esc(it.en) + " " + spk(it.en) + "</div>" +
+      '<div class="en">' + sayLine(it.en) + "</div>" +
       (it.pattern ? '<span class="pattern">' + esc(it.pattern) + "</span>" : "") +
-      '<div class="ko veil hid ko-text">' + esc(it.ko) + "</div>" +
-      (it.nuance ? '<div class="nuance"><span class="ic">💡</span><div>' + lines(it.nuance) + "</div></div>" : "");
-    if (it.trap) h += '<div class="trap"><span class="wrong">❌ ' + esc(it.trap.wrong) + "</span>" + lines(it.trap.why) + "</div>";
-    if (it.examples.length) h += '<ul class="ex">' + it.examples.map(function (e) { return "<li>" + esc(e) + " " + spk(e) + "</li>"; }).join("") + "</ul>";
+      '<div class="ko veil hid ko-text">' + esc(it.ko) + "</div>" + explain(it);
     if (it.note) h += '<div class="note">' + lines(it.note) + "</div>";
     if (it.words.length) h += '<div class="chips">' + it.words.map(function (w) {
       return '<span class="chip">' + (w.schema ? schema(w.schema) : "") + "<span><b>" + esc(w.w) + "</b> " + esc(w.m) + "</span></span>";
@@ -97,16 +116,17 @@
   function wordCard(w) {
     return '<div class="card word">' + (w.svg || schema(w.schema)) + '<div><div class="w">' + esc(w.w) + "</div>" +
       '<div class="core">' + lines(w.core) + "</div>" +
-      (w.examples && w.examples.length ? "<ul>" + w.examples.map(function (e) { return "<li>" + esc(e) + " " + spk(e) + "</li>"; }).join("") + "</ul>" : "") +
+      (w.examples && w.examples.length ? "<ul>" + w.examples.map(function (e) { return "<li>" + sayLine(e) + "</li>"; }).join("") + "</ul>" : "") +
       "</div></div>";
   }
   // 그 표현을 실제로 말하는 영상 장면. 복습 카드에서는 정답(.veil)을 열어야 보인다(css)
   function watchLink(url, label) {
     return '<div class="watch"><a href="' + esc(url) + '" target="_blank" rel="noopener">▶ 영상에서 보기</a>' + (label ? '<small title="' + esc(label) + '">' + esc(label) + "</small>" : "") + "</div>";
   }
+  // 소리 버튼은 정답 안에 있어서, 정답을 열기 전에는 영상 링크처럼 숨는다(css)
   function recallCard(it, from, watch) {
     return '<div class="card rc' + (it.scene ? "" : " txt") + '">' + (it.scene ? scene(it.scene) : "") + '<div class="b"><div class="q">🎬 ' + esc(it.situation) + "</div>" +
-      '<div class="a veil hid">' + esc(it.en) + "</div>" + '<div>' + spk(it.en) + "</div>" + (watch ? watchLink(watch) : "") +
+      '<div class="a veil hid">' + sayLine(it.en) + "</div>" + (watch ? watchLink(watch) : "") +
       (from ? '<div class="from">' + esc(from) + "</div>" : "") + "</div></div>";
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -132,39 +152,55 @@
       return recallCard({ scene: it && it.scene, situation: c.situation, en: c.en }, m ? m.date + " · " + m.title : "대화에서 얻은 표현", c.watch);
     });
     return cards.length ? '<div class="grid recall">' + shuffle(cards).join("") + "</div>"
-      : '<p class="empty">오늘 복습할 표현이 없어요.</p>';
+      : '<p class="empty">오늘 복습할 표현이 없어요.' + nextReview() + "</p>";
+  }
+  // 다음 복습일과 그날 복습할 표현 수 (chunks.js 에는 쉬는 표현이 이미 빠져 있다)
+  function nextReview() {
+    var today = todayYmd(), later = CHUNKS.map(function (c) { return c.next; }).filter(function (d) { return d && d > today; }).sort();
+    if (!later.length) return "";
+    var d = later[0], days = Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
+    var when = days === 1 ? "내일" : days === 2 ? "모레" : days + "일 뒤";
+    return '<br><b class="next">다음 복습: ' + when + "(" + d.slice(5) + ") " + later.filter(function (x) { return x === d; }).length + "개</b>";
   }
   function fillReview(chunks) {
     var box = document.getElementById("review");
-    if (!box) return;
+    if (!box) return syncToolbar();
     loadLessons(chunks.filter(function (c) { return c.ref && byRef[c.ref]; }).map(function (c) { return byRef[c.ref].id; }),
-      function () { box.innerHTML = reviewCards(chunks); });
+      function () { box.innerHTML = reviewCards(chunks); syncToolbar(); });
   }
   function toolbar() {
     return '<div class="toolbar"><button id="t-ko">한국어 뜻 모두 보기</button><button id="t-all">정답 모두 보기</button></div>';
+  }
+  // 가릴 것이 없는 화면에서는 버튼을 숨긴다
+  function syncToolbar() {
+    var ko = document.getElementById("t-ko"), all = document.getElementById("t-all");
+    if (ko) ko.hidden = !app.querySelector(".ko-text");
+    if (all) all.hidden = !app.querySelector(".veil");
   }
 
   // ---- 페이지 ----
   function renderLesson(L) {
     var idx = MANIFEST.findIndex(function (m) { return m.id === L.id; }), n = 0;
-    var h = '<div class="top"><a href="' + base + 'index.html">← 레슨 모음</a>' + toolbar() + "</div>" +
+    // 섹션 제목. data-short 는 위쪽 고정 막대의 바로가기 이름
+    function sec(key, short, title) { return '<h2 id="s-' + key + '" data-short="' + short + '"><span class="num">' + (++n) + "</span>" + title + "</h2>"; }
+    var h = '<nav class="bar"><a href="' + base + 'index.html">← 레슨 모음</a><span class="jump"></span></nav><div class="top">' + toolbar() + "</div>" +
       '<div class="lead">' + esc(L.date) + (idx >= 0 ? " · 레슨 " + (idx + 1) : "") + "</div><h1>" + esc(L.title) + '</h1>' + para(L.intro, "lead");
     var own = L.items.map(function (it) { return it.ref; });
     var due = dueChunks(todayYmd()).filter(function (c) { return own.indexOf(c.ref) < 0; });
-    if (due.length) h += '<h2><span class="num">' + (++n) + "</span>먼저 복습: 장면 보고 영어로 말하기</h2>" +
+    if (due.length) h += sec("review", "복습", "먼저 복습: 장면 보고 영어로 말하기") +
       '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요. 그림과 상황만 보고 소리 내어 말해 본 다음 눌러서 확인하세요. 한국어로 옮기지 말고 장면에서 바로.</p>' + '<div id="review"></div>';
-    h += '<h2><span class="num">' + (++n) + "</span>영어식 사고 포인트</h2>" + thinking(L.thinking);
-    h += '<h2><span class="num">' + (++n) + "</span>오늘의 표현</h2>" +
-      '<p class="lead">그림 → 상황 → 영어 순서로 보세요. 한국어 뜻은 가려 두었어요. 🔊로 듣고 따라 말하기 3번.</p>' +
+    h += sec("think", "사고", "영어식 사고 포인트") + thinking(L.thinking);
+    h += sec("expr", "표현", "오늘의 표현") +
+      '<p class="lead">그림 → 상황 → 영어 순서로 보세요. 한국어 뜻은 가려 두었어요. 🔊로 듣고 따라 말하기 3번. 같은 버튼을 한 번 더 누르면 천천히 들려요.</p>' +
       '<div class="grid">' + L.items.map(exprCard).join("") + "</div>";
-    if (L.words && L.words.length) h += '<h2><span class="num">' + (++n) + "</span>핵심 단어: 그림으로 잡는 뜻</h2>" +
+    if (L.words && L.words.length) h += sec("words", "단어", "핵심 단어: 그림으로 잡는 뜻") +
       '<p class="lead">단어를 한국어 뜻 하나로 외우지 말고, 그림 하나로 기억하세요. 그 그림이 여러 표현으로 뻗어 나가요.</p>' +
       '<div class="grid words">' + L.words.map(wordCard).join("") + "</div>";
-    h += '<h2><span class="num">' + (++n) + "</span>인출 연습: 장면만 보고 말하기</h2>" +
+    h += sec("recall", "인출", "인출 연습: 장면만 보고 말하기") +
       '<p class="lead">순서를 섞었어요. 3초 안에 입으로 말해 보고, 막히면 눌러서 확인 → 다시 말하기.</p>' +
       '<div class="grid recall">' + shuffle(L.items.map(function (it) { return recallCard(it); })).join("") + "</div>";
     if (L.mission || L.gemini) {
-      h += '<h2><span class="num">' + (++n) + '</span>오늘의 말하기 미션</h2>';
+      h += sec("mission", "미션", "오늘의 말하기 미션");
       if (L.mission) h += '<div class="card mission">' + para(L.mission) + "</div>";
       if (L.gemini) h += '<div class="card gem"><div class="gem-head"><div><b>🎙️ 이 레슨 맞춤 Gemini 프롬프트</b>' +
         '<ol><li>복사 버튼을 누른다</li><li>Gemini 새 채팅에 붙여 넣고 전송</li><li>같은 채팅에서 <b>Live</b> 시작: 지난 이야기 다시 말하기 → 복습 표현 빠르게 말하기 → 오늘 이야기 → 다시 말하기 → 교정</li><li>끝나면 채팅 공유 링크를 Claude에게 붙여 넣기</li></ol></div>' +
@@ -176,6 +212,9 @@
     h += '<div class="nav"><span>' + (prev ? '<a href="' + base + prev.path + '">← ' + esc(prev.title) + "</a>" : "") + "</span><span>" +
       (next ? '<a href="' + base + next.path + '">' + esc(next.title) + " →</a>" : "") + "</span></div>";
     app.innerHTML = h;
+    app.querySelector(".bar .jump").innerHTML = Array.prototype.map.call(app.querySelectorAll("h2[data-short]"), function (s) {
+      return '<a href="#' + s.id + '">' + esc(s.dataset.short) + "</a>";
+    }).join("");
     fillReview(due);
   }
   function monthLabel(ym) { return ym.slice(0, 4) + "년 " + (+ym.slice(5)) + "월"; }
@@ -187,7 +226,12 @@
       '<p class="lead">레슨 ' + MANIFEST.length + "개 · 표현 " + total + "개 · 오늘 " + esc(today) + "</p>" +
       '<h2><span class="num">1</span>오늘의 복습</h2>' +
       '<p class="lead">표현 은행에서 오늘 복습할 차례가 된 표현이에요(대화에서 얻은 표현 + 레슨 표현). 장면만 보고 영어로 말한 뒤 눌러서 확인하세요.</p>' +
-      '<div id="review"></div><h2><span class="num">2</span>모든 레슨</h2>' +
+      '<div id="review"></div><h2><span class="num">2</span>표현 자료실</h2>' +
+      '<p class="lead">강의와 실제 개발 영상에서 모은 표현을 주제별로 찾아보세요. ▶ 표시가 있으면 그 말을 하는 영상 장면을 바로 볼 수 있어요.</p>' +
+      '<div class="shortcuts">' + ["meeting", "dev", "ai", "all"].map(function (t) {
+        return '<a href="library.html#' + t + '">' + TOPIC_KO[t] + "</a>";
+      }).join("") + "</div>" +
+      '<h2><span class="num">3</span>모든 레슨</h2>' +
       (months.length ? "" : '<p class="empty">아직 레슨이 없어요.</p>') +
       months.map(function (ym, i) {
         return '<details class="month"' + (i ? "" : " open") + "><summary>" + monthLabel(ym) + '<span class="cnt">레슨 ' + by[ym].length + '개</span></summary><div class="grid list">' +
@@ -201,6 +245,91 @@
     fillReview(due);
   }
 
+  // ---- 자료실 ----
+  // 참고용 화면이라 가리지 않는다. 주제 하나 + 검색 + 영상 있는 것만, 한 번에 60개씩
+  var TOPIC_KO = { meeting: "회의", dev: "개발", ai: "코딩 에이전트", all: "전체", daily: "일상", work: "일", golf: "골프", sports: "운동",
+    feeling: "기분", health: "몸 상태", food: "음식", shopping: "쇼핑", travel: "여행", family: "가족", friends: "친구", phone: "전화",
+    learning: "공부", opinion: "의견", request: "부탁", reaction: "맞장구", smalltalk: "스몰토크", plan: "계획", problem: "문제",
+    time: "시간", money: "돈", weather: "날씨", home: "집" };
+  var MAIN_TOPICS = ["meeting", "dev", "ai"], PAGE_SIZE = 60;
+  function renderLibrary(rows) {
+    var byId = {}, counts = {};
+    rows.forEach(function (e) {
+      byId[e.id] = e;
+      e.hay = [e.en, e.ko, e.situation, e.pattern].join("\n").toLowerCase();
+      e.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    });
+    var more = ["all"].concat(Object.keys(counts).filter(function (t) { return MAIN_TOPICS.indexOf(t) < 0; })
+      .sort(function (a, b) { return counts[b] - counts[a]; }));
+    var topics = MAIN_TOPICS.concat(more), want = location.hash.slice(1);
+    var st = { topic: topics.indexOf(want) >= 0 ? want : "meeting", q: "", video: false, list: [], shown: 0 };
+    function btn(t) { return '<button data-topic="' + t + '">' + esc(TOPIC_KO[t] || t) + '<span class="n"></span></button>'; }
+    app.innerHTML = '<div class="top"><a href="' + base + 'index.html">← 레슨 모음</a></div><h1>표현 자료실</h1>' +
+      '<p class="lead">표현 ' + rows.length + "개. 줄을 누르면 뜻·쓰임·예문이 펼쳐져요. ▶ 표시는 실제로 그 말을 하는 영상 장면이 있다는 뜻이에요.</p>" +
+      '<div class="topics">' + MAIN_TOPICS.map(btn).join("") + "</div>" +
+      '<details class="more"' + (MAIN_TOPICS.indexOf(st.topic) < 0 ? " open" : "") + '><summary>주제 더 보기</summary><div class="topics">' + more.map(btn).join("") + "</div></details>" +
+      '<div class="find"><input id="lib-q" type="search" placeholder="영어·한국어로 찾기 (예: deploy, 회의)" autocomplete="off">' +
+      '<button id="lib-video">▶ 영상 있는 것만</button></div><p class="cnt" id="lib-cnt"></p>' +
+      '<div class="llist card" id="lib-list"></div><button id="lib-more" class="more-btn" hidden></button>';
+    var list = document.getElementById("lib-list"), moreBtn = document.getElementById("lib-more");
+    function inTopic(e, t) { return t === "all" || e.tags.indexOf(t) >= 0; }
+    function match(e) { return (!st.q || e.hay.indexOf(st.q) >= 0) && (!st.video || e.watch); }
+    function row(e) {
+      return '<div class="lrow" data-id="' + esc(e.id) + '"><div class="lhead"><div class="len">' + sayLine(e.en) + "</div>" +
+        '<div class="lsit">' + esc(e.situation) + (e.watch ? ' <span class="vid" title="영상 장면 있음">▶</span>' : "") + "</div></div></div>";
+    }
+    function detail(e) {
+      return '<div class="ldetail"><div class="ko">' + esc(e.ko) + "</div>" + (e.pattern ? '<span class="pattern">' + esc(e.pattern) + "</span>" : "") +
+        explain(e) + (e.watch ? watchLink(e.watch.url, e.watch.label) : "") + "</div>";
+    }
+    function showMore() {
+      list.insertAdjacentHTML("beforeend", st.list.slice(st.shown, st.shown + PAGE_SIZE).map(row).join(""));
+      st.shown = Math.min(st.list.length, st.shown + PAGE_SIZE);
+      moreBtn.hidden = st.shown >= st.list.length;
+      moreBtn.textContent = "더 보기 (남은 " + (st.list.length - st.shown) + "개)";
+    }
+    function draw() {
+      var hits = {};
+      topics.forEach(function (t) { hits[t] = 0; });
+      rows.forEach(function (e) { if (match(e)) { hits.all++; e.tags.forEach(function (t) { hits[t]++; }); } });
+      st.list = rows.filter(function (e) { return inTopic(e, st.topic) && match(e); });
+      st.shown = 0;
+      var cnt = document.getElementById("lib-cnt"), vids = st.list.filter(function (e) { return e.watch; }).length;
+      cnt.textContent = (TOPIC_KO[st.topic] || st.topic) + " · " + st.list.length + "개" + (st.video ? "" : " (▶ 영상 " + vids + "개)");
+      if (!st.list.length) {
+        var elsewhere = topics.filter(function (t) { return t !== "all" && hits[t]; });
+        cnt.insertAdjacentHTML("beforeend", elsewhere.length
+          ? '<span class="elsewhere"> 이 주제에는 없어요. 다른 주제: ' + elsewhere.map(btn).join("") + "</span>" : " 찾는 표현이 없어요.");
+      }
+      app.querySelectorAll("[data-topic]").forEach(function (b) {
+        b.classList.toggle("on", b.dataset.topic === st.topic);
+        b.querySelector(".n").textContent = hits[b.dataset.topic];
+      });
+      list.innerHTML = "";
+      list.hidden = !st.list.length;
+      showMore();
+    }
+    app.addEventListener("click", function (ev) {
+      var t = ev.target.closest("[data-topic]");
+      if (t) {
+        st.topic = t.dataset.topic;
+        history.replaceState(null, "", "#" + st.topic);
+        if (MAIN_TOPICS.indexOf(st.topic) < 0) app.querySelector("details.more").open = true;
+        return draw();
+      }
+      if (ev.target.id === "lib-video") { st.video = !st.video; ev.target.classList.toggle("on", st.video); return draw(); }
+      if (ev.target === moreBtn) return showMore();
+      var head = !ev.target.closest("[data-say]") && ev.target.closest(".lhead");
+      if (head) {
+        var r = head.parentNode, open = r.querySelector(".ldetail");
+        if (open) open.remove(); else r.insertAdjacentHTML("beforeend", detail(byId[r.dataset.id]));
+        r.classList.toggle("open", !open);
+      }
+    });
+    document.getElementById("lib-q").addEventListener("input", function (ev) { st.q = ev.target.value.trim().toLowerCase(); draw(); });
+    draw();
+  }
+
   // ---- 동작 ----
   function copyText(text, btn) {
     function done() { var o = btn.textContent; btn.textContent = "✅ 복사됨"; setTimeout(function () { btn.textContent = o; }, 1800); }
@@ -210,7 +339,7 @@
   document.addEventListener("click", function (ev) {
     if (ev.target.id === "copy-gem") { copyText(LESSONS[pageId].gemini, ev.target); return; }
     var b = ev.target.closest("[data-say]");
-    if (b) { speak(b.dataset.say, +(b.dataset.rate || 0.95)); return; }
+    if (b) return sayToggle(b);
     var v = ev.target.closest(".veil");
     if (v) { v.classList.toggle("hid"); return; }
     if (ev.target.id === "t-ko" || ev.target.id === "t-all") {
@@ -222,6 +351,7 @@
   });
 
   if (page === "index") renderIndex();
+  else if (page === "library") renderLibrary(window.LIBRARY || []);
   else {
     var L = LESSONS[pageId];
     if (L) renderLesson(L); else app.innerHTML = '<p>레슨을 찾을 수 없어요: ' + esc(pageId) + ' · <a href="' + base + 'index.html">레슨 모음</a></p>';
