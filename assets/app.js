@@ -127,14 +127,14 @@
   // Gemini 앱은 주소에 담긴 질문을 읽지 않아서, 글을 넘기는 길은 복사나 공유 창뿐이다
   function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button><small>질문 글이 복사돼요. Gemini 입력창에 붙여 넣으세요.</small></div>'; }
   // 지침은 영어로(Gemini 가 더 정확히 따른다), 설명은 한국어로 받는다.
-  // 흐름은 방법론(research/reports)의 순서: 그림으로 이해(짧게) -> 내 삶의 문장 -> 상황만 듣고 소리 내어 말하기 -> 바로 교정 -> 다시 꺼내기
+  // 흐름은 방법론(research/reports)의 순서: 그림으로 이해(짧게) -> 내 삶의 문장 -> 서로 다른 상황 2개에서 말하기 + 바로 교정.
+  // 상황을 4개로 늘리거나 끝에 다시 묻는 단계를 두면 단순 반복처럼 느껴진다(학습자 사용 후기, 2026-12-11)
   function askPrompt(en) {
     return 'I am a Korean learner of English. Help me make the expression "' + en + '" come out of my mouth directly, without translating from Korean. ' +
       "Write explanations in Korean. Keep every example sentence and every situation cue in English. Go one step at a time and wait for my answer before moving on.\n\n" +
       "Step 1 - Picture (keep it short). Pick the key word or sentence frame of this expression. In 2-3 Korean sentences, describe the core mental picture a native speaker has for it. Mention the word origin only if it makes the picture clearer. Show one image or short video that lets me see that picture. Then show the sentence frame with a blank and 3 everyday variations of it.\n\n" +
       "Step 2 - My life. Ask me in Korean for one real moment from my own work or day when I could have said this. Turn my moment into one natural English sentence that uses the expression, and have me say it out loud and send it back.\n\n" +
-      "Step 3 - Say it from the situation. Give me 4 short situations in English, one at a time, with no Korean and without showing the answer. I answer with a full sentence that starts with the subject and verb. After each answer, reply with More natural: '...' and a one-line reason in Korean, then have me repeat it. If I answer in Korean or get stuck, do not ask me to try again: give me the sentence right away and have me repeat it.\n\n" +
-      "Step 4 - Check. Ask again, in a new order, for the 2 situations I struggled with most. Finish with one line: the sentence frame and when to use it.";
+      "Step 3 - Use it twice. Give me 2 short situations in English, one at a time, with no Korean and without showing the answer. Make the two clearly different (one from work, one from everyday life) so that each needs a different variation of the frame, not the same sentence again. I answer with a full sentence that starts with the subject and verb. After each answer, reply with More natural: '...' and a one-line reason in Korean. If I answer in Korean or get stuck, do not ask me to try again: give me the sentence right away. After the second one, finish with one line: the sentence frame and when to use it.";
   }
   function askGemini(btn) {
     // 페이지를 떠나기 전에 복사가 끝나야 하므로, 바로 끝나는 방식으로 먼저 복사한다(시험 페이지에서 휴대폰으로 확인한 순서)
