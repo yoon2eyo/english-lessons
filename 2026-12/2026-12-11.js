@@ -286,7 +286,9 @@
     "why": "go to the hospital은 응급 상황이나 큰 병·부상으로 큰 병원에 갈 때 쓴다. 감기면 go see a doctor"
    },
    "examples": [
-    "I'm going to see a doctor today."
+    "I'm going to see a doctor today.",
+    "Your back still hurts? You should go see a doctor.",
+    "I took my son to see a doctor this morning."
    ],
    "watch": {
     "url": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=391s",
