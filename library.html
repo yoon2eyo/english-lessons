@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>표현 자료실</title><link rel="stylesheet" href="assets/app.css"></head>
+<title>표현 자료실</title><script>document.write('<link rel="stylesheet" href="assets/app.css?t='+Date.now()+'">')</script></head>
 <body data-page="library" data-base=""><main id="app"></main>
-<script src="library.js"></script><script src="assets/app.js"></script></body></html>
-
+<script>document.write(["library.js", "assets/app.js"].map(function(s){return '<script src="'+s+'?t='+Date.now()+'"><\/script>'}).join(""))</script></body></html>
