@@ -98,5 +98,59 @@ window.CHUNKS = [
   "box": 0,
   "next": "2026-12-12",
   "watch": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=391s"
+ },
+ {
+  "id": "c0012",
+  "en": "Do you have any plans this weekend?",
+  "situation": "에둘러 상대 일정을 물을 때",
+  "ref": "-SnSgKYIKOM:05",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=-SnSgKYIKOM&t=356s"
+ },
+ {
+  "id": "c0013",
+  "en": "Tomorrow I can sleep in.",
+  "situation": "다음 날 일정이 없어 늦게까지 잘 수 있을 때",
+  "ref": "iGBRqzBtcHY:07",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=iGBRqzBtcHY&t=1627s"
+ },
+ {
+  "id": "c0014",
+  "en": "We're going to try to take it easy and keep it cool today.",
+  "situation": "덥거나 피곤해서 하루를 느긋하게 보내려 할 때",
+  "ref": "RZ4ImCrFHAY:03",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=RZ4ImCrFHAY&t=348s"
+ },
+ {
+  "id": "c0015",
+  "en": "I try to spend time with my son on weekends.",
+  "situation": "바쁜 평일 대신 주말을 어떻게 쓰는지 말할 때",
+  "ref": "coach-my-life:40",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=HzaVgCPDOeE&t=1394s"
+ },
+ {
+  "id": "c0016",
+  "en": "I keep putting off cleaning it.",
+  "situation": "해야 하는 집안일 등을 자꾸 미루고 있다고 인정할 때",
+  "ref": "87ap9sI-IaY:05",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=87ap9sI-IaY&t=694s"
+ },
+ {
+  "id": "c0017",
+  "en": "I was tired, so I went to bed early.",
+  "situation": "어제 저녁에 한 일을 이어서 말할 때",
+  "ref": "coach-korean-traps:57",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
  }
 ];

@@ -1,0 +1,200 @@
+{
+  "id": "2026-12-12",
+  "title": "주말 말하기: 쉬운 동사 하나에 작은 말 붙이기",
+  "intro": "출퇴근도 미팅도 없는 주말이다. 늦잠, 쉬기, 아들과 보내는 시간, 미뤄 둔 집안일을 영어로 말해 본다. 오늘은 어려운 단어 대신 쉬운 동사에 작은 말을 붙여 쓰는 법을 익힌다.",
+  "thinking": {
+    "title": "한국어는 '늦잠 자다', 영어는 'sleep + in'",
+    "body": [
+      "한국어는 '늦잠', '휴식', '연기' 같은 낱말 하나로 뜻을 담는다.",
+      "영어 원어민은 쉬운 동사에 작은 말을 붙인다.",
+      "- 늦잠 자다 → sleep in",
+      "- 쉬엄쉬엄 지내다 → take it easy",
+      "- 미루다 → put off",
+      "- 시간을 보내다 → spend time with",
+      "사전식 단어(oversleep, postpone, rest)를 찾지 말고 쉬운 동사부터 꺼낸다."
+    ],
+    "ko_order": [
+      [
+        "토요일이라",
+        "X"
+      ],
+      [
+        "나는",
+        "S"
+      ],
+      [
+        "늦잠",
+        "O"
+      ],
+      [
+        "잘 수 있어",
+        "V"
+      ]
+    ],
+    "en_order": [
+      [
+        "I",
+        "S"
+      ],
+      [
+        "can sleep in",
+        "V"
+      ],
+      [
+        "because it's Saturday",
+        "X"
+      ]
+    ]
+  },
+  "items": [
+    {
+      "ref": "-SnSgKYIKOM:05",
+      "scene": {
+        "emoji": [
+          "📅",
+          "🤔",
+          "🙋"
+        ],
+        "caption": "금요일 퇴근길, 동료에게 주말 계획 묻기",
+        "bg": "linear-gradient(135deg,#fde68a,#fca5a5)"
+      },
+      "words": [
+        {
+          "w": "plans",
+          "m": "약속·계획 (늘 복수)"
+        }
+      ]
+    },
+    {
+      "ref": "iGBRqzBtcHY:07",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#dbeafe'/><rect x='170' y='20' width='70' height='60' fill='#fde68a' stroke='#92400e' stroke-width='3'/><circle cx='205' cy='50' r='16' fill='#f59e0b'/><rect x='20' y='110' width='200' height='50' rx='8' fill='#a78bfa'/><rect x='20' y='150' width='200' height='12' fill='#6d28d9'/><circle cx='55' cy='105' r='18' fill='#fcd34d'/><path d='M47 103 q4 3 8 0 M58 103 q4 3 8 0' stroke='#333' stroke-width='2' fill='none'/><rect x='70' y='98' width='140' height='30' rx='10' fill='#c4b5fd'/><text x='95' y='80' font-size='18' fill='#475569'>z z z</text><circle cx='130' cy='45' r='18' fill='#fff' stroke='#333' stroke-width='3'/><path d='M130 45 v-10 M130 45 h8' stroke='#333' stroke-width='3'/></svg>",
+      "words": [
+        {
+          "w": "sleep in",
+          "m": "일부러 늦게까지 자다",
+          "schema": "in"
+        }
+      ]
+    },
+    {
+      "ref": "RZ4ImCrFHAY:03",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#dcfce7'/><rect x='30' y='100' width='170' height='45' rx='12' fill='#f97316'/><rect x='30' y='75' width='30' height='70' rx='10' fill='#ea580c'/><rect x='170' y='75' width='30' height='70' rx='10' fill='#ea580c'/><circle cx='85' cy='80' r='18' fill='#fcd34d'/><path d='M78 82 q7 6 14 0' stroke='#333' stroke-width='2' fill='none'/><rect x='95' y='85' width='70' height='22' rx='10' fill='#60a5fa'/><rect x='215' y='60' width='30' height='40' rx='4' fill='#fff' stroke='#333' stroke-width='2'/><path d='M222 60 q8 -15 16 0' stroke='#94a3b8' stroke-width='2' fill='none'/><rect x='40' y='160' width='50' height='30' fill='#64748b'/></svg>",
+      "words": [
+        {
+          "w": "take it easy",
+          "m": "무리하지 않고 쉬엄쉬엄",
+          "schema": "take"
+        }
+      ]
+    },
+    {
+      "ref": "coach-my-life:40",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#fef3c7'/><rect x='70' y='30' width='120' height='75' rx='6' fill='#1e293b'/><rect x='78' y='38' width='104' height='59' fill='#38bdf8'/><circle cx='110' cy='68' r='8' fill='#ef4444'/><circle cx='150' cy='68' r='8' fill='#22c55e'/><circle cx='80' cy='130' r='20' fill='#fcd34d'/><rect x='58' y='150' width='44' height='45' rx='10' fill='#3b82f6'/><circle cx='175' cy='140' r='15' fill='#fcd34d'/><rect x='158' y='155' width='34' height='40' rx='10' fill='#ef4444'/><rect x='95' y='155' width='22' height='12' rx='4' fill='#111'/><rect x='145' y='162' width='22' height='12' rx='4' fill='#111'/><path d='M74 128 q6 5 12 0 M169 138 q6 5 12 0' stroke='#333' stroke-width='2' fill='none'/></svg>",
+      "words": [
+        {
+          "w": "spend time with",
+          "m": "~와 시간을 보내다"
+        }
+      ]
+    },
+    {
+      "ref": "87ap9sI-IaY:05",
+      "scene": {
+        "emoji": [
+          "🧺",
+          "🧹",
+          "😅",
+          "➡️",
+          "🛋️"
+        ],
+        "caption": "치워야 하는데 소파로 가는 주말",
+        "bg": "linear-gradient(135deg,#e0e7ff,#fbcfe8)"
+      },
+      "words": [
+        {
+          "w": "put off",
+          "m": "미루다",
+          "schema": "off"
+        }
+      ]
+    },
+    {
+      "ref": "coach-korean-traps:57",
+      "scene": {
+        "emoji": [
+          "😪",
+          "➡️",
+          "🛏️",
+          "🌙"
+        ],
+        "caption": "피곤해서 금요일 밤 일찍 잤다",
+        "bg": "linear-gradient(135deg,#1e3a8a,#6366f1)"
+      },
+      "words": [
+        {
+          "w": "so",
+          "m": "그래서 (두 문장을 한 호흡으로)"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "w": "in",
+      "core": "안에 머무름. sleep in = 침대 '안에' 더 머물러 있다.",
+      "schema": "in",
+      "examples": [
+        "I slept in on Saturday.",
+        "Let's stay in tonight.",
+        "We let him sleep in."
+      ]
+    },
+    {
+      "w": "off",
+      "core": "붙어 있던 것에서 떨어져 나감. put off = 할 일을 지금에서 떼어 뒤로 밀어 둔다.",
+      "schema": "off",
+      "examples": [
+        "I keep putting off cleaning my room.",
+        "Don't put it off.",
+        "My game was way off today."
+      ]
+    },
+    {
+      "w": "take",
+      "core": "어떤 것을 내 쪽으로 가져가 받아들임. take it easy = 상황을 '쉽게' 받아들인다.",
+      "schema": "take",
+      "examples": [
+        "Take it easy this weekend.",
+        "I'm going to take a nap.",
+        "Let's take a break."
+      ]
+    },
+    {
+      "w": "spend",
+      "core": "가진 것(돈·시간)을 꺼내 쓴다. 시간도 돈처럼 '쓴다'.",
+      "examples": [
+        "I spent the whole day at home.",
+        "I spent time with my son.",
+        "We spent two hours playing games."
+      ],
+      "svg": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><circle cx='70' cy='100' r='45' fill='#fff' stroke='#334155' stroke-width='5'/><path d='M70 100 v-28 M70 100 h22' stroke='#334155' stroke-width='5'/><path d='M125 100 h50' stroke='#f97316' stroke-width='6'/><path d='M165 88 l14 12 l-14 12' fill='none' stroke='#f97316' stroke-width='6'/><circle cx='215' cy='80' r='14' fill='#3b82f6'/><circle cx='215' cy='130' r='12' fill='#ef4444'/></svg>"
+    }
+  ],
+  "mission": [
+    "오늘 대화에서 주말 계획이나 보낸 이야기를 하며 표현을 3개 이상 쓴다.",
+    "- It's Saturday, so I can sleep in.",
+    "- I'm going to take it easy because I worked hard this week.",
+    "- I try to spend time with my son on weekends, so we played Nintendo.",
+    "- I keep putting off cleaning, but I'll do it tomorrow."
+  ],
+  "gemini": {
+    "life": "I commute an hour each way on weekdays, so on weekends I like to rest, play golf, and play Nintendo with my 5th-grade son.",
+    "last_story": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
+    "focus": [
+      "Theme: my weekend. In step 3 (My day), ask what I'm going to do (or did) this weekend: sleeping in, resting, time with my son and wife, chores I keep putting off, golf.",
+      "English thinking point: use easy verbs + small words instead of dictionary words. Push the frames: 'I can sleep in.' / 'I'm going to take it easy.' / 'I try to spend time with ___.' / 'I keep putting off ___-ing.'",
+      "If I say 'I can oversleep' (on purpose), 'I postpone cleaning', or chop sentences like 'I was tired. I sleep early.', give me the natural version right away and have me repeat it.",
+      "When I answer short, ask 'Why?' or 'And then?' so I link with because / so / but."
+    ]
+  }
+}
