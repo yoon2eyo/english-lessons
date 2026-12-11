@@ -111,7 +111,7 @@
       return '<span class="chip">' + (w.schema ? schema(w.schema) : "") + "<span><b>" + esc(w.w) + "</b> " + esc(w.m) + "</span></span>";
     }).join("") + "</div>";
     if (it.watch) h += watchLink(it.watch.url, it.watch.label);
-    return h + "</div></article>";
+    return h + askButton(it.en) + "</div></article>";
   }
   function wordCard(w) {
     return '<div class="card word">' + (w.svg || schema(w.schema)) + '<div><div class="w">' + esc(w.w) + "</div>" +
@@ -122,6 +122,20 @@
   // 그 표현을 실제로 말하는 영상 장면. 복습 카드에서는 정답(.veil)을 열어야 보인다(css)
   function watchLink(url, label) {
     return '<div class="watch"><a href="' + esc(url) + '" target="_blank" rel="noopener">▶ 영상에서 보기</a>' + (label ? '<small title="' + esc(label) + '">' + esc(label) + "</small>" : "") + "</div>";
+  }
+  // 이 표현을 Gemini 에게 바로 물어보기: 질문 글을 휴대폰 공유 창으로 넘긴다(안드로이드에서 Gemini 를 고르면 입력된다).
+  // 공유가 안 되는 브라우저에서는 질문 글을 복사하고 Gemini 를 연다
+  function askButton(en) { return '<div class="ask"><button data-ask="' + esc(en) + '">💬 Gemini에게 물어보기</button></div>'; }
+  function askPrompt(en) {
+    return '영어 표현 "' + en + '" 에 대해 물어볼게요.\n설명은 한국어로, 예문은 영어로 짧게 해 주세요.\n' +
+      "1) 이 표현에 쓰인 핵심 단어의 원래(사전적) 뜻과, 그 뜻이 이 표현에서 어떻게 이어지는지\n" +
+      "2) 같은 단어를 쓰는 일상 회화 예문 3개(한국어 뜻 함께)\n답한 뒤에는 제가 이어서 질문할게요.";
+  }
+  function askGemini(btn) {
+    var text = askPrompt(btn.getAttribute("data-ask"));
+    function fallback() { copyText(text, btn); window.open("https://gemini.google.com/app", "_blank", "noopener"); }
+    if (!navigator.share) return fallback();
+    navigator.share({ text: text }).catch(function (e) { if (e.name !== "AbortError") fallback(); });
   }
   // 소리 버튼은 정답 안에 있어서, 정답을 열기 전에는 영상 링크처럼 숨는다(css)
   function recallCard(it, from, watch) {
@@ -280,7 +294,7 @@
     }
     function detail(e) {
       return '<div class="ldetail"><div class="ko">' + esc(e.ko) + "</div>" + (e.pattern ? '<span class="pattern">' + esc(e.pattern) + "</span>" : "") +
-        explain(e) + (e.watch ? watchLink(e.watch.url, e.watch.label) : "") + "</div>";
+        explain(e) + (e.watch ? watchLink(e.watch.url, e.watch.label) : "") + askButton(e.en) + "</div>";
     }
     function showMore() {
       list.insertAdjacentHTML("beforeend", st.list.slice(st.shown, st.shown + PAGE_SIZE).map(row).join(""));
@@ -338,6 +352,8 @@
   }
   document.addEventListener("click", function (ev) {
     if (ev.target.id === "copy-gem") { copyText(LESSONS[pageId].gemini, ev.target); return; }
+    var ask = ev.target.closest("[data-ask]");
+    if (ask) return askGemini(ask);
     var b = ev.target.closest("[data-say]");
     if (b) return sayToggle(b);
     var v = ev.target.closest(".veil");
