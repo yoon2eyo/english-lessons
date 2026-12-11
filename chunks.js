@@ -152,5 +152,59 @@ window.CHUNKS = [
   "box": 0,
   "next": "2026-12-13",
   "watch": null
+ },
+ {
+  "id": "c0018",
+  "en": "The words don't come out right away.",
+  "situation": "영어로 말하려는데 아는 단어인데도 입에서 바로 안 나올 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": null
+ },
+ {
+  "id": "c0019",
+  "en": "I slept through my alarm.",
+  "situation": "알람을 맞췄는데 못 듣고 계속 자서 늦었을 때",
+  "ref": "34cdGMl3Ss0:03",
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": "https://www.youtube.com/watch?v=34cdGMl3Ss0&t=114s"
+ },
+ {
+  "id": "c0020",
+  "en": "I drop my son off at his academy and pick him up every day.",
+  "situation": "매일 아이를 학원에 태워다 주고 끝나면 데려오는 일상을 말할 때",
+  "ref": "coach-my-life:25",
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": "https://www.youtube.com/watch?v=AlSs5ECMqLQ&t=1812s"
+ },
+ {
+  "id": "c0021",
+  "en": "He's getting ready for bed.",
+  "situation": "밤늦게 아이가 씻고 잘 준비를 하고 있을 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": null
+ },
+ {
+  "id": "c0022",
+  "en": "It's hard to pronounce.",
+  "situation": "표현이 입에서 잘 안 굴러가 발음하기 어렵다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": null
+ },
+ {
+  "id": "c0023",
+  "en": "Does the 's stand for \"has\" or \"is\"?",
+  "situation": "문장 속 줄임말이 무엇의 준말인지 물을 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-12",
+  "watch": null
  }
 ];
