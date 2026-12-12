@@ -12,6 +12,36 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
+   "pattern": "신체·증상 앞 소유격 빠짐 (My headache)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "Headache is killing me",
+   "better": "My headache is killing me",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
+   "pattern": "가산명사 앞 관사 빠짐 (a good catch)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "that's good catch",
+   "better": "That's a good catch.",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
+   "pattern": "too ~ to 동사 구문 (too late to study)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "It's too late for studying.",
+   "better": "It's too late to study.",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
    "pattern": "한국어 직역 명사 (dentist hospital → the dentist)",
    "count": 1,
    "correct": 0,
@@ -24,7 +54,7 @@ window.STUDY_LOG = {
   {
    "pattern": "구동사 대명사 어순 (dropped him off)",
    "count": 1,
-   "correct": 1,
+   "correct": 2,
    "wrong": "I dropped off him at the dentist",
    "better": "I dropped him off at the dentist",
    "first": "2026-12-12",
@@ -64,7 +94,7 @@ window.STUDY_LOG = {
   {
    "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
    "count": 1,
-   "correct": 1,
+   "correct": 2,
    "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
    "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
    "first": "2026-12-11",
@@ -73,6 +103,49 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-13",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-13-1.txt) / 새 표현 0개(한도 0, 후보 3개 적립) / 복습 good 1 (c0006) · hard 0 · again 1 (c0002)",
+      "학습자 발화 7회: 한국어만 1 / 섞임 2 / 영어만 2 / 따라 말하기만 2"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 아침 일찍 아들과 치과에 가서 치아 교정기를 장착하고, 아들은 학원에 가고 나서 다시 픽업해 함께 점심을 먹었다.",
+      "오늘은 두통이 심해서 컨디션이 안 좋고 밤도 늦어져 복습 도입부에서 일찍 세션을 마무리했다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "Headache is killing me, so I couldn't do anything right now → My headache is killing me, so I can't do anything right now. (신체·증상 앞 소유격 my + 현재 시제 can't)",
+       "wrong": "Headache is killing me, so I couldn't do anything right now",
+       "better": "My headache is killing me, so I can't do anything right now.",
+       "note": "신체·증상 앞 소유격 my + 현재 시제 can't"
+      },
+      {
+       "raw": "that's good catch → That's a good catch. (단수 가산명사 앞 관사 a 빠짐)",
+       "wrong": "that's good catch",
+       "better": "That's a good catch.",
+       "note": "단수 가산명사 앞 관사 a 빠짐"
+      },
+      {
+       "raw": "It's too late for studying. → It's too late to study. (too ~ to 동사 구문)",
+       "wrong": "It's too late for studying.",
+       "better": "It's too late to study.",
+       "note": "too ~ to 동사 구문"
+      }
+     ],
+     "notes": [
+      "복습 `c0002`(\"I feel a bit off today.\") 상황 질문에서 대신 `c0006`(\"I'm not feeling well today.\")과 `... is killing me` 패턴을 스스로 자연스럽게 꺼내 씀.",
+      "`because`, `so`로 문장을 이어 말하는 습관과 구동사 대명사 어순(`picked him up`)이 안정적으로 유지되고 있음.",
+      "`my son's teeth is crooked` → `teeth`는 복수이므로 `are crooked` (한 번뿐이라 관찰만)."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-12",
    "sessions": [

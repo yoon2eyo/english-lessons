@@ -13,15 +13,15 @@ window.STORIES = [
    ],
    "bg": "linear-gradient(135deg, #fff3bf 0%, #ffd8a8 100%)"
   },
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "paragraphs": [
    {
     "en": "I drop my son off at his academy and pick him up every day. Sometimes I bring him home after 10 p.m., and by 11 he's washed up and getting ready for bed.",
     "updated": "2026-12-11"
    },
    {
-    "en": "On weekends, it feels like my routine too. My son's teeth are crooked, so he just started wearing small braces for two or three weeks. My wife and I take him to the dentist and his academy, and after that we'll talk to the dentist again to figure out the next steps.",
-    "updated": "2026-12-12"
+    "en": "On weekends, it feels like my routine too. My son's teeth are crooked, so we went to the dentist early in the morning and he got his braces put on. Then he went to his academy because he has a lot of studying to do at his age. After that, I picked him up and we had lunch together. It was a busy morning, and in a few weeks we'll talk to the dentist again to figure out the next steps.",
+    "updated": "2026-12-13"
    }
   ]
  },
@@ -38,7 +38,7 @@ window.STORIES = [
    ],
    "bg": "linear-gradient(135deg, #d3f9d8 0%, #b2f2bb 100%)"
   },
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "paragraphs": [
    {
     "en": "I play golf every day. The screen golf place is right in my apartment complex, so it's super convenient and I love going there.",

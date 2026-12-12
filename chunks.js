@@ -15,7 +15,7 @@ window.CHUNKS = [
   "situation": "아픈 건 아닌데 몸이 좀 찌뿌둥하고 컨디션이 별로일 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-14",
   "watch": null
  },
  {
@@ -50,8 +50,8 @@ window.CHUNKS = [
   "en": "I'm not feeling well today.",
   "situation": "몸 상태가 별로라서 운동이나 약속을 쉬고 싶을 때",
   "ref": "coach-korean-traps:41",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-15",
   "watch": null
  },
  {
