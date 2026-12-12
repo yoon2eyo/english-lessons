@@ -206,5 +206,41 @@ window.CHUNKS = [
   "box": 0,
   "next": "2026-12-12",
   "watch": null
+ },
+ {
+  "id": "c0024",
+  "en": "I'm heading to the dentist.",
+  "situation": "치과에 가는 중이라고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0025",
+  "en": "I dropped him off at the dentist for braces.",
+  "situation": "아이를 치아 교정 때문에 치과에 내려 줬다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0026",
+  "en": "It feels like my weekend routine.",
+  "situation": "매 주말 반복되는 일과 같다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0027",
+  "en": "What do you mean by \"system down\"?",
+  "situation": "상대가 쓴 표현의 뜻을 되물을 때 (따옴표 부분은 바꿔 끼우기)",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
  }
 ];
