@@ -1,0 +1,371 @@
+// tools/lesson.py 가 생성. 손으로 고치지 않는다.
+window.STUDY_LOG = {
+ "errors": [
+  {
+   "pattern": "이어 말하다 be동사 빠짐 (he is getting ready)",
+   "count": 2,
+   "correct": 0,
+   "wrong": "my son getting a checkup",
+   "better": "my son is getting a checkup",
+   "first": "2026-12-11",
+   "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "한국어 직역 명사 (dentist hospital → the dentist)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "dentist hospital",
+   "better": "the dentist",
+   "first": "2026-12-12",
+   "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "구동사 대명사 어순 (dropped him off)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "I dropped off him at the dentist",
+   "better": "I dropped him off at the dentist",
+   "first": "2026-12-12",
+   "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "현재 기준 시간 (after 2 hours → in two hours)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "after 2 hours, I have to pick my son up",
+   "better": "In two hours, I have to pick him up",
+   "first": "2026-12-12",
+   "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "다른 사람 먼저·주격 (me and my wife → my wife and I)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "me and my wife came back home",
+   "better": "my wife and I came back home",
+   "first": "2026-12-12",
+   "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "전치사+관사 빠짐 (late for a meeting)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "I woke up late to online meeting",
+   "better": "I woke up late for an online meeting",
+   "first": "2026-12-11",
+   "recent": "2026-12-11",
+   "status": "진행"
+  },
+  {
+   "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
+   "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
+   "first": "2026-12-11",
+   "recent": "2026-12-11",
+   "status": "진행"
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-12",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "일상 대화 1개 (대화 기록: data/conversations/2026-12-12-1.txt) / 새 표현 4개 / 복습 채점 없음(일상 대화)",
+      "학습자 발화 11회: 한국어만 2 / 섞임 2 / 영어만 4 / 따라 말하기만 3"
+     ],
+     "story": [
+      "토요일에 치아 교정 중인 아들을 치과에 데려다주고, 다시 픽업해서 학원에 데려다주러 가는 중이다. 매 주말 반복되는 루틴 같다."
+     ],
+     "day_talks": [
+      "순간: I headed to the dentist to meet my wife and son. (치과 가는 길)",
+      "순간: I dropped my son off at the dentist for braces, and then I had to pick him up and take him to his academy. (아들 치과·학원 픽업)",
+      "막힌 말: 내 아들이 치아가 고르지 못해서 치아 교정을 받으러 가는 거야 → I dropped him off for braces.",
+      "막힌 말: 치과에서 픽업해서 다시 학원에 데려다줘야 돼 → Now I have to pick him up and take him to his academy."
+     ],
+     "expressions": [
+      {
+       "id": "c0024",
+       "situation": "치과에 가는 중이라고 말할 때",
+       "en": "I'm heading to the dentist."
+      },
+      {
+       "id": "c0025",
+       "situation": "아이를 치아 교정 때문에 치과에 내려 줬다고 말할 때",
+       "en": "I dropped him off at the dentist for braces."
+      },
+      {
+       "id": "c0026",
+       "situation": "매 주말 반복되는 일과 같다고 말할 때",
+       "en": "It feels like my weekend routine."
+      },
+      {
+       "id": "c0027",
+       "situation": "상대가 쓴 표현의 뜻을 되물을 때 (따옴표 부분은 바꿔 끼우기)",
+       "en": "What do you mean by \"system down\"?"
+      }
+     ],
+     "corrections": [
+      {
+       "raw": "I have to go to the dentist hospital → I'm heading to the dentist. (한국어 직역 명사)",
+       "wrong": "I have to go to the dentist hospital",
+       "better": "I'm heading to the dentist.",
+       "note": "한국어 직역 명사"
+      },
+      {
+       "raw": "my son getting a checkup → my son is getting a checkup (이어 말하다 be동사 빠짐)",
+       "wrong": "my son getting a checkup",
+       "better": "my son is getting a checkup",
+       "note": "이어 말하다 be동사 빠짐"
+      },
+      {
+       "raw": "I dropped off him at the dentist → I dropped him off at the dentist (구동사 대명사 어순 — 바로 다음 문장에서 스스로 맞게 고침)",
+       "wrong": "I dropped off him at the dentist",
+       "better": "I dropped him off at the dentist",
+       "note": "구동사 대명사 어순 — 바로 다음 문장에서 스스로 맞게 고침"
+      }
+     ],
+     "notes": [
+      "스스로 틀린 문장(\"I dropped off him...\")을 다시 말하겠다고 요청해서 \"I dropped him off at the dentist and I have to pick him up and take him to the academy.\"로 정확하게 고쳐 말함.",
+      "\"What do you mean the system down?\"처럼 궁금한 표현을 영어로 바로 되물은 점이 좋았음(by만 붙이면 완벽).",
+      "오늘 낮 대화 내용을 바탕으로 오늘의 하루 지침(`prompts/2026-12-12-gemini.md`)을 생성함."
+     ]
+    },
+    {
+     "title": "두 번째 세션 (하루 세션, Gemini Live)",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-12-2.txt) / 새 표현 5개 / 복습 good 1 (c0020) · hard 0 · again 1 (c0001)",
+      "학습자 발화 11회: 한국어만 1 / 섞임 5 / 영어만 4 / 따라 말하기만 1"
+     ],
+     "story": [
+      "아들을 학원에 내려 주고 집 방에 와서 영어 공부를 하고 있으며, 2시간 뒤에 다시 데리러 가야 한다.",
+      "3시간 뒤에는 아파트 단지 내 스크린골프장에 갈 예정이다. 최근 스윙 패스·회전 메커니즘을 바꾸려다 잘 안 맞아서 기존 스윙으로 돌아갔고, 거리는 좀 줄었지만 다시 잘 맞아 지금 스윙을 유지하기로 했다.",
+      "아들이 치아가 고르지 못해 치과에서 2–3주짜리 작은 교정기를 끼고 왔고, 이후 치과 의사와 다시 상의해 다음 단계를 정할 예정이다."
+     ],
+     "day_talks": [],
+     "expressions": [
+      {
+       "id": "c0028",
+       "situation": "지금으로부터 몇 시간 뒤에 해야 할 일을 말할 때",
+       "en": "In two hours, I have to pick him up."
+      },
+      {
+       "id": "c0029",
+       "situation": "집 아파트 단지 안에 편의시설이 있어서 편하다고 말할 때",
+       "en": "The screen golf place is right in my apartment complex."
+      },
+      {
+       "id": "c0030",
+       "situation": "다른 걸 시도해 보다가 결국 원래 하던 방식·스윙을 유지하기로 했을 때",
+       "en": "I decided to just stick with what I have."
+      },
+      {
+       "id": "c0031",
+       "situation": "아이 치아가 고르지 못해서 치아 교정을 시작한다고 말할 때",
+       "en": "My son's teeth are crooked, so he's getting braces."
+      },
+      {
+       "id": "c0032",
+       "situation": "우선 지켜본 뒤 다시 만나서 다음 단계를 정해야 할 때",
+       "en": "After that, we'll talk to the dentist to figure out the next steps."
+      }
+     ],
+     "corrections": [
+      {
+       "raw": "after 2 hours, I have to pick my son up → In two hours, I have to pick him up. (현재 기준 시간은 after가 아니라 in)",
+       "wrong": "after 2 hours, I have to pick my son up",
+       "better": "In two hours, I have to pick him up.",
+       "note": "현재 기준 시간은 after가 아니라 in"
+      },
+      {
+       "raw": "me and my wife came back home → my wife and I came back home (상대 먼저 + 주어 자리 주격 I)",
+       "wrong": "me and my wife came back home",
+       "better": "my wife and I came back home",
+       "note": "상대 먼저 + 주어 자리 주격 I"
+      },
+      {
+       "raw": "문장마다 \"So ... So ... So ...\" 반복 → Because I changed my swing, my game was way off, so I went back to my old swing. (원인-결과 한 번만 so 연결)",
+       "wrong": "문장마다 \"So ... So ... So ...\" 반복",
+       "better": "Because I changed my swing, my game was way off, so I went back to my old swing.",
+       "note": "원인-결과 한 번만 so 연결"
+      }
+     ],
+     "notes": [
+      "지난 이야기(`c0020` drop off / pick up)를 시작부터 스스로 정확히 꺼내 썼음.",
+      "`in` vs `after`, `apartment complex`, `braces` 등 궁금한 개념을 영어로 직접 질문하며 짚고 넘어가는 적극성이 아주 좋음.",
+      "`c0001` (\"My game was way off today.\")은 상황만 듣고 바로 못 꺼냈으나, Gemini 안내 후 문장 안에서 자연스럽게 활용함(box 0 유지, 내일 다시 복습)."
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live 약 3분 (대화 기록: data/conversations/2026-12-11-1.txt) / 새 표현 5개 / 복습 없음(첫 세션)",
+      "학습자 발화 3회: 한국어만 1 / 섞임 2 / 영어만 0"
+     ],
+     "story": [
+      "골프를 매일 치는데 오늘은 유난히 안 맞아서 힘들었다."
+     ],
+     "day_talks": [],
+     "expressions": [
+      {
+       "id": "c0001",
+       "situation": "골프가 오늘따라 안 맞았을 때",
+       "en": "My game was way off today."
+      },
+      {
+       "id": "c0002",
+       "situation": "컨디션이 좀 별로일 때",
+       "en": "I feel a bit off today."
+      },
+      {
+       "id": "c0003",
+       "situation": "처음 듣는 표현의 뜻을 물을 때",
+       "en": "What does \"way off\" mean? I'm not familiar with it."
+      },
+      {
+       "id": "c0004",
+       "situation": "예문을 더 달라고 할 때",
+       "en": "Can you give me a few more examples?"
+      },
+      {
+       "id": "c0005",
+       "situation": "새 표현이 아직 입에 안 붙을 때",
+       "en": "It doesn't come naturally to me yet."
+      }
+     ],
+     "corrections": [
+      {
+       "raw": "영어 발화는 따라 말하기 2문장뿐이라 교정할 오류 없음. 따라 말하기는 정확했음."
+      }
+     ],
+     "notes": [
+      "모르는 게 나오면 한국어로 질문함 → 메타 표현(c0003–c0005)을 다음 대화에서 한국어 대신 쓰게 유도.",
+      "뜻 + 다양한 예문 + 쉬운 버전 제시 방식에 반응이 좋았음.",
+      "\"way off\"가 입에 안 붙는다고 함 → 쉬운 대안 \"I couldn't hit the ball right today.\"도 alt에 있음. 다음 대화에서 골프 이야기로 c0001/c0002 다시 쓸 기회 만들기."
+     ]
+    },
+    {
+     "title": "두 번째 세션 (레슨 \"몸 상태 말하기\" 지침)",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-11-2.txt) / 새 표현 0개(오늘 한도 소진) / 복습 없음(대상 0개)",
+      "학습자 발화 2회: 한국어만 0 / 섞임 1 / 영어만 1 / 따라 말하기만 0",
+      "스스로 만든 영어 문장 4개, 평균 9.5단어, 연결어 1개(so). 첫 세션은 0개였음."
+     ],
+     "story": [
+      "동료들과 온라인 회의가 있는 날인데 늦게 일어나서 많이 당황하고 답답했다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "I woke up late to online meeting → I woke up late for an online meeting (late **for a** ___)",
+       "wrong": "I woke up late to online meeting",
+       "better": "I woke up late for an online meeting",
+       "note": "late **for a** ___"
+      },
+      {
+       "raw": "세 문장으로 끊음 → I woke up late for an online meeting with my co-workers, so I was really frustrated. (한 문장으로 잇기)",
+       "wrong": "세 문장으로 끊음",
+       "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
+       "note": "한 문장으로 잇기"
+      }
+     ],
+     "notes": [
+      "학습자 요청: 영어로 말하면 묻지 않아도 바로 더 자연스러운 문장을 주고, 막히면 먼저 도와주기 → Gemini 지침에 반영함. 다음 대화에서 Gemini가 실제로 그렇게 하는지 확인.",
+      "등록 후보(한도 때문에 미등록): \"The words don't come out right away.\"(말이 바로바로 안 나와) / \"I slept through my alarm.\"(알람 못 듣고 늦잠, 자료실 34cdGMl3Ss0:03)",
+      "\"Today I have an online meeting\"(과거 이야기에 현재형)은 한 번뿐이라 관찰만.",
+      "잘한 점: 한국어 대신 영어로 질문함(\"What do you think about my English sentence that I said earlier in this session?\"). so 로 결과를 이음.",
+      "지난 이야기 다시 말하기 대신 오늘 이야기를 바로 시작함. 대화는 2회 발화 뒤 종료, 레슨 표현은 쓰지 못함."
+     ]
+    },
+    {
+     "title": "세 번째 세션 (레슨 \"몸 상태 말하기\" 지침, 밤)",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-11-3.txt) / 새 표현 4개 + 지난 세션 후보 2개(c0018–c0019) / 복습 없음(대상 0개)",
+      "학습자 발화 8회: 한국어만 3 / 섞임 2 / 영어만 3 / 따라 말하기만 0",
+      "가장 긴 영어 발화 55단어(오늘 들은 문장을 이어서 혼자 다시 말함). so 로 세 번 이음."
+     ],
+     "story": [
+      "아들을 매일 학원에 데려다주고 끝나면 데려온다. 한 시간 전에 데려왔고, 밤 11시가 다 돼서 아들은 씻고 잘 준비 중이다."
+     ],
+     "day_talks": [],
+     "expressions": [
+      {
+       "id": "c0018",
+       "situation": "단어가 입에서 바로 안 나올 때",
+       "en": "The words don't come out right away."
+      },
+      {
+       "id": "c0019",
+       "situation": "알람 못 듣고 계속 잤을 때",
+       "en": "I slept through my alarm."
+      },
+      {
+       "id": "c0020",
+       "situation": "아이를 학원에 태워 주고 데려올 때",
+       "en": "I drop my son off at his academy and pick him up every day."
+      },
+      {
+       "id": "c0021",
+       "situation": "아이가 잘 준비 중일 때",
+       "en": "He's getting ready for bed."
+      },
+      {
+       "id": "c0022",
+       "situation": "발음이 어려울 때",
+       "en": "It's hard to pronounce."
+      },
+      {
+       "id": "c0023",
+       "situation": "줄임말이 무엇의 준말인지 물을 때",
+       "en": "Does the 's stand for \"has\" or \"is\"?"
+      }
+     ],
+     "corrections": [
+      {
+       "raw": "he washed up and getting ready for bed → he washed up, and now he's getting ready for bed (이어 말하다 be동사 빠짐)",
+       "wrong": "he washed up and getting ready for bed",
+       "better": "he washed up, and now he's getting ready for bed",
+       "note": "이어 말하다 be동사 빠짐"
+      },
+      {
+       "raw": "So I picked him up one hour ago → I just picked him up an hour ago (an hour 가 자연스러움, just = 방금)",
+       "wrong": "So I picked him up one hour ago",
+       "better": "I just picked him up an hour ago",
+       "note": "an hour 가 자연스러움, just = 방금"
+      },
+      {
+       "raw": "I'm going to try to repeat today English lesson → Let me try telling today's story again (today's 소유격, 한 번뿐이라 관찰)",
+       "wrong": "I'm going to try to repeat today English lesson",
+       "better": "Let me try telling today's story again",
+       "note": "today's 소유격, 한 번뿐이라 관찰"
+      },
+      {
+       "raw": "Gemini 교정 바로잡기: \"he's washed up\" 은 사람에게 쓰면 '한물갔다'는 뜻이 된다. Gemini 의 \"'s = is, washed up = 깨끗해진\" 설명은 틀림 → \"He just washed up, and now he's getting ready for bed.\"",
+       "wrong": "Gemini 교정 바로잡기: \"he's washed up\" 은 사람에게 쓰면 '한물갔다'는 뜻이 된다. Gemini 의 \"'s = is, washed up = 깨끗해진\" 설명은 틀림",
+       "better": "\"He just washed up, and now he's getting ready for bed.\""
+      }
+     ],
+     "notes": [
+      "들은 문장 세 개를 so 로 이어 혼자 다시 말함(55단어). 짧게 끊기던 문장이 크게 늘었다.",
+      "문법 질문(he's 의 's)에 Gemini 가 \"먼저 영어로 질문을 말해 봐\"를 고집해 학습자가 \"우선 설명해 줘\"라고 함 → 문법 질문은 먼저 짧게 답하고 질문 영어는 뒤에 주도록 지침 수정 제안.",
+      "지난 이야기 다시 말하기를 건너뛰고 지금 일로 시작함(두 번 연속). 레슨 표현(몸 상태)은 이번에도 쓰지 못함."
+     ]
+    }
+   ]
+  }
+ ]
+};

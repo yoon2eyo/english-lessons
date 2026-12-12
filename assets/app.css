@@ -160,9 +160,30 @@ button.copy:hover { background: #5f3dc4; }
 .gem pre { white-space: pre-wrap; font: 12.5px/1.6 ui-monospace, Consolas, monospace; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; max-height: 420px; overflow: auto; }
 
 /* 월별 묶음 */
-.month { margin: 12px 0; }
-.month > summary { cursor: pointer; font-size: 16px; font-weight: 800; padding: 10px 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; list-style-position: inside; }
-.month > summary .cnt { font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 10px; }
+.month, .day-log { margin: 12px 0; }
+.month > summary, .day-log > summary { cursor: pointer; font-size: 16px; font-weight: 800; padding: 10px 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; list-style-position: inside; }
+.month > summary .cnt, .day-log > summary .cnt { font-size: 13px; font-weight: 500; color: var(--sub); margin-left: 10px; }
+
+/* 학습 기록 · 교정 노트 */
+.log-card, .sess-card { padding: 18px 20px; margin-bottom: 14px; }
+.log-card h3 { margin: 0 0 12px; font-size: 16px; }
+.err-list, .corr-list, .log-exprs { display: grid; gap: 10px; }
+.err-item { padding-top: 10px; border-top: 1px solid var(--line); }
+.err-item:first-child { padding-top: 0; border-top: 0; }
+.err-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.err-cnt { font-size: 12px; font-weight: 700; color: var(--red); background: #fff5f5; border: 1px solid #ffc9c9; border-radius: 99px; padding: 2px 9px; }
+.corr-pair { display: grid; gap: 3px; font-size: 14.5px; }
+.corr-pair .bad { color: var(--sub); text-decoration: line-through; text-decoration-color: #ffa8a8; }
+.corr-pair .good { font-weight: 700; color: var(--ink); }
+.corr-note { font-size: 13px; color: var(--sub); margin-top: 2px; }
+.sess-title { font-size: 14px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
+.log-blk + .log-blk { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.log-blk > b { display: block; font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+.log-blk ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; }
+.corr-item { padding: 8px 12px; background: var(--soft); border-radius: 10px; }
+.log-expr { display: grid; gap: 2px; padding: 8px 12px; background: var(--soft); border-radius: 10px; }
+.le-en { font-weight: 700; font-size: 15px; }
+.le-sit { font-size: 13px; color: var(--sub); }
 
 /* 표현 자료실 */
 .shortcuts { display: flex; gap: 8px; flex-wrap: wrap; }

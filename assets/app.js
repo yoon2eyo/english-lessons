@@ -241,6 +241,53 @@
     fillReview(due);
   }
   function monthLabel(ym) { return ym.slice(0, 4) + "년 " + (+ym.slice(5)) + "월"; }
+  function renderStudyLog(log) {
+    if (!log || (!log.errors.length && !log.days.length)) return "";
+    var h = '<h2><span class="num">4</span>학습 기록 · 교정 노트</h2>' +
+      '<p class="lead">/daily 대화에서 쌓인 학습 기록과 자주 막히는 패턴, 교정하면 좋은 표현이에요. 🔊를 눌러 바로 듣고 따라 말해 보세요.</p>';
+    if (log.errors && log.errors.length) {
+      h += '<div class="card log-card"><h3>자주 놓치는 패턴 · 부족했던 점</h3><div class="err-list">' +
+        log.errors.map(function (e) {
+          return '<div class="err-item"><div class="err-head"><b>' + esc(e.pattern) + '</b>' +
+            '<span class="err-cnt">' + e.count + '회' + (e.correct ? ' · 맞게 씀 ' + e.correct + '회' : '') + '</span></div>' +
+            (e.better ? '<div class="corr-pair"><span class="bad">❌ ' + esc(e.wrong) + '</span>' +
+              '<span class="good">✅ ' + sayLine(e.better) + '</span></div>' : '<div class="err-ex">' + esc(e.wrong) + '</div>') +
+            '</div>';
+        }).join("") + '</div></div>';
+    }
+    if (log.days && log.days.length) {
+      h += log.days.map(function (day, di) {
+        var expCnt = day.sessions.reduce(function (s, x) { return s + x.expressions.length; }, 0);
+        var corCnt = day.sessions.reduce(function (s, x) { return s + x.corrections.length; }, 0);
+        var meta = ["세션 " + day.sessions.length + "회"];
+        if (expCnt) meta.push("표현 " + expCnt + "개");
+        if (corCnt) meta.push("교정 " + corCnt + "개");
+        return '<details class="day-log"' + (di === 0 ? " open" : "") + '><summary>' + esc(day.date) +
+          '<span class="cnt">' + esc(meta.join(" · ")) + '</span></summary>' +
+          '<div class="day-body">' + day.sessions.map(function (s) {
+            var sh = '<div class="card sess-card">';
+            if (day.sessions.length > 1) sh += '<div class="sess-title">' + esc(s.title) + '</div>';
+            if (s.story.length) sh += '<div class="log-blk"><b>오늘 이야기</b><ul>' + s.story.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
+            if (s.corrections.length) sh += '<div class="log-blk"><b>교정하면 좋은 표현</b><div class="corr-list">' +
+              s.corrections.map(function (c) {
+                if (c.better) {
+                  return '<div class="corr-item"><div class="corr-pair"><span class="bad">❌ ' + esc(c.wrong) + '</span>' +
+                    '<span class="good">✅ ' + sayLine(c.better) + '</span></div>' +
+                    (c.note ? '<div class="corr-note">' + rich(c.note) + '</div>' : '') + '</div>';
+                }
+                return '<div class="corr-item">' + rich(c.raw) + '</div>';
+              }).join("") + '</div></div>';
+            if (s.expressions.length) sh += '<div class="log-blk"><b>새로 얻은 표현</b><div class="log-exprs">' +
+              s.expressions.map(function (e) {
+                return '<div class="log-expr"><span class="le-en">' + sayLine(e.en) + '</span><span class="le-sit">' + esc(e.situation) + '</span></div>';
+              }).join("") + '</div></div>';
+            if (s.notes.length) sh += '<div class="log-blk"><b>관찰 · 부족했던 점</b><ul>' + s.notes.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
+            return sh + '</div>';
+          }).join("") + '</div></details>';
+      }).join("");
+    }
+    return h;
+  }
   function renderIndex() {
     var today = todayYmd(), due = dueChunks(today), months = [], by = {};
     MANIFEST.slice().reverse().forEach(function (m) { if (!by[m.month]) { by[m.month] = []; months.push(m.month); } by[m.month].push(m); });
@@ -266,7 +313,8 @@
             return '<a class="card lcard" href="' + esc(m.path) + '"><div class="d">' + esc(m.date) + (k ? '<span class="due">복습 ' + k + "</span>" : "") +
               '</div><div class="t">' + esc(m.title) + '</div><div class="p">' + m.items.map(esc).join(" · ") + "</div></a>";
           }).join("") + "</div></details>";
-      }).join("");
+      }).join("") +
+      renderStudyLog(window.STUDY_LOG);
     app.innerHTML = h;
     fillReview(due);
   }
