@@ -50,8 +50,51 @@
   }
   // 소리 버튼 하나: 처음엔 보통 속도, 같은 문장을 재생 중이나 끝난 직후(4초 안)에 다시 누르면 천천히, 또 누르면 보통 속도
   var said = { text: "", slow: false, end: 0 };
+  var storyPlay = null;
+  function stopStoryPlay() {
+    var had = !!storyPlay;
+    if (storyPlay) storyPlay.cancelled = true;
+    storyPlay = null;
+    if (had && "speechSynthesis" in window) speechSynthesis.cancel();
+    document.querySelectorAll(".st-para.playing").forEach(function (el) { el.classList.remove("playing"); });
+    document.querySelectorAll(".st-play.playing").forEach(function (b) {
+      b.classList.remove("playing");
+      b.textContent = "▶ 전체 듣기";
+    });
+  }
+  function playStory(st, cardEl, btn) {
+    if (!("speechSynthesis" in window)) return;
+    if (storyPlay && storyPlay.id === st.id) { stopStoryPlay(); return; }
+    stopStoryPlay();
+    speechSynthesis.cancel();
+    var queue = [];
+    (st.paragraphs || []).forEach(function (p, pi) {
+      var parts = String(p.en || "").match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [p.en];
+      parts.forEach(function (part) {
+        var t = part.trim();
+        if (t) queue.push({ paraIdx: pi, text: t });
+      });
+    });
+    if (!queue.length) return;
+    var run = storyPlay = { id: st.id, cancelled: false };
+    var paraEls = cardEl ? cardEl.querySelectorAll(".st-para") : [];
+    btn.classList.add("playing");
+    btn.textContent = "⏹ 멈춤";
+    function step(idx) {
+      if (storyPlay !== run || run.cancelled) return;
+      if (idx >= queue.length) { stopStoryPlay(); return; }
+      var item = queue[idx];
+      paraEls.forEach(function (el, i) { el.classList.toggle("playing", i === item.paraIdx); });
+      speak(item.text, 0.95, function () {
+        if (storyPlay !== run || run.cancelled) return;
+        step(idx + 1);
+      });
+    }
+    step(0);
+  }
   function sayToggle(b) {
     if (!("speechSynthesis" in window)) return;
+    stopStoryPlay();
     var text = b.dataset.say, again = said.text === text && (speechSynthesis.speaking || Date.now() - said.end < 4000);
     var me = said = { text: text, slow: again && !said.slow, end: Infinity };
     document.querySelectorAll(".spk.slowly").forEach(function (x) { x.classList.remove("slowly"); });
@@ -293,10 +336,11 @@
     }).join("");
   }
 
-  // ---- 메인 탭 뷰 (오늘 · 레슨 · 기록 · 자료실) ----
+  // ---- 메인 탭 뷰 (오늘 · 레슨 · 마이스토리 · 기록 · 자료실) ----
   var TAB_ICONS = {
     today: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
     lessons: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    story: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
     log: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
     library: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>'
   };
@@ -322,16 +366,23 @@
   }
   function parseIndexHash() {
     var raw = location.hash.slice(1);
-    if (raw.indexOf("library:") === 0) return { tab: "library", topic: raw.slice(8) };
-    if (raw === "today" || raw === "lessons" || raw === "log" || raw === "library") return { tab: raw, topic: "" };
-    return { tab: "today", topic: "" };
+    if (raw.indexOf("library:") === 0) return { tab: "library", topic: raw.slice(8), storyTopic: "all" };
+    if (raw.indexOf("story:") === 0) {
+      var st = "all";
+      try { st = decodeURIComponent(raw.slice(6)) || "all"; } catch (e) { st = raw.slice(6) || "all"; }
+      return { tab: "story", topic: "", storyTopic: st };
+    }
+    if (raw === "today" || raw === "lessons" || raw === "story" || raw === "log" || raw === "library") {
+      return { tab: raw, topic: "", storyTopic: "all" };
+    }
+    return { tab: "today", topic: "", storyTopic: "all" };
   }
   function renderIndex() {
     var today = todayYmd(), due = dueChunks(today), months = [], by = {};
     MANIFEST.slice().reverse().forEach(function (m) { if (!by[m.month]) { by[m.month] = []; months.push(m.month); } by[m.month].push(m); });
     var total = MANIFEST.reduce(function (s, m) { return s + m.items.length; }, 0);
     var init = parseIndexHash();
-    var state = { tab: init.tab, libTopic: init.topic, logSub: "errors", deckMode: "deck", deckIdx: 0, deckItems: null };
+    var state = { tab: init.tab, libTopic: init.topic, storyTopic: init.storyTopic || "all", logSub: "errors", deckMode: "deck", deckIdx: 0, deckItems: null };
     document.body.classList.add("has-tabs");
 
     function tabBtn(id, label, badge) {
@@ -342,6 +393,7 @@
     app.innerHTML = '<div id="tab-view"></div><nav class="tabbar" aria-label="메뉴">' +
       tabBtn("today", "오늘", due.length > 0 ? due.length : "") +
       tabBtn("lessons", "레슨") +
+      tabBtn("story", "마이스토리") +
       tabBtn("log", "기록") +
       tabBtn("library", "자료실") +
       "</nav>";
@@ -424,6 +476,58 @@
         }).join("");
     }
 
+    function storyVisual(st) {
+      var v = st.visual || {};
+      var dateChip = st.updated ? '<span class="st-date">' + esc(st.updated.slice(5).replace("-", "/")) + " 다듬어짐</span>" : "";
+      if (v.svg) return '<div class="st-hero svg" style="background:' + esc(v.bg || "linear-gradient(135deg,#eef2ff,#f5f2ff)") + '">' + v.svg + dateChip + "</div>";
+      var ems = (v.emojis && v.emojis.length ? v.emojis : [st.emoji || "📖"]);
+      return '<div class="st-hero" style="background:' + esc(v.bg || "linear-gradient(135deg,#fff3bf,#ffd8a8)") + '">' +
+        '<div class="st-emojis">' + ems.map(function (e, i) { return '<span class="em' + (i === 0 ? " main" : "") + '">' + esc(e) + "</span>"; }).join("") + "</div>" +
+        dateChip + "</div>";
+    }
+
+    function renderStory() {
+      var stories = window.STORIES || [];
+      var topics = [], seenTopic = {};
+      stories.forEach(function (st) {
+        if (!seenTopic[st.topic]) {
+          seenTopic[st.topic] = true;
+          topics.push({ topic: st.topic, emoji: st.emoji || "" });
+        }
+      });
+      if (state.storyTopic !== "all" && !seenTopic[state.storyTopic]) state.storyTopic = "all";
+      var shown = state.storyTopic === "all" ? stories : stories.filter(function (st) { return st.topic === state.storyTopic; });
+
+      var chips = '<div class="story-chips" role="tablist" aria-label="스토리 주제">' +
+        '<button type="button" class="chip-f' + (state.storyTopic === "all" ? " on" : "") + '" data-story-topic="all">전체</button>' +
+        topics.map(function (t) {
+          var on = state.storyTopic === t.topic;
+          return '<button type="button" class="chip-f' + (on ? " on" : "") + '" data-story-topic="' + esc(t.topic) + '">' +
+            (t.emoji ? esc(t.emoji) + " " : "") + esc(t.topic) + "</button>";
+        }).join("") + "</div>";
+
+      var cards = shown.length ? '<div class="st-feed">' + shown.map(function (st) {
+        var paras = st.paragraphs || [];
+        var hasHistory = paras.some(function (p) { return p.updated && p.updated !== st.updated; });
+        return '<article class="card st-card" data-story-id="' + esc(st.id) + '">' +
+          storyVisual(st) +
+          '<div class="st-body">' +
+          '<div class="st-head"><div class="st-title-wrap"><span class="st-topic">' + (st.emoji ? esc(st.emoji) + " " : "") + esc(st.topic) + "</span>" +
+          '<h2>' + esc(st.title) + "</h2></div>" +
+          '<button type="button" class="st-play" data-story-play="' + esc(st.id) + '">▶ 전체 듣기</button></div>' +
+          '<div class="st-paras">' + paras.map(function (p) {
+            var isFresh = hasHistory && p.updated === st.updated;
+            return '<p class="st-para' + (isFresh ? " fresh" : "") + '">' +
+              (isFresh ? '<span class="st-fresh">✨ 최근 다듬어짐</span>' : "") + esc(p.en) + "</p>";
+          }).join("") + "</div></div></article>";
+      }).join("") + "</div>"
+        : '<div class="card empty-card">아직 쌓인 스토리가 없어요. /daily 대화를 마치면 내 이야기가 이곳에 차곡차곡 모입니다.</div>';
+
+      view.innerHTML = '<header class="page-head"><div><span class="kicker">내 인생 영어 스토리</span><h1>마이스토리</h1></div>' +
+        (stories.length ? '<span class="pill-cnt">주제 ' + stories.length + "개</span>" : "") + "</header>" +
+        (stories.length ? chips : "") + cards;
+    }
+
     function renderLog() {
       var log = window.STUDY_LOG || { errors: [], days: [] };
       var errN = (log.errors || []).length, dayN = (log.days || []).length;
@@ -457,9 +561,11 @@
     }
 
     function renderCurrent() {
+      stopStoryPlay();
       app.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === state.tab); });
       if (state.tab === "today") renderToday();
       else if (state.tab === "lessons") renderLessons();
+      else if (state.tab === "story") renderStory();
       else if (state.tab === "log") renderLog();
       else renderLibraryPane();
     }
@@ -468,7 +574,9 @@
       if (state.tab === nextTab && !topic) return;
       state.tab = nextTab;
       if (topic !== undefined) state.libTopic = topic;
-      var targetHash = nextTab === "library" && state.libTopic ? "#library:" + state.libTopic : "#" + nextTab;
+      var targetHash = "#" + nextTab;
+      if (nextTab === "library" && state.libTopic) targetHash = "#library:" + state.libTopic;
+      else if (nextTab === "story" && state.storyTopic && state.storyTopic !== "all") targetHash = "#story:" + encodeURIComponent(state.storyTopic);
       if (location.hash !== targetHash) history.pushState(null, "", targetHash);
       window.scrollTo(0, 0);
       renderCurrent();
@@ -477,6 +585,20 @@
     app.addEventListener("click", function (ev) {
       var tb = ev.target.closest("[data-tab]");
       if (tb) return switchTab(tb.dataset.tab);
+      var stp = ev.target.closest("[data-story-topic]");
+      if (stp) {
+        stopStoryPlay();
+        state.storyTopic = stp.dataset.storyTopic;
+        history.replaceState(null, "", state.storyTopic === "all" ? "#story" : "#story:" + encodeURIComponent(state.storyTopic));
+        return renderStory();
+      }
+      var spl = ev.target.closest("[data-story-play]");
+      if (spl) {
+        var sid = spl.dataset.storyPlay;
+        var stObj = (window.STORIES || []).find(function (x) { return x.id === sid; });
+        if (stObj) playStory(stObj, spl.closest(".st-card"), spl);
+        return;
+      }
       var ls = ev.target.closest("[data-logsub]");
       if (ls) { state.logSub = ls.dataset.logsub; return renderLog(); }
       if (ev.target.id === "deck-mode") {
@@ -506,6 +628,7 @@
       var parsed = parseIndexHash();
       state.tab = parsed.tab;
       if (parsed.topic) state.libTopic = parsed.topic;
+      if (parsed.storyTopic) state.storyTopic = parsed.storyTopic;
       window.scrollTo(0, 0);
       renderCurrent();
     });
