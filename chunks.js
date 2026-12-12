@@ -6,7 +6,7 @@ window.CHUNKS = [
   "situation": "매일 치는 골프가 오늘따라 유난히 안 맞았을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-13",
   "watch": null
  },
  {
@@ -176,8 +176,8 @@ window.CHUNKS = [
   "en": "I drop my son off at his academy and pick him up every day.",
   "situation": "매일 아이를 학원에 태워다 주고 끝나면 데려오는 일상을 말할 때",
   "ref": "coach-my-life:25",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-14",
   "watch": "https://www.youtube.com/watch?v=AlSs5ECMqLQ&t=1812s"
  },
  {
@@ -238,6 +238,51 @@ window.CHUNKS = [
   "id": "c0027",
   "en": "What do you mean by \"system down\"?",
   "situation": "상대가 쓴 표현의 뜻을 되물을 때 (따옴표 부분은 바꿔 끼우기)",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0028",
+  "en": "In two hours, I have to pick him up.",
+  "situation": "지금으로부터 몇 시간 뒤에 해야 할 일을 말할 때",
+  "ref": "coach-my-life:12",
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": "https://www.youtube.com/watch?v=c0krqXhinLs&t=460s"
+ },
+ {
+  "id": "c0029",
+  "en": "The screen golf place is right in my apartment complex.",
+  "situation": "집 아파트 단지 안에 편의시설이 있어서 편하다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0030",
+  "en": "I decided to just stick with what I have.",
+  "situation": "다른 걸 시도해 보다가 결국 원래 하던 방식·스윙을 유지하기로 했을 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0031",
+  "en": "My son's teeth are crooked, so he's getting braces.",
+  "situation": "아이 치아가 고르지 못해서 치아 교정을 시작한다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-13",
+  "watch": null
+ },
+ {
+  "id": "c0032",
+  "en": "After that, we'll talk to the dentist to figure out the next steps.",
+  "situation": "우선 지켜본 뒤 다시 만나서 다음 단계를 정해야 할 때",
   "ref": null,
   "box": 0,
   "next": "2026-12-13",
