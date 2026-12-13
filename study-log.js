@@ -211,6 +211,15 @@ window.STUDY_LOG = {
       "`My app sent me an alarm when I need to get ready to go.`(매일 하는 동작에 과거형 `sent` 사용) 및 `If` 누락(`I forget the schedule...`)은 한 번뿐이라 관찰만 남김.",
       "Gemini가 첫 질문(지난 이야기)에서 학습자가 오늘 이야기를 시작하자 Step 2(Quick recall)를 건너뛰고 바로 오늘 이야기 → Retell → Feedback으로 진행해 복습 인출을 못 함. 다음 세션에서 복습 8개 다시 진행 필요."
      ]
+    },
+    {
+     "title": "주간 회고 (1주차: 2026-W50)",
+     "summary": [],
+     "story": [],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [],
+     "notes": []
     }
    ]
   },
