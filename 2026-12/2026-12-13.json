@@ -1,0 +1,199 @@
+{
+  "id": "2026-12-13",
+  "title": "출퇴근과 길 막힘: 차·시간이 주어다",
+  "intro": "매일 한 시간씩 운전해 출퇴근하고 저녁엔 아이를 데려오는 길이다. 차가 막힐 때와 뻥 뚫릴 때, 시간이 얼마나 걸리는지 영어로 바로 말해 본다. 오늘은 '나' 대신 '길'과 '시간'을 주어로 세우고 쉬운 동사를 붙이는 법을 익힌다.",
+  "thinking": {
+    "title": "한국어는 '차가 막혀, 1시간 필요해', 영어는 'Traffic was terrible' · 'takes an hour'",
+    "body": [
+      "한국어는 '내 차로 회사에 간다', '한 시간이 필요하다', '차가 많다'처럼 말하기 쉽다.",
+      "영어 원어민은 상황 자체를 주어로 세우고 쉬운 동사를 바로 붙인다.",
+      "- 차로 출근하다 → I drive to work (by my car 생략)",
+      "- 시간이 걸리다 → My commute takes an hour (need 대신 take)",
+      "- 차가 막히다 → Traffic was terrible (many traffics 불가)",
+      "- 정체에 갇히다 / 도착하다 → I got stuck / I made it"
+    ],
+    "ko_order": [
+      [
+        "내 출퇴근은",
+        "S"
+      ],
+      [
+        "매일",
+        "X"
+      ],
+      [
+        "한 시간쯤",
+        "O"
+      ],
+      [
+        "걸려",
+        "V"
+      ]
+    ],
+    "en_order": [
+      [
+        "My commute",
+        "S"
+      ],
+      [
+        "takes",
+        "V"
+      ],
+      [
+        "an hour",
+        "O"
+      ],
+      [
+        "every day",
+        "X"
+      ]
+    ]
+  },
+  "items": [
+    {
+      "ref": "coach-my-life:02",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#e0f2fe'/><circle cx='42' cy='40' r='16' fill='#fbbf24'/><rect x='0' y='145' width='260' height='55' fill='#475569'/><line x1='10' y1='172' x2='250' y2='172' stroke='#fde047' stroke-width='4' stroke-dasharray='16 12'/><rect x='190' y='45' width='54' height='100' rx='4' fill='#64748b'/><rect x='199' y='56' width='14' height='16' fill='#bae6fd'/><rect x='221' y='56' width='14' height='16' fill='#bae6fd'/><rect x='199' y='80' width='14' height='16' fill='#bae6fd'/><rect x='221' y='80' width='14' height='16' fill='#bae6fd'/><rect x='209' y='118' width='16' height='27' fill='#334155'/><rect x='38' y='116' width='92' height='28' rx='8' fill='#3b82f6'/><path d='M55 116 L68 95 H108 L120 116 Z' fill='#60a5fa'/><circle cx='88' cy='107' r='7' fill='#fde68a'/><circle cx='60' cy='144' r='11' fill='#1e293b'/><circle cx='60' cy='144' r='5' fill='#cbd5e1'/><circle cx='110' cy='144' r='11' fill='#1e293b'/><circle cx='110' cy='144' r='5' fill='#cbd5e1'/><path d='M138 122 H172 M162 113 L174 122 L162 131' fill='none' stroke='#0284c7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "words": [
+        {
+          "w": "drive",
+          "m": "운전해서 가다 (by car 불필요)"
+        }
+      ]
+    },
+    {
+      "ref": "JgB6-RWnV9M:03",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#fef9c3'/><path d='M25 148 Q95 110 135 148 T235 142' fill='none' stroke='#64748b' stroke-width='18' stroke-linecap='round'/><path d='M25 148 Q95 110 135 148 T235 142' fill='none' stroke='#fef08a' stroke-width='2' stroke-dasharray='8 8'/><polygon points='16,132 34,115 52,132' fill='#f97316'/><rect x='22' y='132' width='24' height='22' fill='#fdba74'/><rect x='214' y='105' width='30' height='48' rx='3' fill='#475569'/><rect x='220' y='113' width='7' height='8' fill='#bae6fd'/><rect x='231' y='113' width='7' height='8' fill='#bae6fd'/><circle cx='130' cy='62' r='36' fill='#ffffff' stroke='#334155' stroke-width='4'/><circle cx='130' cy='62' r='28' fill='none' stroke='#ef4444' stroke-width='5' stroke-dasharray='155 25'/><path d='M130 62 V38 M130 62 L148 68' stroke='#334155' stroke-width='4' stroke-linecap='round'/><path d='M172 52 L182 62 L172 72' fill='none' stroke='#ef4444' stroke-width='4' stroke-linecap='round'/></svg>",
+      "words": [
+        {
+          "w": "take",
+          "m": "(시간이) 걸리다",
+          "schema": "take"
+        }
+      ]
+    },
+    {
+      "ref": "coach-my-life:03",
+      "scene": {
+        "emoji": [
+          "🚗",
+          "🚙",
+          "🚕",
+          "😫"
+        ],
+        "caption": "아침 출근길, 앞뒤가 꽉 막힌 도로",
+        "bg": "linear-gradient(135deg,#fee2e2,#fecaca)"
+      },
+      "words": [
+        {
+          "w": "traffic",
+          "m": "교통량·차 막힘 (셀 수 없음)"
+        }
+      ]
+    },
+    {
+      "ref": "coach-my-life:04",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#ffe4e6'/><rect x='0' y='60' width='260' height='120' fill='#475569'/><line x1='0' y1='100' x2='260' y2='100' stroke='#e2e8f0' stroke-width='2' stroke-dasharray='12 10'/><line x1='0' y1='140' x2='260' y2='140' stroke='#e2e8f0' stroke-width='2' stroke-dasharray='12 10'/><rect x='14' y='70' width='62' height='22' rx='6' fill='#94a3b8'/><rect x='182' y='68' width='66' height='24' rx='6' fill='#64748b'/><rect x='18' y='108' width='62' height='24' rx='6' fill='#cbd5e1'/><rect x='96' y='106' width='68' height='26' rx='6' fill='#ef4444'/><rect x='110' y='98' width='38' height='12' rx='4' fill='#fca5a5'/><circle cx='168' cy='115' r='4' fill='#dc2626'/><circle cx='168' cy='125' r='4' fill='#dc2626'/><rect x='178' y='108' width='66' height='24' rx='6' fill='#94a3b8'/><rect x='46' y='148' width='66' height='24' rx='6' fill='#64748b'/><rect x='134' y='148' width='66' height='24' rx='6' fill='#cbd5e1'/><path d='M116 48 L124 38 L132 48 L140 38 L148 48' fill='none' stroke='#dc2626' stroke-width='3' stroke-linecap='round'/></svg>",
+      "words": [
+        {
+          "w": "get stuck in",
+          "m": "~에 갇혀 꼼짝 못 하다",
+          "schema": "get"
+        }
+      ]
+    },
+    {
+      "ref": "DsNt7yvVKHU:04",
+      "scene": {
+        "emoji": [
+          "⏳",
+          "🚗",
+          "🚦",
+          "😮‍💨"
+        ],
+        "caption": "차 막혀서 30분은 더 걸릴 거 같을 때",
+        "bg": "linear-gradient(135deg,#fef3c7,#fed7aa)"
+      },
+      "words": [
+        {
+          "w": "because of",
+          "m": "~ 때문에 (뒤에 명사)"
+        }
+      ]
+    },
+    {
+      "ref": "coach-my-life:17",
+      "scene": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg'><rect width='260' height='200' fill='#dcfce7'/><rect x='0' y='140' width='260' height='60' fill='#475569'/><line x1='0' y1='170' x2='260' y2='170' stroke='#fde047' stroke-width='3' stroke-dasharray='18 12'/><circle cx='52' cy='54' r='30' fill='#ffffff' stroke='#334155' stroke-width='3'/><path d='M52 54 V28 A26 26 0 1 1 29 67 Z' fill='#22c55e' opacity='0.85'/><line x1='52' y1='54' x2='52' y2='34' stroke='#1e293b' stroke-width='3' stroke-linecap='round'/><line x1='52' y1='54' x2='36' y2='63' stroke='#1e293b' stroke-width='3' stroke-linecap='round'/><line x1='24' y1='122' x2='56' y2='122' stroke='#22c55e' stroke-width='3' stroke-linecap='round'/><line x1='14' y1='132' x2='48' y2='132' stroke='#22c55e' stroke-width='3' stroke-linecap='round'/><rect x='66' y='112' width='90' height='28' rx='8' fill='#16a34a'/><path d='M82 112 L94 94 H134 L145 112 Z' fill='#4ade80'/><circle cx='88' cy='140' r='10' fill='#1e293b'/><circle cx='134' cy='140' r='10' fill='#1e293b'/><rect x='198' y='62' width='44' height='78' rx='4' fill='#334155'/><rect x='206' y='74' width='11' height='12' fill='#bbf7d0'/><rect x='223' y='74' width='11' height='12' fill='#bbf7d0'/><rect x='206' y='96' width='11' height='12' fill='#bbf7d0'/><rect x='223' y='96' width='11' height='12' fill='#bbf7d0'/><polygon points='190,62 190,42 212,50 190,58' fill='#ef4444'/></svg>",
+      "words": [
+        {
+          "w": "make it",
+          "m": "제시간에 해내다·도착하다",
+          "schema": "make"
+        },
+        {
+          "w": "in",
+          "m": "~만에 (걸린 시간 범위)",
+          "schema": "in"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "w": "take",
+      "core": "무언가를 손으로 집어 내 쪽으로 가져옴. 시간도 '가져간다'고 표현해 시간이 걸린다는 뜻이 된다.",
+      "schema": "take",
+      "examples": [
+        "My commute takes an hour.",
+        "It'll take longer if there are bugs.",
+        "It took about three or four hours to build it."
+      ]
+    },
+    {
+      "w": "get",
+      "core": "원래 아니던 상태에서 그 상태로 '옮겨 가 됨'. get stuck = 막힌 상태가 되어 버림.",
+      "schema": "get",
+      "examples": [
+        "I got stuck in traffic on the way.",
+        "I need to get ready to go.",
+        "What time did you get home?"
+      ]
+    },
+    {
+      "w": "make",
+      "core": "재료를 모아 결과를 만들어 냄. make it = 목표한 곳에 '도착해 내다·해내다'.",
+      "schema": "make",
+      "examples": [
+        "I made it in 40 minutes.",
+        "Can you make it on time?",
+        "I made it just before class started."
+      ]
+    },
+    {
+      "w": "in",
+      "core": "경계나 범위 '안에' 들어 있음. 정체 '안'에 갇히거나(in traffic), 정해진 시간 '안'에 도착할 때(in 40 minutes) 쓴다.",
+      "schema": "in",
+      "examples": [
+        "I got stuck in traffic.",
+        "I made it in 40 minutes.",
+        "In two hours, I have to pick him up."
+      ]
+    }
+  ],
+  "mission": [
+    "오늘 대화에서 아침 출근길이나 저녁 아이 학원 픽업 운전 이야기를 하며 표현을 3개 이상 쓴다.",
+    "- I drive to work every day, and my commute takes at least an hour.",
+    "- Traffic was terrible this morning, so I got stuck in traffic.",
+    "- It's going to take a half hour because of traffic.",
+    "- Traffic was light tonight, so I made it in 40 minutes."
+  ],
+  "gemini": {
+    "life": "I wake up at 6 a.m. and drive about an hour from Seoul to Suwon to arrive at work around 9 a.m. In the evening, I drive to pick up my fifth-grade son from his academy.",
+    "last_story": "I built an Android scheduling app at home in three or four hours using Google's Antigravity so I never forget my son's academy pick-ups.",
+    "focus": [
+      "Theme: commuting and traffic. In step 3 (My day), ask how the drive to work or picking up my son went today: how long it took, whether traffic was heavy or light, and if I got stuck.",
+      "English thinking point: put 'traffic' or 'my commute' as the subject, and use easy verbs like drive, take, get stuck, and make it. Push the frames: 'My journey/commute takes ___.' / 'Traffic was ___.' / 'I got stuck in ___.' / 'I made it in ___.'",
+      "If I say 'I go to work by my car', 'My commute needs one hour', or 'There were many traffics', give me the natural version right away and have me repeat it.",
+      "When I answer short, ask 'Why?' or 'So did you make it on time?' so I connect sentences with because / so / but."
+    ]
+  }
+}

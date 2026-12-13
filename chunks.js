@@ -287,5 +287,59 @@ window.CHUNKS = [
   "box": 0,
   "next": "2026-12-13",
   "watch": null
+ },
+ {
+  "id": "c0033",
+  "en": "I drive to work every day.",
+  "situation": "어떻게 출근하느냐는 말에 답할 때",
+  "ref": "coach-my-life:02",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": null
+ },
+ {
+  "id": "c0034",
+  "en": "My journey takes at least an hour, sometimes more.",
+  "situation": "출퇴근이나 이동이 얼마나 걸리는지 말할 때",
+  "ref": "JgB6-RWnV9M:03",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": "https://www.youtube.com/watch?v=JgB6-RWnV9M&t=141s"
+ },
+ {
+  "id": "c0035",
+  "en": "Traffic was terrible this morning.",
+  "situation": "출근길이 평소보다 많이 막혔다고 말할 때",
+  "ref": "coach-my-life:03",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": null
+ },
+ {
+  "id": "c0036",
+  "en": "I got stuck in traffic.",
+  "situation": "늦은 이유를 말할 때",
+  "ref": "coach-my-life:04",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": "https://www.youtube.com/watch?v=o4AkfqX94UU&t=139s"
+ },
+ {
+  "id": "c0037",
+  "en": "It's going to take a half hour because of traffic.",
+  "situation": "가까운 거리인데도 막혀서 오래 걸린다고 할 때",
+  "ref": "DsNt7yvVKHU:04",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": "https://www.youtube.com/watch?v=DsNt7yvVKHU&t=687s"
+ },
+ {
+  "id": "c0038",
+  "en": "Traffic was light, so I made it in 40 minutes.",
+  "situation": "평소보다 빨리 도착했을 때",
+  "ref": "coach-my-life:17",
+  "box": 0,
+  "next": "2026-12-14",
+  "watch": null
  }
 ];
