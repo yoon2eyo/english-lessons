@@ -42,6 +42,36 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
+   "pattern": "주어 생략 (My app sends me an alarm)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "Send me an alarm when I need to get ready to go.",
+   "better": "My app sends me an alarm when I need to get ready to go.",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
+   "pattern": "형용사를 동사처럼 씀 (have to get ready)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "when I have to ready to go",
+   "better": "when I need to get ready to go",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
+   "pattern": "수동태·문어체 직역 (will be delayed / for this reason → take longer / that's why)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "it will be delayed / So, for this reason, I made this app.",
+   "better": "it'll take longer / That's why I made this app.",
+   "first": "2026-12-13",
+   "recent": "2026-12-13",
+   "status": "진행"
+  },
+  {
    "pattern": "한국어 직역 명사 (dentist hospital → the dentist)",
    "count": 1,
    "correct": 0,
@@ -142,6 +172,44 @@ window.STUDY_LOG = {
       "복습 `c0002`(\"I feel a bit off today.\") 상황 질문에서 대신 `c0006`(\"I'm not feeling well today.\")과 `... is killing me` 패턴을 스스로 자연스럽게 꺼내 씀.",
       "`because`, `so`로 문장을 이어 말하는 습관과 구동사 대명사 어순(`picked him up`)이 안정적으로 유지되고 있음.",
       "`my son's teeth is crooked` → `teeth`는 복수이므로 `are crooked` (한 번뿐이라 관찰만)."
+     ]
+    },
+    {
+     "title": "두 번째 세션 (하루 세션, Gemini Live)",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-13-2.txt) / 새 표현 0개(한도 0, 후보 5개 적립) / 복습 채점 없음(복습 단계 건너뜀)",
+      "학습자 발화 18회: 한국어만 2 / 섞임 3 / 영어만 7 / 따라 말하기만 6"
+     ],
+     "story": [
+      "오늘 집에서 Google의 Antigravity를 이용해 아들의 학원 픽업 일정을 관리해 주는 안드로이드 앱을 서너 시간 만에 직접 만들었다.",
+      "외출 준비가 필요할 때 알람을 보내 주는 앱이며, 아직 테스트 버전이라 혼자 쓰면서 약 일주일간 버그를 잡은 뒤 가족에게도 공유할 예정이다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "Send me an alarm when I need to get ready to go. (및 when I have to ready to go) → My app sends me an alarm when I need to get ready to go. (주어 생략 / 형용사 ready 앞에 get 필요)",
+       "wrong": "Send me an alarm when I need to get ready to go. (및 when I have to ready to go)",
+       "better": "My app sends me an alarm when I need to get ready to go.",
+       "note": "주어 생략 / 형용사 ready 앞에 get 필요"
+      },
+      {
+       "raw": "It takes about one week. ... and it will be delayed. → It'll take about a week, ... and it'll take longer. (수동태 be delayed 대신 쉬운 동사 take longer)",
+       "wrong": "It takes about one week. ... and it will be delayed.",
+       "better": "It'll take about a week, ... and it'll take longer.",
+       "note": "수동태 be delayed 대신 쉬운 동사 take longer"
+      },
+      {
+       "raw": "So, for this reason, I made this app. → That's why I made this app. (문어체 직역 대신 회화체 That's why)",
+       "wrong": "So, for this reason, I made this app.",
+       "better": "That's why I made this app.",
+       "note": "문어체 직역 대신 회화체 That's why"
+      }
+     ],
+     "notes": [
+      "Retell 1·2차까지 포기하지 않고 길게 이어 말했으며(`longestEnglishTurnWords` 56단어), `because`, `so`, `if`, `but` 연결어 사용이 눈에 띄게 자연스러움.",
+      "`My app sent me an alarm when I need to get ready to go.`(매일 하는 동작에 과거형 `sent` 사용) 및 `If` 누락(`I forget the schedule...`)은 한 번뿐이라 관찰만 남김.",
+      "Gemini가 첫 질문(지난 이야기)에서 학습자가 오늘 이야기를 시작하자 Step 2(Quick recall)를 건너뛰고 바로 오늘 이야기 → Retell → Feedback으로 진행해 복습 인출을 못 함. 다음 세션에서 복습 8개 다시 진행 필요."
      ]
     }
    ]

@@ -22,6 +22,10 @@ window.STORIES = [
    {
     "en": "On weekends, it feels like my routine too. My son's teeth are crooked, so we went to the dentist early in the morning and he got his braces put on. Then he went to his academy because he has a lot of studying to do at his age. After that, I picked him up and we had lunch together. It was a busy morning, and in a few weeks we'll talk to the dentist again to figure out the next steps.",
     "updated": "2026-12-13"
+   },
+   {
+    "en": "To make sure I never miss a ride, I built an Android scheduling app at home today using Google's Antigravity, and it took about three or four hours. The app sends me an alarm when I need to get ready to go, because if I forget, my son might have to wait at his academy or miss his class. Right now it's still a test version, so I'm the only one using it, and once I make sure it works well in about a week, I'll share it with my family.",
+    "updated": "2026-12-13"
    }
   ]
  },
