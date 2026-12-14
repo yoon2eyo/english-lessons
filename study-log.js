@@ -2,9 +2,19 @@
 window.STUDY_LOG = {
  "errors": [
   {
-   "pattern": "이어 말하다 be동사 빠짐 (he is getting ready)",
+   "pattern": "신체·증상 앞 소유격 빠짐 (My headache)",
    "count": 2,
    "correct": 0,
+   "wrong": "Headache is killing me.",
+   "better": "My headache is killing me.",
+   "first": "2026-12-13",
+   "recent": "2026-12-14",
+   "status": "진행"
+  },
+  {
+   "pattern": "이어 말하다 be동사 빠짐 (he is getting ready)",
+   "count": 2,
+   "correct": 1,
    "wrong": "my son getting a checkup",
    "better": "my son is getting a checkup",
    "first": "2026-12-11",
@@ -12,13 +22,23 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "신체·증상 앞 소유격 빠짐 (My headache)",
+   "pattern": "습관 시제·운동 동사 (didn't go screen golf → don't play screen golf)",
    "count": 1,
    "correct": 0,
-   "wrong": "Headache is killing me",
-   "better": "My headache is killing me",
-   "first": "2026-12-13",
-   "recent": "2026-12-13",
+   "wrong": "Every Monday, I didn't go screen golf",
+   "better": "I don't play screen golf on Mondays",
+   "first": "2026-12-14",
+   "recent": "2026-12-14",
+   "status": "진행"
+  },
+  {
+   "pattern": "시간·상황 비인칭 주어 (the time is rush hour / it's in rush hour → it's rush hour)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "because the time is rush hour / it's in rush hour",
+   "better": "because it's rush hour",
+   "first": "2026-12-14",
+   "recent": "2026-12-14",
    "status": "진행"
   },
   {
@@ -34,7 +54,7 @@ window.STUDY_LOG = {
   {
    "pattern": "too ~ to 동사 구문 (too late to study)",
    "count": 1,
-   "correct": 0,
+   "correct": 1,
    "wrong": "It's too late for studying.",
    "better": "It's too late to study.",
    "first": "2026-12-13",
@@ -84,7 +104,7 @@ window.STUDY_LOG = {
   {
    "pattern": "구동사 대명사 어순 (dropped him off)",
    "count": 1,
-   "correct": 2,
+   "correct": 3,
    "wrong": "I dropped off him at the dentist",
    "better": "I dropped him off at the dentist",
    "first": "2026-12-12",
@@ -124,7 +144,7 @@ window.STUDY_LOG = {
   {
    "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
    "count": 1,
-   "correct": 2,
+   "correct": 3,
    "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
    "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
    "first": "2026-12-11",
@@ -133,6 +153,50 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-14",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-14-1.txt) / 새 표현 0개(후보 5개 적립) / 복습 good 4 (c0008, c0009, c0010, c0011) · hard 2 (c0003, c0004) · again 2 (c0005, c0007)",
+      "학습자 발화 28회: 한국어만 1 / 섞임 4 / 영어만 14 / 따라 말하기만 9"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 직접 만든 아들 학원 일정 안드로이드 앱에 공을 많이 들였고 결과물이 본인에게 딱 맞아 매일 쓸 정도로 아주 만족스럽다.",
+      "오늘 이야기: 매주 월요일은 일주일 중 가장 바쁜 날이라 스크린골프를 못 친다. 회사가 집에서 차로 1시간 거리이고 서울 퇴근 러시아워라 퇴근하자마자 바로 출발해 밤 10시에 아들을 학원에서 픽업해야 한다. 다른 일을 할 시간이 없어 아들과 집에 돌아오면 바로 잘 준비를 한다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "Headache is killing me. → My headache is killing me. (신체·증상 앞 소유격 빠짐 — 반복)",
+       "wrong": "Headache is killing me.",
+       "better": "My headache is killing me.",
+       "note": "신체·증상 앞 소유격 빠짐 — 반복"
+      },
+      {
+       "raw": "Every Monday, I didn't go screen golf → I don't play screen golf on Mondays. (습관 시제·운동 동사)",
+       "wrong": "Every Monday, I didn't go screen golf",
+       "better": "I don't play screen golf on Mondays.",
+       "note": "습관 시제·운동 동사"
+      },
+      {
+       "raw": "because the time is rush hour / it's in rush hour → because it's rush hour (시간·상황 비인칭 주어)",
+       "wrong": "because the time is rush hour / it's in rush hour",
+       "better": "because it's rush hour",
+       "note": "시간·상황 비인칭 주어"
+      }
+     ],
+     "notes": [
+      "**복습 8개 전부 완주**: `My back is killing me.`, `I'm coming down with a cold.`, `I think I slept wrong.`, `You should go see a doctor.` 4개를 상황만 듣고 즉시 꺼내 씀(모두 box 1로 승급).",
+      "**이전 오류 개선 확인**: `too late to do anything else`(`too ~ to` 구문), `pick my son up` / `picked him up`(구동사 대명사 어순), `is a very busy day` / `is an hour away`(be동사), `because`/`so` 긴 호흡 연결(최장 발화 77단어로 최고 기록 경신).",
+      "한 번씩 나온 작은 관찰: `My neck feels tough` → `stiff`(근육 뭉침), `How about could you get checked out?` → `and get checked out`, Retell에서 `I pick picking up at 10:00 p.m.`(목적어 `him` 빠짐), `too late to do something` → `anything else`(Retell에서는 스스로 `anything else`로 고쳐 말함).",
+      "Gemini가 새 지침대로 Step 2(Quick recall)를 건너뛰지 않고 8개를 차분히 진행했고, 학습자의 한국어 질문에도 답을 먼저 준 뒤 영어 질문 표현을 안내함."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-13",
    "sessions": [

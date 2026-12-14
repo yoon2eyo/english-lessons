@@ -24,7 +24,7 @@ window.CHUNKS = [
   "situation": "대화 중 처음 듣는 표현이 나와서 뜻을 물어볼 때 (표현 부분은 바꿔 끼우기)",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-16",
   "watch": null
  },
  {
@@ -33,7 +33,7 @@ window.CHUNKS = [
   "situation": "설명을 들었는데 감이 덜 와서, 예문을 더 달라고 할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-16",
   "watch": null
  },
  {
@@ -42,7 +42,7 @@ window.CHUNKS = [
   "situation": "새 표현을 배웠는데 아직 입에 잘 안 붙는다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-16",
   "watch": null
  },
  {
@@ -60,7 +60,7 @@ window.CHUNKS = [
   "situation": "몸이 안 좋다고 말할 때",
   "ref": "coach-korean-traps:55",
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-16",
   "watch": null
  },
  {
@@ -68,8 +68,8 @@ window.CHUNKS = [
   "en": "My back is killing me.",
   "situation": "골프 친 다음 날 허리가 너무 아플 때",
   "ref": "coach-korean-traps:21",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-17",
   "watch": null
  },
  {
@@ -77,8 +77,8 @@ window.CHUNKS = [
   "en": "I think I'm coming down with a cold.",
   "situation": "감기에 걸리려는 것 같다고 말할 때",
   "ref": "YNuvYpTtMjQ:07",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=254s"
  },
  {
@@ -86,8 +86,8 @@ window.CHUNKS = [
   "en": "I think I slept wrong.",
   "situation": "자고 일어났는데 목이나 어깨가 결릴 때",
   "ref": "8ZrdXoE9r9c:01",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=8ZrdXoE9r9c&t=12s"
  },
  {
@@ -95,8 +95,8 @@ window.CHUNKS = [
   "en": "You should go see a doctor.",
   "situation": "감기 같은 일로 진료받으러 가라고 할 때",
   "ref": "YNuvYpTtMjQ:11",
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=YNuvYpTtMjQ&t=391s"
  },
  {

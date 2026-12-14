@@ -13,7 +13,7 @@ window.STORIES = [
    ],
    "bg": "linear-gradient(135deg, #fff3bf 0%, #ffd8a8 100%)"
   },
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "paragraphs": [
    {
     "en": "I drop my son off at his academy and pick him up every day. Sometimes I bring him home after 10 p.m., and by 11 he's washed up and getting ready for bed.",
@@ -24,8 +24,12 @@ window.STORIES = [
     "updated": "2026-12-13"
    },
    {
-    "en": "To make sure I never miss a ride, I built an Android scheduling app at home today using Google's Antigravity, and it took about three or four hours. The app sends me an alarm when I need to get ready to go, because if I forget, my son might have to wait at his academy or miss his class. Right now it's still a test version, so I'm the only one using it, and once I make sure it works well in about a week, I'll share it with my family.",
-    "updated": "2026-12-13"
+    "en": "To make sure I never miss a ride, I recently built an Android scheduling app at home using Google's Antigravity, and it took about three or four hours. The app sends me an alarm when I need to get ready to go, because if I forget, my son might have to wait at his academy or miss his class. I put a lot of work into it, and I'm really happy with how it turned out because it's a great fit for me—I think I'll use it every day. Once I make sure it works well in about a week, I'll share it with my family.",
+    "updated": "2026-12-14"
+   },
+   {
+    "en": "Monday is always my busiest day of the week. I don't play screen golf on Mondays because my office is an hour away and it's rush hour, so I have to leave right after work to pick my son up from his academy on time. After I pick him up at 10 p.m., it's too late to do anything else, so we just go home and get some sleep.",
+    "updated": "2026-12-14"
    }
   ]
  },
