@@ -5,8 +5,8 @@ window.CHUNKS = [
   "en": "My game was way off today.",
   "situation": "매일 치는 골프가 오늘따라 유난히 안 맞았을 때",
   "ref": null,
-  "box": 0,
-  "next": "2026-12-13",
+  "box": 1,
+  "next": "2026-12-18",
   "watch": null
  },
  {
@@ -105,7 +105,7 @@ window.CHUNKS = [
   "situation": "에둘러 상대 일정을 물을 때",
   "ref": "-SnSgKYIKOM:05",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=-SnSgKYIKOM&t=356s"
  },
  {
@@ -114,7 +114,7 @@ window.CHUNKS = [
   "situation": "다음 날 일정이 없어 늦게까지 잘 수 있을 때",
   "ref": "iGBRqzBtcHY:07",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=iGBRqzBtcHY&t=1627s"
  },
  {
@@ -159,7 +159,7 @@ window.CHUNKS = [
   "situation": "영어로 말하려는데 아는 단어인데도 입에서 바로 안 나올 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-17",
   "watch": null
  },
  {
@@ -168,7 +168,7 @@ window.CHUNKS = [
   "situation": "알람을 맞췄는데 못 듣고 계속 자서 늦었을 때",
   "ref": "34cdGMl3Ss0:03",
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-17",
   "watch": "https://www.youtube.com/watch?v=34cdGMl3Ss0&t=114s"
  },
  {
@@ -186,7 +186,7 @@ window.CHUNKS = [
   "situation": "밤늦게 아이가 씻고 잘 준비를 하고 있을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-17",
   "watch": null
  },
  {
@@ -194,8 +194,8 @@ window.CHUNKS = [
   "en": "It's hard to pronounce.",
   "situation": "표현이 입에서 잘 안 굴러가 발음하기 어렵다고 말할 때",
   "ref": null,
-  "box": 0,
-  "next": "2026-12-12",
+  "box": 1,
+  "next": "2026-12-18",
   "watch": null
  },
  {
@@ -204,7 +204,7 @@ window.CHUNKS = [
   "situation": "문장 속 줄임말이 무엇의 준말인지 물을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-12",
+  "next": "2026-12-17",
   "watch": null
  },
  {

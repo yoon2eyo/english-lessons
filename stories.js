@@ -13,7 +13,7 @@ window.STORIES = [
    ],
    "bg": "linear-gradient(135deg, #fff3bf 0%, #ffd8a8 100%)"
   },
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "paragraphs": [
    {
     "en": "I drop my son off at his academy and pick him up every day. Sometimes I bring him home after 10 p.m., and by 11 he's washed up and getting ready for bed.",
@@ -30,6 +30,10 @@ window.STORIES = [
    {
     "en": "Monday is always my busiest day of the week. I don't play screen golf on Mondays because my office is an hour away and it's rush hour, so I have to leave right after work to pick my son up from his academy on time. After I pick him up at 10 p.m., it's too late to do anything else, so we just go home and get some sleep.",
     "updated": "2026-12-14"
+   },
+   {
+    "en": "On days when I work from home, things feel much more relaxed. Recently I worked from home and had lunch by myself with some home-cooked Korean food my wife made—kimchi stew and tofu stew—because she works on weekdays and I'm not really good at cooking. My son got home from school at 3 p.m. and studied for two hours, so we had a simple dinner together at 6—just rice, fried eggs, and kimchi stew. It was nothing special, but I was really happy to spend time with him on a weekday.",
+    "updated": "2026-12-16"
    }
   ]
  },

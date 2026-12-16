@@ -2,6 +2,26 @@
 window.STUDY_LOG = {
  "errors": [
   {
+   "pattern": "가산명사 앞 관사 빠짐 (a good catch / on a weekday)",
+   "count": 2,
+   "correct": 0,
+   "wrong": "on weekday",
+   "better": "on a weekday",
+   "first": "2026-12-13",
+   "recent": "2026-12-16",
+   "status": "진행"
+  },
+  {
+   "pattern": "수동태·문어체 직역 (was cooked by / need to be hurried → made / have to rush)",
+   "count": 2,
+   "correct": 0,
+   "wrong": "The stew that I had was cooked by my wife.",
+   "better": "My wife made the stew.",
+   "first": "2026-12-13",
+   "recent": "2026-12-16",
+   "status": "진행"
+  },
+  {
    "pattern": "신체·증상 앞 소유격 빠짐 (My headache)",
    "count": 2,
    "correct": 0,
@@ -14,7 +34,7 @@ window.STUDY_LOG = {
   {
    "pattern": "이어 말하다 be동사 빠짐 (he is getting ready)",
    "count": 2,
-   "correct": 1,
+   "correct": 2,
    "wrong": "my son getting a checkup",
    "better": "my son is getting a checkup",
    "first": "2026-12-11",
@@ -22,9 +42,19 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "습관 시제·운동 동사 (didn't go screen golf → don't play screen golf)",
+   "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
    "count": 1,
    "correct": 0,
+   "wrong": "he studied 2 hours / in dinner, I had dinner with my son",
+   "better": "he studied for two hours / for dinner, I ate with my son",
+   "first": "2026-12-16",
+   "recent": "2026-12-16",
+   "status": "진행"
+  },
+  {
+   "pattern": "습관 시제·운동 동사 (didn't go screen golf → don't play screen golf)",
+   "count": 1,
+   "correct": 1,
    "wrong": "Every Monday, I didn't go screen golf",
    "better": "I don't play screen golf on Mondays",
    "first": "2026-12-14",
@@ -42,16 +72,6 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "가산명사 앞 관사 빠짐 (a good catch)",
-   "count": 1,
-   "correct": 0,
-   "wrong": "that's good catch",
-   "better": "That's a good catch.",
-   "first": "2026-12-13",
-   "recent": "2026-12-13",
-   "status": "진행"
-  },
-  {
    "pattern": "too ~ to 동사 구문 (too late to study)",
    "count": 1,
    "correct": 1,
@@ -64,7 +84,7 @@ window.STUDY_LOG = {
   {
    "pattern": "주어 생략 (My app sends me an alarm)",
    "count": 1,
-   "correct": 0,
+   "correct": 1,
    "wrong": "Send me an alarm when I need to get ready to go.",
    "better": "My app sends me an alarm when I need to get ready to go.",
    "first": "2026-12-13",
@@ -77,16 +97,6 @@ window.STUDY_LOG = {
    "correct": 0,
    "wrong": "when I have to ready to go",
    "better": "when I need to get ready to go",
-   "first": "2026-12-13",
-   "recent": "2026-12-13",
-   "status": "진행"
-  },
-  {
-   "pattern": "수동태·문어체 직역 (will be delayed / for this reason → take longer / that's why)",
-   "count": 1,
-   "correct": 0,
-   "wrong": "it will be delayed / So, for this reason, I made this app.",
-   "better": "it'll take longer / That's why I made this app.",
    "first": "2026-12-13",
    "recent": "2026-12-13",
    "status": "진행"
@@ -153,6 +163,51 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-16",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-16-1.txt) / 새 표현 0개(후보 6개 적립) / 복습 good 2 (c0001, c0022) · hard 2 (c0019, c0021) · again 4 (c0012, c0013, c0018, c0023)",
+      "학습자 발화 32회: 한국어만 1 / 섞임 0 / 영어만 30 / 따라 말하기만 1"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 매주 월요일은 퇴근 후 1시간 거리인 곳에서 아들을 픽업해야 해서 서둘러야 하고 가장 바쁘다.",
+      "오늘 이야기: 오늘은 재택근무를 했다. 아내는 평일에 출근하고 본인은 요리를 잘 못해서, 점심에는 아내가 만들어 둔 김치찌개와 두부찌개로 혼자 집밥을 먹었다. 아들이 오후 3시에 하교해 2시간 동안 공부한 뒤, 저녁 6시에 함께 밥·달걀프라이·김치찌개로 단출하게 식사했다. 평일에 아들과 함께 시간을 보낼 수 있어 정말 좋았다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "The stew that I had was cooked by my wife. / I need to be hurried → My wife made the stew. / I have to rush (수동태·문어체 직역 대신 능동·쉬운 동사)",
+       "wrong": "The stew that I had was cooked by my wife. / I need to be hurried",
+       "better": "My wife made the stew. / I have to rush",
+       "note": "수동태·문어체 직역 대신 능동·쉬운 동사"
+      },
+      {
+       "raw": "he studied 2 hours / in dinner / work at home → he studied for two hours / for dinner / work from home (기간·식사·장소 전치사)",
+       "wrong": "he studied 2 hours / in dinner / work at home",
+       "better": "he studied for two hours / for dinner / work from home",
+       "note": "기간·식사·장소 전치사"
+      },
+      {
+       "raw": "I had time with my son on weekday → I was really happy to spend time with my son on a weekday (가산명사 앞 관사 `a` 빠짐 — 두 번 반복 + `spend time with`)",
+       "wrong": "I had time with my son on weekday",
+       "better": "I was really happy to spend time with my son on a weekday",
+       "note": "가산명사 앞 관사 `a` 빠짐 — 두 번 반복 + `spend time with`"
+      }
+     ],
+     "notes": [
+      "**영어만 발화 비율 94%(30/32)**: 한국어만 1회, 섞임 0회로 거의 모든 대화를 영어로 이어 감(`longestEnglishTurnWords` 43단어).",
+      "**복습 8개 완주**: `My game was way off today.`(c0001), `It's hard to pronounce.`(c0022)를 상황 설명만 듣고 즉시 정확히 꺼냄(`good`). `I slept through`까지 기억한 c0019와 `gets ready to sleep`까지 말한 c0021은 `hard`.",
+      "**이전 오류 개선 확인**: `be동사`(`my son is very busy studying`, `Monday is so busy`), 주어 생략 없음(`It takes about one hour`, `My wife works on weekdays`), 습관 시제(`Every Monday, I have to...`)가 안정적으로 유지됨.",
+      "한 번씩 나온 작은 관찰: `I'm not familiar with cook` → `I'm not really good at cooking`, `egg fries` → `fried eggs`, `correct expression` → `right word`.",
+      "Gemini가 마지막 `\"Let's wrap up.\"` 요청 뒤 한 문장 작별 인사 대신 요약 표와 목록을 출력함(지침에는 `No summary.`가 이미 있으므로 다음에도 반복되면 문구 강화 검토)."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-14",
    "sessions": [
