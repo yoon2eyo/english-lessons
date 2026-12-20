@@ -19,33 +19,6 @@ window.CHUNKS = [
   "watch": null
  },
  {
-  "id": "c0003",
-  "en": "What does \"way off\" mean? I'm not familiar with it.",
-  "situation": "대화 중 처음 듣는 표현이 나와서 뜻을 물어볼 때 (표현 부분은 바꿔 끼우기)",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-16",
-  "watch": null
- },
- {
-  "id": "c0004",
-  "en": "Can you give me a few more examples?",
-  "situation": "설명을 들었는데 감이 덜 와서, 예문을 더 달라고 할 때",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-16",
-  "watch": null
- },
- {
-  "id": "c0005",
-  "en": "It doesn't come naturally to me yet.",
-  "situation": "새 표현을 배웠는데 아직 입에 잘 안 붙는다고 말할 때",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-16",
-  "watch": null
- },
- {
   "id": "c0006",
   "en": "I'm not feeling well today.",
   "situation": "몸 상태가 별로라서 운동이나 약속을 쉬고 싶을 때",
@@ -154,15 +127,6 @@ window.CHUNKS = [
   "watch": null
  },
  {
-  "id": "c0018",
-  "en": "The words don't come out right away.",
-  "situation": "영어로 말하려는데 아는 단어인데도 입에서 바로 안 나올 때",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-17",
-  "watch": null
- },
- {
   "id": "c0019",
   "en": "I slept through my alarm.",
   "situation": "알람을 맞췄는데 못 듣고 계속 자서 늦었을 때",
@@ -190,24 +154,6 @@ window.CHUNKS = [
   "watch": null
  },
  {
-  "id": "c0022",
-  "en": "It's hard to pronounce.",
-  "situation": "표현이 입에서 잘 안 굴러가 발음하기 어렵다고 말할 때",
-  "ref": null,
-  "box": 1,
-  "next": "2026-12-18",
-  "watch": null
- },
- {
-  "id": "c0023",
-  "en": "Does the 's stand for \"has\" or \"is\"?",
-  "situation": "문장 속 줄임말이 무엇의 준말인지 물을 때",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-17",
-  "watch": null
- },
- {
   "id": "c0024",
   "en": "I'm heading to the dentist.",
   "situation": "치과에 가는 중이라고 말할 때",
@@ -229,15 +175,6 @@ window.CHUNKS = [
   "id": "c0026",
   "en": "It feels like my weekend routine.",
   "situation": "매 주말 반복되는 일과 같다고 말할 때",
-  "ref": null,
-  "box": 0,
-  "next": "2026-12-13",
-  "watch": null
- },
- {
-  "id": "c0027",
-  "en": "What do you mean by \"system down\"?",
-  "situation": "상대가 쓴 표현의 뜻을 되물을 때 (따옴표 부분은 바꿔 끼우기)",
   "ref": null,
   "box": 0,
   "next": "2026-12-13",
@@ -340,6 +277,80 @@ window.CHUNKS = [
   "ref": "coach-my-life:17",
   "box": 0,
   "next": "2026-12-14",
+  "watch": null
+ }
+];
+window.META_CHUNKS = [
+ {
+  "id": "c0003",
+  "en": "What does \"way off\" mean? I'm not familiar with it.",
+  "situation": "대화 중 처음 듣는 표현이 나와서 뜻을 물어볼 때 (표현 부분은 바꿔 끼우기)",
+  "alt": [
+   "Sorry, what does that mean?",
+   "I've never heard that before."
+  ],
+  "note": "What does ___ mean? 틀 — Gemini와 대화할 때 한국어 대신 바로 쓰기",
+  "watch": null
+ },
+ {
+  "id": "c0004",
+  "en": "Can you give me a few more examples?",
+  "situation": "설명을 들었는데 감이 덜 와서, 예문을 더 달라고 할 때",
+  "alt": [
+   "How else can I use it?"
+  ],
+  "note": "Can you give me ___? 부탁 틀. a few more = 몇 개 더",
+  "watch": null
+ },
+ {
+  "id": "c0005",
+  "en": "It doesn't come naturally to me yet.",
+  "situation": "새 표현을 배웠는데 아직 입에 잘 안 붙는다고 말할 때",
+  "alt": [
+   "I'm still getting used to it.",
+   "It doesn't roll off the tongue."
+  ],
+  "note": "come naturally (to me) = 자연스럽게 나오다. roll off the tongue는 주로 '발음하기 쉽다'는 뜻이라 이 상황엔 come naturally가 더 정확",
+  "watch": null
+ },
+ {
+  "id": "c0018",
+  "en": "The words don't come out right away.",
+  "situation": "영어로 말하려는데 아는 단어인데도 입에서 바로 안 나올 때",
+  "alt": [
+   "I know the words, but they don't come out."
+  ],
+  "note": "come out = (말이) 입 밖으로 나오다",
+  "watch": null
+ },
+ {
+  "id": "c0022",
+  "en": "It's hard to pronounce.",
+  "situation": "표현이 입에서 잘 안 굴러가 발음하기 어렵다고 말할 때",
+  "alt": [
+   "\"Picked him up\" is really hard to say."
+  ],
+  "note": "pick him up 은 빨리 말하면 h 가 빠져 '피크텀업'처럼 붙는다",
+  "watch": null
+ },
+ {
+  "id": "c0023",
+  "en": "Does the 's stand for \"has\" or \"is\"?",
+  "situation": "문장 속 줄임말이 무엇의 준말인지 물을 때",
+  "alt": [
+   "What does the 's stand for here?"
+  ],
+  "note": "stand for = (줄임말이) ~를 나타내다",
+  "watch": null
+ },
+ {
+  "id": "c0027",
+  "en": "What do you mean by \"system down\"?",
+  "situation": "상대가 쓴 표현의 뜻을 되물을 때 (따옴표 부분은 바꿔 끼우기)",
+  "alt": [
+   "What do you mean by that?"
+  ],
+  "note": "What do you mean by ___? = ___가 무슨 뜻이에요?",
   "watch": null
  }
 ];

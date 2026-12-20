@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var LESSONS = window.LESSONS = window.LESSONS || {}, MANIFEST = window.MANIFEST || [], CHUNKS = window.CHUNKS || [];
+  var REVIEW_PACKS = window.REVIEW_PACKS || [], META_CHUNKS = window.META_CHUNKS || [];
   var app = document.getElementById("app");
   var page = document.body.dataset.page, pageId = document.body.dataset.id, base = document.body.dataset.base || "";
 
@@ -382,7 +383,7 @@
     MANIFEST.slice().reverse().forEach(function (m) { if (!by[m.month]) { by[m.month] = []; months.push(m.month); } by[m.month].push(m); });
     var total = MANIFEST.reduce(function (s, m) { return s + m.items.length; }, 0);
     var init = parseIndexHash();
-    var state = { tab: init.tab, libTopic: init.topic, storyTopic: init.storyTopic || "all", logSub: "errors", deckMode: "deck", deckIdx: 0, deckItems: null };
+    var state = { tab: init.tab, libTopic: init.topic, storyTopic: init.storyTopic || "all", logSub: "errors", deckMode: REVIEW_PACKS.length ? "packs" : "deck", deckIdx: 0, deckItems: null };
     document.body.classList.add("has-tabs");
 
     function tabBtn(id, label, badge) {
@@ -399,7 +400,48 @@
       "</nav>";
     var view = document.getElementById("tab-view");
 
+    function drawPacksBody(box) {
+      var list = REVIEW_PACKS.map(function (p) {
+        var dueIn = (p.items || []).filter(function (x) { return x.next <= today; });
+        return { p: p, dueIn: dueIn, dueCnt: dueIn.length, tot: (p.items || []).length };
+      });
+      var dueList = list.filter(function (x) { return x.dueCnt > 0; });
+      var shown = dueList.length ? dueList : list;
+      if (!shown.length) {
+        box.innerHTML = '<div class="card empty-card">오늘 복습할 스토리 묶음이 없어요.' + nextReview() + "</div>";
+        return;
+      }
+      box.innerHTML = '<div class="pack-list">' + shown.map(function (x) {
+        var p = x.p;
+        var badge = x.dueCnt ? '<span class="due">복습 ' + x.dueCnt + " / " + x.tot + "</span>" : '<span class="pill-ok">완료</span>';
+        var itemsHtml = (p.items || []).map(function (it) {
+          var isDue = it.next <= today;
+          return '<li class="pack-it' + (isDue ? " is-due" : "") + '"><div class="pi-en">' + sayLine(it.en) + "</div>" +
+            '<div class="pi-sit">' + (isDue ? '<span class="pi-dot">복습</span> ' : "") + esc(it.situation) + "</div>" +
+            (it.watch ? watchLink(it.watch) : "") + "</li>";
+        }).join("");
+        return '<article class="card pack-card">' +
+          '<div class="pack-head"><div><span class="st-topic">' + esc(p.emoji || "📖") + " " + esc(p.topic) + "</span>" +
+          "<h3>" + esc(p.title) + "</h3></div>" + badge + "</div>" +
+          '<div class="pack-skel"><p>' + esc(p.skeleton) + "</p>" +
+          '<div class="pack-skel-foot"><button type="button" class="mini-btn pack-spk" data-say="' + esc(p.skeleton) + '">▶ 뼈대 듣기</button>' +
+          "<span>뼈대만 보고 소리 내어 먼저 말해 보세요</span></div></div>" +
+          '<div class="pack-ans veil hid" role="button" tabindex="0">' +
+          (p.model_en ? '<div class="pack-model"><div class="pm-lbl">모범 스토리</div><p>' + sayLine(p.model_en) + "</p></div>" : "") +
+          '<ul class="pack-items">' + itemsHtml + "</ul></div></article>";
+      }).join("") + "</div>";
+    }
+
+    function metaSheetHtml() {
+      if (!META_CHUNKS.length) return "";
+      return '<details class="card meta-sheet"><summary>💬 대화 중 자주 쓰는 말 (치트시트 · ' + META_CHUNKS.length + ')</summary>' +
+        '<ul class="meta-list">' + META_CHUNKS.map(function (m) {
+          return '<li><div class="pi-en">' + sayLine(m.en) + '</div><div class="pi-sit">' + esc(m.situation) + "</div></li>";
+        }).join("") + "</ul></details>";
+    }
+
     function drawDeckBody(box) {
+      if (state.deckMode === "packs") return drawPacksBody(box);
       var items = state.deckItems || [];
       if (!items.length) {
         box.innerHTML = '<div class="card empty-card">오늘 복습할 표현이 없어요.' + nextReview() + "</div>";
@@ -448,13 +490,17 @@
           '<button type="button" class="copy db-btn" id="weekly-gem">대화 시작</button></section>'
         : "";
       var revHead = '<div class="sec-head"><div><h2>오늘의 복습</h2>' +
-        (due.length ? '<span class="sec-sub">장면을 보고 소리 내어 말한 뒤 탭해 확인하세요</span>' : "") + "</div>" +
-        (due.length ? '<button type="button" class="mini-btn" id="deck-mode">' + (state.deckMode === "deck" ? "전체 보기" : "한 장씩 보기") + "</button>" : "") +
-        "</div>";
+        (due.length ? '<span class="sec-sub">' + (state.deckMode === "packs" ? "뼈대만 보고 한 번에 말한 뒤 탭해 확인하세요" : "장면을 보고 소리 내어 말한 뒤 탭해 확인하세요") + "</span>" : "") + "</div></div>" +
+        (due.length ? '<div class="seg seg3" role="tablist">' +
+          (REVIEW_PACKS.length ? '<button type="button" class="' + (state.deckMode === "packs" ? "on" : "") + '" data-deckmode="packs">스토리 묶음</button>' : "") +
+          '<button type="button" class="' + (state.deckMode === "deck" ? "on" : "") + '" data-deckmode="deck">낱장 카드</button>' +
+          '<button type="button" class="' + (state.deckMode === "list" ? "on" : "") + '" data-deckmode="list">전체 보기</button>' +
+          "</div>" : "");
       view.innerHTML = '<header class="page-head"><div><span class="kicker">' + esc(todayLabel(today)) + '</span><h1>오늘의 학습</h1></div>' +
         (due.length ? '<span class="pill-cnt">복습 ' + due.length + "개</span>" : "") + "</header>" +
-        banner + revHead + '<div id="deck-box"><div class="card empty-card">복습 카드를 불러오는 중...</div></div>';
+        banner + revHead + '<div id="deck-box"><div class="card empty-card">복습 카드를 불러오는 중...</div></div>' + metaSheetHtml();
       var box = document.getElementById("deck-box");
+      if (state.deckMode === "packs") return drawPacksBody(box);
       if (state.deckItems) return drawDeckBody(box);
       loadLessons(due.filter(function (c) { return c.ref && byRef[c.ref]; }).map(function (c) { return byRef[c.ref].id; }), function () {
         state.deckItems = shuffle(due.map(resolveChunk));
@@ -601,10 +647,10 @@
       }
       var ls = ev.target.closest("[data-logsub]");
       if (ls) { state.logSub = ls.dataset.logsub; return renderLog(); }
-      if (ev.target.id === "deck-mode") {
-        state.deckMode = state.deckMode === "deck" ? "list" : "deck";
-        ev.target.textContent = state.deckMode === "deck" ? "전체 보기" : "한 장씩 보기";
-        return drawDeckBody(document.getElementById("deck-box"));
+      var dm = ev.target.closest("[data-deckmode]");
+      if (dm) {
+        state.deckMode = dm.dataset.deckmode;
+        return renderToday();
       }
       if (ev.target.id === "deck-prev" && state.deckIdx > 0) { state.deckIdx--; return drawDeckBody(document.getElementById("deck-box")); }
       if (ev.target.id === "deck-next") {
