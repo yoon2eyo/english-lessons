@@ -120,10 +120,10 @@ window.CHUNKS = [
  {
   "id": "c0014",
   "en": "We're going to try to take it easy and keep it cool today.",
-  "situation": "덥거나 피곤해서 하루를 느긋하게 보내려 할 때",
+  "situation": "날씨가 더워서 무리하지 않고 시원하고 느긋하게 보내려 할 때",
   "ref": "RZ4ImCrFHAY:03",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-21",
   "watch": "https://www.youtube.com/watch?v=RZ4ImCrFHAY&t=348s"
  },
  {

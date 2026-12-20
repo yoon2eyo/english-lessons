@@ -2,6 +2,16 @@
 window.STUDY_LOG = {
  "errors": [
   {
+   "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
+   "count": 2,
+   "correct": 1,
+   "wrong": "At dinner, we ate Korean kimchi stew with rice.",
+   "better": "We had kimchi stew and rice for dinner.",
+   "first": "2026-12-16",
+   "recent": "2026-12-20",
+   "status": "진행"
+  },
+  {
    "pattern": "가산명사 앞 관사 빠짐 (a good catch / on a weekday)",
    "count": 2,
    "correct": 0,
@@ -42,13 +52,23 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
+   "pattern": "불필요한 전치사·전치사 짝 (hint of / ask for me → hint about / ask me)",
    "count": 1,
    "correct": 0,
-   "wrong": "he studied 2 hours / in dinner, I had dinner with my son",
-   "better": "he studied for two hours / for dinner, I ate with my son",
-   "first": "2026-12-16",
-   "recent": "2026-12-16",
+   "wrong": "Could you give me any hint of my story? / what you want to ask for me",
+   "better": "a hint about last time's story / what you're asking me",
+   "first": "2026-12-20",
+   "recent": "2026-12-20",
+   "status": "진행"
+  },
+  {
+   "pattern": "한국어 직역 명사구·접속사 (in case of hot or tired situation → when it's hot or I'm tired)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "in case of hot or tired situation, could I say that take it easy?",
+   "better": "when it's hot or I'm tired, can I just say \"take it easy\"?",
+   "first": "2026-12-20",
+   "recent": "2026-12-20",
    "status": "진행"
   },
   {
@@ -163,6 +183,49 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-20",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-20-1.txt) / 새 표현 0개(후보 3개 적립, 기존 1개 횟수+1) / 복습 good 0 · hard 0 · again 1 (c0014; c0015는 질문 표현 확인 중 종료, 나머지 6개 미진행)",
+      "학습자 발화 14회: 한국어만 2 / 섞임 3 / 영어만 8 / 따라 말하기만 1"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 며칠 전 재택근무를 하며 아들과 김치찌개·밥으로 저녁을 함께 먹고 시간을 보냈던 이야기를 다시 말했다.",
+      "복습 단계(c0014, c0015) 중 Gemini가 `\"How do you say...?\"` 식의 퀴즈형 질문과 어려운 풀어쓰기(`make an effort to do`, `hot`과 `tired` 혼용)를 사용해 뉘앙스를 확인한 뒤 대화가 종료되었다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "At dinner, we ate Korean kimchi stew with rice. → We had kimchi stew and rice for dinner. (기간·식사·장소 전치사 — 반복 2회째, retell에서 `for dinner`로 바로 고쳐 말함)",
+       "wrong": "At dinner, we ate Korean kimchi stew with rice.",
+       "better": "We had kimchi stew and rice for dinner.",
+       "note": "기간·식사·장소 전치사 — 반복 2회째, retell에서 `for dinner`로 바로 고쳐 말함"
+      },
+      {
+       "raw": "So in case of hot or tired situation, could I say that take it easy? → So when it's hot or I'm tired, can I just say \"take it easy\"? (한국어 직역 명사구·접속사)",
+       "wrong": "So in case of hot or tired situation, could I say that take it easy?",
+       "better": "So when it's hot or I'm tired, can I just say \"take it easy\"?",
+       "note": "한국어 직역 명사구·접속사"
+      },
+      {
+       "raw": "Could you give me any hint of my story? / what you want to ask for me → Could you give me a hint about last time's story? / what you're asking me (불필요한 전치사·전치사 짝)",
+       "wrong": "Could you give me any hint of my story? / what you want to ask for me",
+       "better": "Could you give me a hint about last time's story? / what you're asking me",
+       "note": "불필요한 전치사·전치사 짝"
+      }
+     ],
+     "notes": [
+      "**이전 오류 개선 확인**: `I worked from home` (`work at home` → `from home` 정확히 사용), `I loved that I got to spend time with my son` (`spend time with`, `got to` 활용), `but` 연결과 주어·`be`동사 안정적 유지, `What does that mean?` 질문 자연스럽게 구사.",
+      "한 번씩 나온 작은 관찰: `I loved the point that` → `I loved that`, `very great` → `great`, `I don't understand that \"make an effort to do\"` → `I don't know what \"make an effort to do\" means`.",
+      "**복습 질문 방식 개선(학습자 요청)**: `\"How do you say...?\"` 식 퀴즈 대신 실제 대화하듯 자연스러운 질문으로 묻도록 `prompts/gemini-template.md` Step 2 수정, `c0014` 상황 문구도 `keep it cool`에 맞게 정리."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-16",
    "sessions": [
