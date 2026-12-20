@@ -132,7 +132,7 @@ window.CHUNKS = [
   "situation": "바쁜 평일 대신 주말을 어떻게 쓰는지 말할 때",
   "ref": "coach-my-life:40",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-21",
   "watch": "https://www.youtube.com/watch?v=HzaVgCPDOeE&t=1394s"
  },
  {
@@ -141,7 +141,7 @@ window.CHUNKS = [
   "situation": "해야 하는 집안일 등을 자꾸 미루고 있다고 인정할 때",
   "ref": "87ap9sI-IaY:05",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-21",
   "watch": "https://www.youtube.com/watch?v=87ap9sI-IaY&t=694s"
  },
  {
@@ -150,7 +150,7 @@ window.CHUNKS = [
   "situation": "어제 저녁에 한 일을 이어서 말할 때",
   "ref": "coach-korean-traps:57",
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-21",
   "watch": null
  },
  {
@@ -213,7 +213,7 @@ window.CHUNKS = [
   "situation": "치과에 가는 중이라고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-21",
   "watch": null
  },
  {

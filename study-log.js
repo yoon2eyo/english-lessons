@@ -4,7 +4,7 @@ window.STUDY_LOG = {
   {
    "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
    "count": 2,
-   "correct": 1,
+   "correct": 2,
    "wrong": "At dinner, we ate Korean kimchi stew with rice.",
    "better": "We had kimchi stew and rice for dinner.",
    "first": "2026-12-16",
@@ -72,6 +72,36 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
+   "pattern": "spend time + -ing (doing playing / to watch → playing / watching)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "spend time with my son doing playing game... spend time to watch movies",
+   "better": "spend time with my son playing games... watching movies",
+   "first": "2026-12-20",
+   "recent": "2026-12-20",
+   "status": "진행"
+  },
+  {
+   "pattern": "불가산 명사·동사 짝 (many stuffs / says me → a lot of stuff / tells me)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "There are many stuffs on my desk... my wife always says me",
+   "better": "There's a lot of stuff on my desk... my wife always tells me",
+   "first": "2026-12-20",
+   "recent": "2026-12-20",
+   "status": "진행"
+  },
+  {
+   "pattern": "구동사 대신 직역 조합 (move next → move on)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "Let's move next.",
+   "better": "Let's move on.",
+   "first": "2026-12-20",
+   "recent": "2026-12-20",
+   "status": "진행"
+  },
+  {
    "pattern": "습관 시제·운동 동사 (didn't go screen golf → don't play screen golf)",
    "count": 1,
    "correct": 1,
@@ -104,7 +134,7 @@ window.STUDY_LOG = {
   {
    "pattern": "주어 생략 (My app sends me an alarm)",
    "count": 1,
-   "correct": 1,
+   "correct": 2,
    "wrong": "Send me an alarm when I need to get ready to go.",
    "better": "My app sends me an alarm when I need to get ready to go.",
    "first": "2026-12-13",
@@ -174,7 +204,7 @@ window.STUDY_LOG = {
   {
    "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
    "count": 1,
-   "correct": 3,
+   "correct": 4,
    "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
    "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
    "first": "2026-12-11",
@@ -222,6 +252,48 @@ window.STUDY_LOG = {
       "**이전 오류 개선 확인**: `I worked from home` (`work at home` → `from home` 정확히 사용), `I loved that I got to spend time with my son` (`spend time with`, `got to` 활용), `but` 연결과 주어·`be`동사 안정적 유지, `What does that mean?` 질문 자연스럽게 구사.",
       "한 번씩 나온 작은 관찰: `I loved the point that` → `I loved that`, `very great` → `great`, `I don't understand that \"make an effort to do\"` → `I don't know what \"make an effort to do\" means`.",
       "**복습 질문 방식 개선(학습자 요청)**: `\"How do you say...?\"` 식 퀴즈 대신 실제 대화하듯 자연스러운 질문으로 묻도록 `prompts/gemini-template.md` Step 2 수정, `c0014` 상황 문구도 `keep it cool`에 맞게 정리."
+     ]
+    },
+    {
+     "title": "2차 세션 (대화형 복습 질문 적용)",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-20-2.txt) / 새 표현 0개(기존 후보 2개 횟수+1, 신규 6개 적립) / 복습 good 0 · hard 2 (c0015, c0024) · again 2 (c0016, c0017; c0025는 표현 의미 질문 중 종료, c0026–c0028 미진행)",
+      "학습자 발화 25회: 한국어만 3 / 섞임 7 / 영어만 11 / 따라 말하기만 4"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 며칠 전 재택근무를 하며 아들과 김치찌개·밥으로 저녁을 함께 먹고 학교생활·이야기·고민을 나눈 시간을 아주 좋아했다고 다시 말했다.",
+      "복습 대화 중 나온 내 이야기:",
+      "바쁜 평일 대신 주말에는 아들과 게임·야구를 하거나 가끔 영화를 보려 한다.",
+      "책상 위에 물건이 많아 아내가 항상 치우라고 하지만 크게 불편하지 않아 그냥 두고 미루고 있다.",
+      "저녁 식사 후에는 Gemini와 영어로 대화하고, 기록을 문서로 정리·저장해 나중에 다시 읽으며 공부한다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "I try to spend time with my son doing playing game... spend time to watch movies. → I try to spend time with my son playing games and baseball, and sometimes watching movies. (`spend time + -ing`)",
+       "wrong": "I try to spend time with my son doing playing game... spend time to watch movies.",
+       "better": "I try to spend time with my son playing games and baseball, and sometimes watching movies.",
+       "note": "`spend time + -ing`"
+      },
+      {
+       "raw": "There are many stuffs on my desk... my wife always says me → There's a lot of stuff on my desk... my wife always tells me (불가산 명사 `stuff`, `tell + 사람`)",
+       "wrong": "There are many stuffs on my desk... my wife always says me",
+       "better": "There's a lot of stuff on my desk... my wife always tells me",
+       "note": "불가산 명사 `stuff`, `tell + 사람`"
+      },
+      {
+       "raw": "Let's move next. → Let's move on. (구동사 대신 직역 조합)",
+       "wrong": "Let's move next.",
+       "better": "Let's move on.",
+       "note": "구동사 대신 직역 조합"
+      }
+     ],
+     "notes": [
+      "**대화형 복습 질문 효과**: 1차에서 질문이 안 먹혀 멈췄던 복습이 2차에서는 25턴까지 자연스럽게 이어졌고, 최장 발화 64단어까지 길어짐.",
+      "**이전 오류 개선 확인**: `worked from home`, `for dinner`를 스스로 정확히 사용했고, `c0015`의 `I try to spend time with my son`도 힌트 없이 바로 꺼냄. `c0024` 교정 뒤 `\"Hello, I'm heading to the dentist. What's up?\"`으로 자연스럽게 응용.",
+      "한 번씩 나온 작은 관찰: `on weekend` → `on weekends`, `the last time story` → `the story from last time`, `was able to` → `got to`, `Why we don't add` → `Why don't we add`, STT가 `\"Since you mentioned the dentist\"`를 `\"She mentioned the dentist\"`로 잘못 인식함(다음에 `Since you mentioned`로 익히기).",
+      "Gemini 지침 점검: `c0017` 질문(\"What about last night—what did you do after dinner?\")이 너무 넓어 목표 표현(`tired, went to bed early`)을 자연스럽게 유도하지 못함 — 전반적으로는 지침을 잘 지킴."
      ]
     }
    ]

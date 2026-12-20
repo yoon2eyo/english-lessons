@@ -13,7 +13,7 @@ window.STORIES = [
    ],
    "bg": "linear-gradient(135deg, #fff3bf 0%, #ffd8a8 100%)"
   },
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "paragraphs": [
    {
     "en": "I drop my son off at his academy and pick him up every day. Sometimes I bring him home after 10 p.m., and by 11 he's washed up and getting ready for bed.",
@@ -32,8 +32,33 @@ window.STORIES = [
     "updated": "2026-12-14"
    },
    {
-    "en": "On days when I work from home, things feel much more relaxed. Recently I worked from home and had lunch by myself with some home-cooked Korean food my wife made—kimchi stew and tofu stew—because she works on weekdays and I'm not really good at cooking. My son got home from school at 3 p.m. and studied for two hours, so we had a simple dinner together at 6—just rice, fried eggs, and kimchi stew. It was nothing special, but I was really happy to spend time with him on a weekday.",
-    "updated": "2026-12-16"
+    "en": "On days when I work from home, things feel much more relaxed. Recently I worked from home and had lunch by myself with some home-cooked Korean food my wife made—kimchi stew and tofu stew—because she works on weekdays and I'm not really good at cooking. My son got home from school at 3 p.m. and studied for two hours, so we had a simple dinner together at 6—just rice, fried eggs, and kimchi stew. It wasn't anything special, but we talked about school life, stories, and his worries, and I really loved spending that time with him on a weekday.",
+    "updated": "2026-12-20"
+   },
+   {
+    "en": "I'm busy working during the week, so on weekends I try to spend time with my son playing games and baseball, and sometimes watching movies. At home, there's a lot of stuff on my desk, and my wife always tells me to clean it. I want a clean desk too, but it doesn't really bother me, so I keep putting off cleaning it.",
+    "updated": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "english-study",
+  "topic": "영어",
+  "emoji": "🎧",
+  "title": "저녁마다 이어 가는 영어 말하기 공부",
+  "visual": {
+   "emojis": [
+    "🎧",
+    "💬",
+    "📝"
+   ],
+   "bg": "linear-gradient(135deg, #e3fafc 0%, #d0ebff 100%)"
+  },
+  "updated": "2026-12-20",
+  "paragraphs": [
+   {
+    "en": "After dinner, I usually practice speaking English by talking with Gemini. After every conversation, I collect the dialogue, organize it into a document, and save it so I can read it later and keep studying.",
+    "updated": "2026-12-20"
    }
   ]
  },
