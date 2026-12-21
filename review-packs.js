@@ -12,16 +12,16 @@ window.REVIEW_PACKS = [
     "id": "c0033",
     "en": "I drive to work every day.",
     "situation": "어떻게 출근하느냐는 말에 답할 때",
-    "box": 0,
-    "next": "2026-12-14",
+    "box": 1,
+    "next": "2026-12-23",
     "watch": null
    },
    {
     "id": "c0034",
     "en": "My journey takes at least an hour, sometimes more.",
     "situation": "출퇴근이나 이동이 얼마나 걸리는지 말할 때",
-    "box": 0,
-    "next": "2026-12-14",
+    "box": 1,
+    "next": "2026-12-23",
     "watch": "https://www.youtube.com/watch?v=JgB6-RWnV9M&t=141s"
    },
    {
@@ -29,7 +29,7 @@ window.REVIEW_PACKS = [
     "en": "Traffic was terrible this morning.",
     "situation": "출근길이 평소보다 많이 막혔다고 말할 때",
     "box": 0,
-    "next": "2026-12-14",
+    "next": "2026-12-22",
     "watch": null
    },
    {
@@ -37,7 +37,7 @@ window.REVIEW_PACKS = [
     "en": "I got stuck in traffic.",
     "situation": "늦은 이유를 말할 때",
     "box": 0,
-    "next": "2026-12-14",
+    "next": "2026-12-22",
     "watch": "https://www.youtube.com/watch?v=o4AkfqX94UU&t=139s"
    },
    {
@@ -45,7 +45,7 @@ window.REVIEW_PACKS = [
     "en": "It's going to take a half hour because of traffic.",
     "situation": "가까운 거리인데도 막혀서 오래 걸린다고 할 때",
     "box": 0,
-    "next": "2026-12-14",
+    "next": "2026-12-22",
     "watch": "https://www.youtube.com/watch?v=DsNt7yvVKHU&t=687s"
    },
    {
@@ -53,7 +53,7 @@ window.REVIEW_PACKS = [
     "en": "Traffic was light, so I made it in 40 minutes.",
     "situation": "평소보다 빨리 도착했을 때",
     "box": 0,
-    "next": "2026-12-14",
+    "next": "2026-12-22",
     "watch": null
    }
   ]
@@ -71,7 +71,7 @@ window.REVIEW_PACKS = [
     "en": "I'm heading to the dentist.",
     "situation": "치과에 가는 중이라고 말할 때",
     "box": 0,
-    "next": "2026-12-21",
+    "next": "2026-12-22",
     "watch": null
    },
    {
@@ -79,15 +79,15 @@ window.REVIEW_PACKS = [
     "en": "I dropped him off at the dentist for braces.",
     "situation": "아이를 치아 교정 때문에 치과에 내려 줬다고 말할 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-22",
     "watch": null
    },
    {
     "id": "c0028",
     "en": "In two hours, I have to pick him up.",
     "situation": "지금으로부터 몇 시간 뒤에 해야 할 일을 말할 때",
-    "box": 0,
-    "next": "2026-12-13",
+    "box": 1,
+    "next": "2026-12-23",
     "watch": "https://www.youtube.com/watch?v=c0krqXhinLs&t=460s"
    },
    {
@@ -95,7 +95,7 @@ window.REVIEW_PACKS = [
     "en": "My son's teeth are crooked, so he's getting braces.",
     "situation": "아이 치아가 고르지 못해서 치아 교정을 시작한다고 말할 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-22",
     "watch": null
    },
    {
@@ -103,7 +103,7 @@ window.REVIEW_PACKS = [
     "en": "After that, we'll talk to the dentist to figure out the next steps.",
     "situation": "우선 지켜본 뒤 다시 만나서 다음 단계를 정해야 할 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-22",
     "watch": null
    }
   ]
@@ -304,6 +304,56 @@ window.REVIEW_PACKS = [
     "situation": "다른 걸 시도해 보다가 결국 원래 하던 방식·스윙을 유지하기로 했을 때",
     "box": 0,
     "next": "2026-12-13",
+    "watch": null
+   }
+  ]
+ },
+ {
+  "id": "morning-drive",
+  "topic": "출근·아침",
+  "emoji": "🚘",
+  "title": "여유로운 아침 출근길과 주차",
+  "skeleton": "Tell me about a smooth drive on a weekday: how you planned your departure to beat rush hour, what time you left, what you played in the car, how parking went at work, and whether you got home on time.",
+  "model_en": "I timed it to avoid rush hour, so I hit the road at 7:10 and put on some rock music. There are plenty of parking spots at work, which is really convenient. Later, I got home right when I expected.",
+  "items": [
+   {
+    "id": "c0039",
+    "en": "I got home right when I expected.",
+    "situation": "예상한 시간에 딱 맞춰 집에 도착했을 때",
+    "box": 0,
+    "next": "2026-12-22",
+    "watch": null
+   },
+   {
+    "id": "c0040",
+    "en": "I timed it to avoid rush hour.",
+    "situation": "막히는 시간대를 피해 출발 시간을 맞췄다고 말할 때",
+    "box": 0,
+    "next": "2026-12-22",
+    "watch": null
+   },
+   {
+    "id": "c0041",
+    "en": "I hit the road at 7:10.",
+    "situation": "출근이나 이동을 위해 차로 출발했을 때",
+    "box": 0,
+    "next": "2026-12-22",
+    "watch": null
+   },
+   {
+    "id": "c0042",
+    "en": "I put on some rock music.",
+    "situation": "운전할 때 음악을 틀었다고 말할 때",
+    "box": 0,
+    "next": "2026-12-22",
+    "watch": null
+   },
+   {
+    "id": "c0043",
+    "en": "There are plenty of parking spots at work.",
+    "situation": "회사에 주차 공간이 넉넉해서 자리 걱정이 없다고 말할 때",
+    "box": 0,
+    "next": "2026-12-22",
     "watch": null
    }
   ]

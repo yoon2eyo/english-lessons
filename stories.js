@@ -1,6 +1,31 @@
 // tools/lesson.py 가 생성. 손으로 고치지 않는다.
 window.STORIES = [
  {
+  "id": "commute",
+  "topic": "출근",
+  "emoji": "🚘",
+  "title": "아침 출근길과 주차 이야기",
+  "visual": {
+   "emojis": [
+    "🚘",
+    "🎵",
+    "🅿️"
+   ],
+   "bg": "linear-gradient(135deg, #fff4e6 0%, #e7f5ff 100%)"
+  },
+  "updated": "2026-12-21",
+  "paragraphs": [
+   {
+    "en": "I commute by car, which usually takes about an hour each way. During rush hour, it takes an extra 30 minutes, so traffic can make a big difference.",
+    "updated": "2026-12-21"
+   },
+   {
+    "en": "Today, traffic was light because I timed it to avoid rush hour. I woke up at 6:00 a.m., hit the road at 7:10, and put on some rock music and language lessons along the way. There are plenty of parking spots at work, so I never have to hunt for a good one, which is really convenient. Later, I got home right when I expected.",
+    "updated": "2026-12-21"
+   }
+  ]
+ },
+ {
   "id": "daily-routine",
   "topic": "하루",
   "emoji": "🚗",

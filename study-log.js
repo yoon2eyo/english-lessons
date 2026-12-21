@@ -2,6 +2,16 @@
 window.STUDY_LOG = {
  "errors": [
   {
+   "pattern": "현재 기준 시간 (after 2 hours → in two hours / two hours later)",
+   "count": 2,
+   "correct": 1,
+   "wrong": "picked him up after 2 hours",
+   "better": "picked him up two hours later (Step 2 미래 시점 `in 2 hours`는 정확히 사용)",
+   "first": "2026-12-12",
+   "recent": "2026-12-21",
+   "status": "진행"
+  },
+  {
    "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
    "count": 2,
    "correct": 2,
@@ -49,6 +59,26 @@ window.STUDY_LOG = {
    "better": "my son is getting a checkup",
    "first": "2026-12-11",
    "recent": "2026-12-12",
+   "status": "진행"
+  },
+  {
+   "pattern": "집 앞 전치사·귀가 동사 (arrived at home / came back home → got home / came home)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "I arrived at home as I expected.",
+   "better": "I got home right when I expected.",
+   "first": "2026-12-21",
+   "recent": "2026-12-21",
+   "status": "진행"
+  },
+  {
+   "pattern": "출발·재생 구동사 대신 직역 (started to drive / played the rock music → hit the road / put on some rock music)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "I started to drive at 7:10 a.m. And I played the rock music",
+   "better": "I hit the road at 7:10 and put on some rock music",
+   "first": "2026-12-21",
+   "recent": "2026-12-21",
    "status": "진행"
   },
   {
@@ -164,19 +194,9 @@ window.STUDY_LOG = {
   {
    "pattern": "구동사 대명사 어순 (dropped him off)",
    "count": 1,
-   "correct": 3,
+   "correct": 4,
    "wrong": "I dropped off him at the dentist",
    "better": "I dropped him off at the dentist",
-   "first": "2026-12-12",
-   "recent": "2026-12-12",
-   "status": "진행"
-  },
-  {
-   "pattern": "현재 기준 시간 (after 2 hours → in two hours)",
-   "count": 1,
-   "correct": 0,
-   "wrong": "after 2 hours, I have to pick my son up",
-   "better": "In two hours, I have to pick him up",
    "first": "2026-12-12",
    "recent": "2026-12-12",
    "status": "진행"
@@ -204,7 +224,7 @@ window.STUDY_LOG = {
   {
    "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
    "count": 1,
-   "correct": 4,
+   "correct": 5,
    "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
    "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
    "first": "2026-12-11",
@@ -213,6 +233,90 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-21",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-21-1.txt) / 새 표현 7개(일반 5 + 치트시트 메타 2) / 복습 good 3 · hard 7 · again 1 (스토리 묶음 2개: `commute`, `son-dentist`)",
+      "학습자 발화 19회: 한국어만 0 / 섞임 0 / 영어만 17 / 따라 말하기만 2"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 어제(일요일) 평소처럼 아들을 학원에 데려다주고 두 시간 뒤에 데려와 함께 점심을 먹었다. 별다른 일 없는 평소 주말 루틴이었다.",
+      "복습 스토리 묶음(`commute`, `son-dentist`):",
+      "출퇴근: 차로 편도 1시간 정도 걸리며, 러시아워에는 30분이 더 걸린다. 오늘은 차가 안 막혀 예상대로 1시간 걸렸다.",
+      "아들 치과·교정: 아들이 치아 교정이 필요해 치과에 가는 중이며, 다녀와서 치과의사와 다음 단계를 논의할 예정이라고 말했다.",
+      "오늘 이야기(아침 출근길): 막히는 시간을 피해 6시에 일어나 7시 10분에 출발했다. 가는 길에 록 음악과 어학 강의를 들었고, 회사에 주차 공간이 넉넉해 편했다. 퇴근길도 차가 안 막혀 예상한 시간에 딱 맞춰 집에 도착했다."
+     ],
+     "day_talks": [],
+     "expressions": [
+      {
+       "id": "c0039",
+       "situation": "예상한 시간에 딱 맞춰 집에 도착했을 때",
+       "en": "I got home right when I expected."
+      },
+      {
+       "id": "c0040",
+       "situation": "막히는 시간대를 피해 출발 시간을 맞췄다고 말할 때",
+       "en": "I timed it to avoid rush hour."
+      },
+      {
+       "id": "c0041",
+       "situation": "출근이나 이동을 위해 차로 출발했을 때",
+       "en": "I hit the road at 7:10."
+      },
+      {
+       "id": "c0042",
+       "situation": "운전할 때 음악을 틀었다고 말할 때",
+       "en": "I put on some rock music."
+      },
+      {
+       "id": "c0043",
+       "situation": "회사에 주차 공간이 넉넉해서 자리 걱정이 없다고 말할 때",
+       "en": "There are plenty of parking spots at work."
+      },
+      {
+       "id": "c0044",
+       "situation": "(치트시트) 설명이 잘 안 들리거나 어려워서 한국어로 설명해 달라고 할 때",
+       "en": "Can you explain that in Korean?"
+      },
+      {
+       "id": "c0045",
+       "situation": "(치트시트) 지난 이야기가 기억 안 나서 힌트를 요청할 때",
+       "en": "Could you give me a hint about last time's story?"
+      }
+     ],
+     "corrections": [
+      {
+       "raw": "As normally, I dropped my son off at the academy and picked him up after 2 hours → As usual, I dropped my son off at his academy and picked him up two hours later (현재 기준 시간·과거 시점 `two hours later` vs 미래 `in two hours` / `as usual`)",
+       "wrong": "As normally, I dropped my son off at the academy and picked him up after 2 hours",
+       "better": "As usual, I dropped my son off at his academy and picked him up two hours later",
+       "note": "현재 기준 시간·과거 시점 `two hours later` vs 미래 `in two hours` / `as usual`"
+      },
+      {
+       "raw": "Today there was no traffic, so I arrived at home as I expected. → Today there was no traffic, so I got home right when I expected. (집 앞 전치사 `at` 없음·귀가 동사 `got home`)",
+       "wrong": "Today there was no traffic, so I arrived at home as I expected.",
+       "better": "Today there was no traffic, so I got home right when I expected.",
+       "note": "집 앞 전치사 `at` 없음·귀가 동사 `got home`"
+      },
+      {
+       "raw": "I started to drive at 7:10 a.m. And I played the rock music when I started to drive. → I hit the road at 7:10 and put on some rock music. (출발·재생 구동사 대신 직역 + 일반 장르 앞 `the` 없음)",
+       "wrong": "I started to drive at 7:10 a.m. And I played the rock music when I started to drive.",
+       "better": "I hit the road at 7:10 and put on some rock music.",
+       "note": "출발·재생 구동사 대신 직역 + 일반 장르 앞 `the` 없음"
+      }
+     ],
+     "notes": [
+      "**한국어·섞임 0회 (영어만 발화 89%, 17/19)**: 19턴 내내 영어로만 자연스럽게 대화를 이어 감(최장 발화 40단어).",
+      "**스토리 묶음 복습 첫 적용 효과**: 2개 묶음(11개)을 매끄럽게 소화해 밀린 복습을 **31개 → 20개**로 줄임. `in 2 hours`(미래)를 1라운드에서 스스로 정확히 사용했고, `dropped my son off` 대명사 어순과 `which`/`because`/`so` 문장 연결도 안정적.",
+      "`c0038`(`Traffic was light, ...`)은 2라운드에선 빠졌지만 Step 3에서 `\"traffic was light this morning\"`을 자발적으로 꺼내 씀.",
+      "한 번씩 나온 작은 관찰: `came back home` → `came home`, `braces for correction` → `braces`, `discuss with the dentist` → `talk to the dentist`, `it takes just one hour`(과거 문맥에서 `it took`), `like my weekend routine` → `just my usual weekend routine`.",
+      "Step 4(Retell) 직전에 학습자가 `\"Let's wrap up.\"` 으로 마무리했고, Gemini도 요약 없이 한 문장 작별 인사로 지침을 정확히 지킴."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-20",
    "sessions": [

@@ -159,7 +159,7 @@ window.CHUNKS = [
   "situation": "치과에 가는 중이라고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-21",
+  "next": "2026-12-22",
   "watch": null
  },
  {
@@ -168,7 +168,7 @@ window.CHUNKS = [
   "situation": "아이를 치아 교정 때문에 치과에 내려 줬다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-22",
   "watch": null
  },
  {
@@ -185,8 +185,8 @@ window.CHUNKS = [
   "en": "In two hours, I have to pick him up.",
   "situation": "지금으로부터 몇 시간 뒤에 해야 할 일을 말할 때",
   "ref": "coach-my-life:12",
-  "box": 0,
-  "next": "2026-12-13",
+  "box": 1,
+  "next": "2026-12-23",
   "watch": "https://www.youtube.com/watch?v=c0krqXhinLs&t=460s"
  },
  {
@@ -213,7 +213,7 @@ window.CHUNKS = [
   "situation": "아이 치아가 고르지 못해서 치아 교정을 시작한다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-22",
   "watch": null
  },
  {
@@ -222,7 +222,7 @@ window.CHUNKS = [
   "situation": "우선 지켜본 뒤 다시 만나서 다음 단계를 정해야 할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-22",
   "watch": null
  },
  {
@@ -230,8 +230,8 @@ window.CHUNKS = [
   "en": "I drive to work every day.",
   "situation": "어떻게 출근하느냐는 말에 답할 때",
   "ref": "coach-my-life:02",
-  "box": 0,
-  "next": "2026-12-14",
+  "box": 1,
+  "next": "2026-12-23",
   "watch": null
  },
  {
@@ -239,8 +239,8 @@ window.CHUNKS = [
   "en": "My journey takes at least an hour, sometimes more.",
   "situation": "출퇴근이나 이동이 얼마나 걸리는지 말할 때",
   "ref": "JgB6-RWnV9M:03",
-  "box": 0,
-  "next": "2026-12-14",
+  "box": 1,
+  "next": "2026-12-23",
   "watch": "https://www.youtube.com/watch?v=JgB6-RWnV9M&t=141s"
  },
  {
@@ -249,7 +249,7 @@ window.CHUNKS = [
   "situation": "출근길이 평소보다 많이 막혔다고 말할 때",
   "ref": "coach-my-life:03",
   "box": 0,
-  "next": "2026-12-14",
+  "next": "2026-12-22",
   "watch": null
  },
  {
@@ -258,7 +258,7 @@ window.CHUNKS = [
   "situation": "늦은 이유를 말할 때",
   "ref": "coach-my-life:04",
   "box": 0,
-  "next": "2026-12-14",
+  "next": "2026-12-22",
   "watch": "https://www.youtube.com/watch?v=o4AkfqX94UU&t=139s"
  },
  {
@@ -267,7 +267,7 @@ window.CHUNKS = [
   "situation": "가까운 거리인데도 막혀서 오래 걸린다고 할 때",
   "ref": "DsNt7yvVKHU:04",
   "box": 0,
-  "next": "2026-12-14",
+  "next": "2026-12-22",
   "watch": "https://www.youtube.com/watch?v=DsNt7yvVKHU&t=687s"
  },
  {
@@ -276,7 +276,52 @@ window.CHUNKS = [
   "situation": "평소보다 빨리 도착했을 때",
   "ref": "coach-my-life:17",
   "box": 0,
-  "next": "2026-12-14",
+  "next": "2026-12-22",
+  "watch": null
+ },
+ {
+  "id": "c0039",
+  "en": "I got home right when I expected.",
+  "situation": "예상한 시간에 딱 맞춰 집에 도착했을 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-22",
+  "watch": null
+ },
+ {
+  "id": "c0040",
+  "en": "I timed it to avoid rush hour.",
+  "situation": "막히는 시간대를 피해 출발 시간을 맞췄다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-22",
+  "watch": null
+ },
+ {
+  "id": "c0041",
+  "en": "I hit the road at 7:10.",
+  "situation": "출근이나 이동을 위해 차로 출발했을 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-22",
+  "watch": null
+ },
+ {
+  "id": "c0042",
+  "en": "I put on some rock music.",
+  "situation": "운전할 때 음악을 틀었다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-22",
+  "watch": null
+ },
+ {
+  "id": "c0043",
+  "en": "There are plenty of parking spots at work.",
+  "situation": "회사에 주차 공간이 넉넉해서 자리 걱정이 없다고 말할 때",
+  "ref": null,
+  "box": 0,
+  "next": "2026-12-22",
   "watch": null
  }
 ];
@@ -351,6 +396,26 @@ window.META_CHUNKS = [
    "What do you mean by that?"
   ],
   "note": "What do you mean by ___? = ___가 무슨 뜻이에요?",
+  "watch": null
+ },
+ {
+  "id": "c0044",
+  "en": "Can you explain that in Korean?",
+  "situation": "설명이 잘 안 들리거나 어려워서 한국어로 설명해 달라고 할 때",
+  "alt": [
+   "Could you explain that more simply in Korean?"
+  ],
+  "note": "학습 중 바로 꺼내 쓰는 질문 표현(치트시트)",
+  "watch": null
+ },
+ {
+  "id": "c0045",
+  "en": "Could you give me a hint about last time's story?",
+  "situation": "지난 이야기가 기억 안 나서 힌트를 요청할 때",
+  "alt": [
+   "Can you remind me what we talked about last time?"
+  ],
+  "note": "hint about + 주제 (of 보다 자연스러움, 치트시트)",
   "watch": null
  }
 ];
