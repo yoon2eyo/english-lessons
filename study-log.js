@@ -2,23 +2,33 @@
 window.STUDY_LOG = {
  "errors": [
   {
-   "pattern": "현재 기준 시간 (after 2 hours → in two hours / two hours later)",
-   "count": 2,
-   "correct": 1,
-   "wrong": "picked him up after 2 hours",
-   "better": "picked him up two hours later (Step 2 미래 시점 `in 2 hours`는 정확히 사용)",
-   "first": "2026-12-12",
-   "recent": "2026-12-21",
+   "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
+   "count": 3,
+   "correct": 3,
+   "wrong": "I can work home / on my home / in the weekdays",
+   "better": "work from home / on weekdays",
+   "first": "2026-12-16",
+   "recent": "2026-12-23",
    "status": "진행"
   },
   {
-   "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
+   "pattern": "현재 기준 시간 (after 2 hours → in two hours / two hours later)",
+   "count": 2,
+   "correct": 4,
+   "wrong": "picked him up after 2 hours",
+   "better": "picked him up two hours later (2026-12-23 `in two hours` 3회 자발적 정확 사용)",
+   "first": "2026-12-12",
+   "recent": "2026-12-23",
+   "status": "진행"
+  },
+  {
+   "pattern": "집 앞 전치사·귀가 동사 (arrived at home / came back home → got home / came home)",
    "count": 2,
    "correct": 2,
-   "wrong": "At dinner, we ate Korean kimchi stew with rice.",
-   "better": "We had kimchi stew and rice for dinner.",
-   "first": "2026-12-16",
-   "recent": "2026-12-20",
+   "wrong": "my son will come back home / my wife comes back home",
+   "better": "my son gets home / when my wife gets home (Retell·Feedback에서 `gets home` 정확 사용)",
+   "first": "2026-12-21",
+   "recent": "2026-12-23",
    "status": "진행"
   },
   {
@@ -62,13 +72,53 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "집 앞 전치사·귀가 동사 (arrived at home / came back home → got home / came home)",
+   "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
+   "count": 1,
+   "correct": 6,
+   "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
+   "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
+   "first": "2026-12-11",
+   "recent": "2026-12-23",
+   "status": "진행"
+  },
+  {
+   "pattern": "식사 명사 앞 불필요한 관사 (have a lunch/dinner → have lunch/dinner)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "we will have a lunch/dinner together",
+   "better": "we'll have lunch/dinner together (Retell 2에서 바로 교정)",
+   "first": "2026-12-23",
+   "recent": "2026-12-23",
+   "status": "진행"
+  },
+  {
+   "pattern": "부사 almost 위치·골프 거리 직역 (almost practice / send a ball more distance → practice almost every day / hit the ball farther)",
    "count": 1,
    "correct": 0,
-   "wrong": "I arrived at home as I expected.",
-   "better": "I got home right when I expected.",
-   "first": "2026-12-21",
-   "recent": "2026-12-21",
+   "wrong": "I almost practice golf every day... to send a ball more distance",
+   "better": "I practice golf almost every day... to hit the ball farther",
+   "first": "2026-12-23",
+   "recent": "2026-12-23",
+   "status": "진행"
+  },
+  {
+   "pattern": "원격 접속 구동사 대신 직역 (work on remote / remote the computer → remote into my office computer)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "I have to work on remote. I can remote the computer in my office",
+   "better": "I have to remote into my office computer (Feedback에서 정확 사용)",
+   "first": "2026-12-23",
+   "recent": "2026-12-23",
+   "status": "진행"
+  },
+  {
+   "pattern": "오늘 아침 직역 (today morning → this morning)",
+   "count": 1,
+   "correct": 0,
+   "wrong": "Today morning is very peaceful, so I don't feel any annoying",
+   "better": "This morning is really peaceful, and nothing has annoyed me",
+   "first": "2026-12-23",
+   "recent": "2026-12-23",
    "status": "진행"
   },
   {
@@ -220,19 +270,57 @@ window.STUDY_LOG = {
    "first": "2026-12-11",
    "recent": "2026-12-11",
    "status": "진행"
-  },
-  {
-   "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
-   "count": 1,
-   "correct": 5,
-   "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
-   "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
-   "first": "2026-12-11",
-   "recent": "2026-12-11",
-   "status": "진행"
   }
  ],
  "days": [
+  {
+   "date": "2026-12-23",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-23-1.txt) / 새 표현 0개(후보 6개 적립) / 복습 good 0 · hard 7 · again 1 (스토리 묶음 2개: `morning-drive`, `golf-swing`)",
+      "학습자 발화 27회: 한국어만 0 / 섞임 0 / 영어만 25 / 따라 말하기만 2 (최장 발화 110단어)"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 차로 1시간 걸리는 출근길에서 막히는 시간을 피하려고 일찍 일어나 30분 정도 아낀다는 이야기를 다시 말했다.",
+      "복습 스토리 묶음(`morning-drive`, `golf-swing`):",
+      "출근길: 평일에 차로 출근하며 유튜브로 뉴스·음악을 들어 스트레스를 풀고, 회사에 주차 자리가 넉넉해 주차 걱정이 없다고 말했다.",
+      "골프: 거의 매일 아파트 단지 스크린골프장에서 연습하고, 요즘 비거리를 늘리려고 스윙 궤도를 바꾸고 있어 쉽지 않다고 말했다.",
+      "오늘 이야기(쉬는 날 루틴): 오늘은 쉬는 날이라 늦잠을 자고 간식을 먹으며 편하게 쉬었다. 두 시간 뒤 아들이 돌아오면 라면을 끓이거나 집 앞 갈비집에 가서 점심을 먹고, 이후 골프를 치러 갈 계획이다. 저녁에 아내가 돌아오면 함께 저녁을 먹고, 식사 뒤에는 회사 PC에 원격 접속해 코딩·설계 작업을 마무리하고 동료와 공유할 예정이다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "we will have a lunch/dinner together → we'll have lunch/dinner together (식사 명사 앞 불필요한 관사 `a` — Retell 2에서 바로 교정)",
+       "wrong": "we will have a lunch/dinner together",
+       "better": "we'll have lunch/dinner together",
+       "note": "식사 명사 앞 불필요한 관사 `a` — Retell 2에서 바로 교정"
+      },
+      {
+       "raw": "I have to work on remote. I can remote the computer in my office, so I can work home. → I have to remote into my office computer to work from home. (원격 접속 구동사 `remote into` + 기간·식사·장소 전치사 `from home` — Feedback에서 정확 사용)",
+       "wrong": "I have to work on remote. I can remote the computer in my office, so I can work home.",
+       "better": "I have to remote into my office computer to work from home.",
+       "note": "원격 접속 구동사 `remote into` + 기간·식사·장소 전치사 `from home` — Feedback에서 정확 사용"
+      },
+      {
+       "raw": "I almost practice golf every day... to send a ball more distance → I practice golf almost every day... to hit the ball farther. (부사 `almost` 위치 + 골프 거리 직역)",
+       "wrong": "I almost practice golf every day... to send a ball more distance",
+       "better": "I practice golf almost every day... to hit the ball farther.",
+       "note": "부사 `almost` 위치 + 골프 거리 직역"
+      }
+     ],
+     "notes": [
+      "**한국어·섞임 0회 (영어만 발화 93%, 25/27)**: 27턴 전부를 영어로만 이어 갔고, 최장 발화가 **110단어**(직전 40단어)까지 크게 늘었다.",
+      "**이전 오류 개선 확인**: `in two hours` 를 3회 모두 자발적으로 정확히 사용했고, `gets home` 도 Retell 1·2·Feedback에서 모두 자연스럽게 구사했다. Retell 1에서 나왔던 `have a lunch/dinner` 도 Retell 2에서 바로 `have lunch/dinner` 로 스스로 고쳤다.",
+      "**후보 6개 적립**: 복습 대기(36개, 오늘 8개 채점 후 `2026-12-23` 이하 28개)가 남아 있어 [candidates.md](../data/candidates.md)에 적립하고 여유가 생기면 등록한다.",
+      "한 번씩 나온 작은 관찰: `in the bad case` → `when traffic is bad`, `to the company` → `to work`, `in the weekdays` → `on weekdays`, `there is no worry about parking` → `I don't have to worry about parking`, `Today morning` → `This morning`, `I don't feel any annoying` → `nothing has annoyed me`, `plan to do today` → `plan for today`, STT가 `\"my son\"` 을 `\"my thumb\"` 으로 오인식.",
+      "Gemini 지침 점검: Step 1–5와 보강 2개 상한, 즉시 교정+이유, 끝인사 1문장(요약 없음) 모두 잘 지킴."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-21",
    "sessions": [

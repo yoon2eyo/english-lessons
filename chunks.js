@@ -5,8 +5,8 @@ window.CHUNKS = [
   "en": "My game was way off today.",
   "situation": "매일 치는 골프가 오늘따라 유난히 안 맞았을 때",
   "ref": null,
-  "box": 1,
-  "next": "2026-12-18",
+  "box": 0,
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -195,7 +195,7 @@ window.CHUNKS = [
   "situation": "집 아파트 단지 안에 편의시설이 있어서 편하다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -204,7 +204,7 @@ window.CHUNKS = [
   "situation": "다른 걸 시도해 보다가 결국 원래 하던 방식·스윙을 유지하기로 했을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -285,7 +285,7 @@ window.CHUNKS = [
   "situation": "예상한 시간에 딱 맞춰 집에 도착했을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-22",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -294,7 +294,7 @@ window.CHUNKS = [
   "situation": "막히는 시간대를 피해 출발 시간을 맞췄다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-22",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -303,7 +303,7 @@ window.CHUNKS = [
   "situation": "출근이나 이동을 위해 차로 출발했을 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-22",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -312,7 +312,7 @@ window.CHUNKS = [
   "situation": "운전할 때 음악을 틀었다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-22",
+  "next": "2026-12-24",
   "watch": null
  },
  {
@@ -321,7 +321,7 @@ window.CHUNKS = [
   "situation": "회사에 주차 공간이 넉넉해서 자리 걱정이 없다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-22",
+  "next": "2026-12-24",
   "watch": null
  }
 ];
