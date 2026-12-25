@@ -89,7 +89,7 @@ window.STUDY_LOG = {
    "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated. (2026-12-25 최장 125단어 연속 발화)",
    "first": "2026-12-11",
    "recent": "2026-12-25",
-   "status": "진행"
+   "status": "해결"
   },
   {
    "pattern": "구동사 대명사 어순 (dropped him off)",
@@ -348,6 +348,15 @@ window.STUDY_LOG = {
       "**작은 관찰(1회)**: `There are a good shopping mall` → `There's a good shopping mall`(Retell 1에서는 `There is a good mall`로 맞게 씀), `After in 2 hours` → `two hours later`, `we have lunch together home` → `we come home and have lunch together`, `get some ready` → `get something ready`.",
       "**Gemini 지침 개선 제안 후보**: 음성 인식이 같은 단어를 두 번 이상 오인식할 때 계속 따라 말하게 하지 말고 바로 다음으로 넘어가도록 `prompts/gemini-template.md`에 한 줄 추가할지 학습자 확인 필요."
      ]
+    },
+    {
+     "title": "주간 회고 (2주차: 2026-12-19 ~ 2026-12-25)",
+     "summary": [],
+     "story": [],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [],
+     "notes": []
     }
    ]
   },

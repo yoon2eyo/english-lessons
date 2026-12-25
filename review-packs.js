@@ -121,7 +121,7 @@ window.REVIEW_PACKS = [
     "en": "Do you have any plans this weekend?",
     "situation": "에둘러 상대 일정을 물을 때",
     "box": 0,
-    "next": "2026-12-17",
+    "next": "2026-12-26",
     "watch": "https://www.youtube.com/watch?v=-SnSgKYIKOM&t=356s"
    },
    {
@@ -129,7 +129,7 @@ window.REVIEW_PACKS = [
     "en": "Tomorrow I can sleep in.",
     "situation": "다음 날 일정이 없어 늦게까지 잘 수 있을 때",
     "box": 0,
-    "next": "2026-12-17",
+    "next": "2026-12-26",
     "watch": "https://www.youtube.com/watch?v=iGBRqzBtcHY&t=1627s"
    },
    {
@@ -137,7 +137,7 @@ window.REVIEW_PACKS = [
     "en": "I try to spend time with my son on weekends.",
     "situation": "바쁜 평일 대신 주말을 어떻게 쓰는지 말할 때",
     "box": 0,
-    "next": "2026-12-21",
+    "next": "2026-12-26",
     "watch": "https://www.youtube.com/watch?v=HzaVgCPDOeE&t=1394s"
    },
    {
@@ -145,7 +145,7 @@ window.REVIEW_PACKS = [
     "en": "I drop my son off at his academy and pick him up every day.",
     "situation": "매일 아이를 학원에 태워다 주고 끝나면 데려오는 일상을 말할 때",
     "box": 1,
-    "next": "2026-12-14",
+    "next": "2026-12-27",
     "watch": "https://www.youtube.com/watch?v=AlSs5ECMqLQ&t=1812s"
    },
    {
@@ -153,7 +153,7 @@ window.REVIEW_PACKS = [
     "en": "It feels like my weekend routine.",
     "situation": "매 주말 반복되는 일과 같다고 말할 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-26",
     "watch": null
    }
   ]
@@ -213,7 +213,7 @@ window.REVIEW_PACKS = [
   "topic": "컨디션·건강",
   "emoji": "🩺",
   "title": "몸이 안 좋고 뻐근한 날",
-  "skeleton": "Pretend you're having a rough health day. Tell me how your body feels overall, what hurts (your head and your back), what you think caused it (illness and bad sleep), and finish with the advice a friend would give you.",
+  "skeleton": "Pretend you're having a bad day when your body feels terrible. Tell me how your body feels overall, what hurts (your head and your back), what you think caused it (illness and bad sleep), and finish with the advice a friend would give you.",
   "model_en": "I feel a bit off today—honestly, I'm not feeling well today. I have a headache, and my back is killing me because I think I slept wrong. On top of that, I think I'm coming down with a cold. My friend told me, 'You should go see a doctor.'",
   "items": [
    {
@@ -286,8 +286,8 @@ window.REVIEW_PACKS = [
     "id": "c0001",
     "en": "My game was way off today.",
     "situation": "매일 치는 골프가 오늘따라 유난히 안 맞았을 때",
-    "box": 1,
-    "next": "2026-12-18",
+    "box": 0,
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -295,7 +295,7 @@ window.REVIEW_PACKS = [
     "en": "The screen golf place is right in my apartment complex.",
     "situation": "집 아파트 단지 안에 편의시설이 있어서 편하다고 말할 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -303,7 +303,7 @@ window.REVIEW_PACKS = [
     "en": "I decided to just stick with what I have.",
     "situation": "다른 걸 시도해 보다가 결국 원래 하던 방식·스윙을 유지하기로 했을 때",
     "box": 0,
-    "next": "2026-12-13",
+    "next": "2026-12-24",
     "watch": null
    }
   ]
@@ -321,7 +321,7 @@ window.REVIEW_PACKS = [
     "en": "I got home right when I expected.",
     "situation": "예상한 시간에 딱 맞춰 집에 도착했을 때",
     "box": 0,
-    "next": "2026-12-22",
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -329,7 +329,7 @@ window.REVIEW_PACKS = [
     "en": "I timed it to avoid rush hour.",
     "situation": "막히는 시간대를 피해 출발 시간을 맞췄다고 말할 때",
     "box": 0,
-    "next": "2026-12-22",
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -337,7 +337,7 @@ window.REVIEW_PACKS = [
     "en": "I hit the road at 7:10.",
     "situation": "출근이나 이동을 위해 차로 출발했을 때",
     "box": 0,
-    "next": "2026-12-22",
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -345,7 +345,7 @@ window.REVIEW_PACKS = [
     "en": "I put on some rock music.",
     "situation": "운전할 때 음악을 틀었다고 말할 때",
     "box": 0,
-    "next": "2026-12-22",
+    "next": "2026-12-24",
     "watch": null
    },
    {
@@ -353,7 +353,7 @@ window.REVIEW_PACKS = [
     "en": "There are plenty of parking spots at work.",
     "situation": "회사에 주차 공간이 넉넉해서 자리 걱정이 없다고 말할 때",
     "box": 0,
-    "next": "2026-12-22",
+    "next": "2026-12-24",
     "watch": null
    }
   ]
