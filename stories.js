@@ -1,6 +1,64 @@
 // tools/lesson.py 가 생성. 손으로 고치지 않는다.
 window.STORIES = [
  {
+  "id": "golf",
+  "topic": "골프",
+  "emoji": "⛳",
+  "title": "매일 치는 골프와 스윙 이야기",
+  "visual": {
+   "emojis": [
+    "⛳",
+    "🏌️‍♂️",
+    "🎯"
+   ],
+   "bg": "linear-gradient(135deg, #d3f9d8 0%, #b2f2bb 100%)"
+  },
+  "updated": "2026-12-25",
+  "paragraphs": [
+   {
+    "en": "I play golf every day. The screen golf place is right in my apartment complex, so it's super convenient and I love going there.",
+    "updated": "2026-12-11"
+   },
+   {
+    "en": "Lately I tried changing my swing path, and my game was way off, so I went back to my old swing. I lost a bit of distance, but I started hitting the ball well again, so I decided to just stick with what I have.",
+    "updated": "2026-12-12"
+   },
+   {
+    "en": "I practice golf almost every day, and lately I've been trying to change my swing path again to hit the ball farther. It hasn't been easy, and my game has been a bit off while adjusting, but I'm still working on fixing it.",
+    "updated": "2026-12-23"
+   },
+   {
+    "en": "Overall, I think I'm in pretty good shape for my age. I play golf almost every day, so I'm staying healthy.",
+    "updated": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "weekend-shopping",
+  "topic": "주말·쇼핑",
+  "emoji": "🛍️",
+  "title": "가족과 쇼핑몰 나들이와 새 키보드",
+  "visual": {
+   "emojis": [
+    "🎄",
+    "🛍️",
+    "⌨️"
+   ],
+   "bg": "linear-gradient(135deg, #ffe3e3 0%, #fff0f6 100%)"
+  },
+  "updated": "2026-12-25",
+  "paragraphs": [
+   {
+    "en": "There's a good shopping mall near my house, about 30 minutes away by car. It has plenty of parking spots and lots of stores to browse, so it's really convenient when I want to shop and spend time with my family.",
+    "updated": "2026-12-25"
+   },
+   {
+    "en": "Over the Christmas weekend, I'm going to spend time with my family at the mall to enjoy the Christmas vibe, and we'll probably all pick out a present for ourselves. I'm going to buy a new keyboard for myself—it's pretty expensive just to use at home, but I really want it because it feels great to type on. It also has lots of customizable buttons I can set up to open a browser, play videos, or open my favorite folders.",
+    "updated": "2026-12-25"
+   }
+  ]
+ },
+ {
   "id": "daily-routine",
   "topic": "하루",
   "emoji": "🚗",
@@ -41,35 +99,6 @@ window.STORIES = [
    },
    {
     "en": "On a peaceful day off recently, I slept in and relaxed at home with some snacks. My son was getting home in two hours, so lunch depended on him—we'd either make some ramen or go out to a good galbi place near our apartment. After lunch, I planned to practice golf at the screen golf place in my apartment complex while he studied in his room. When my wife got home in the evening, we'd have dinner together. After dinner, I still needed to remote into my office computer to code, design the system, and share it with my coworkers, though I can handle all of that easily from home.",
-    "updated": "2026-12-23"
-   }
-  ]
- },
- {
-  "id": "golf",
-  "topic": "골프",
-  "emoji": "⛳",
-  "title": "매일 치는 골프와 스윙 이야기",
-  "visual": {
-   "emojis": [
-    "⛳",
-    "🏌️‍♂️",
-    "🎯"
-   ],
-   "bg": "linear-gradient(135deg, #d3f9d8 0%, #b2f2bb 100%)"
-  },
-  "updated": "2026-12-23",
-  "paragraphs": [
-   {
-    "en": "I play golf every day. The screen golf place is right in my apartment complex, so it's super convenient and I love going there.",
-    "updated": "2026-12-11"
-   },
-   {
-    "en": "Lately I tried changing my swing path, and my game was way off, so I went back to my old swing. I lost a bit of distance, but I started hitting the ball well again, so I decided to just stick with what I have.",
-    "updated": "2026-12-12"
-   },
-   {
-    "en": "I practice golf almost every day, and lately I've been trying to change my swing path again to hit the ball farther. It hasn't been easy, and my game has been a bit off while adjusting, but I'm still working on fixing it.",
     "updated": "2026-12-23"
    }
   ]

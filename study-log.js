@@ -2,6 +2,26 @@
 window.STUDY_LOG = {
  "errors": [
   {
+   "pattern": "현재 기준 시간 (after 2 hours → in two hours / two hours later)",
+   "count": 3,
+   "correct": 5,
+   "wrong": "After in 2 hours, I need to pick him up",
+   "better": "Then two hours later, I pick him up (2026-12-25 Round 1 `in two hours` 정확 사용, Round 2 `After in 2 hours` 혼용)",
+   "first": "2026-12-12",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
+   "pattern": "가산명사 앞 관사 빠짐 (a good catch / on a weekday)",
+   "count": 3,
+   "correct": 0,
+   "wrong": "open browser and play video",
+   "better": "open a browser and play videos (2026-12-25 Retell 1·2 반복)",
+   "first": "2026-12-13",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
    "pattern": "기간·식사·장소 전치사 (studied 2 hours / in dinner / work at home → for two hours / for dinner / work from home)",
    "count": 3,
    "correct": 3,
@@ -12,33 +32,23 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "현재 기준 시간 (after 2 hours → in two hours / two hours later)",
-   "count": 2,
-   "correct": 4,
-   "wrong": "picked him up after 2 hours",
-   "better": "picked him up two hours later (2026-12-23 `in two hours` 3회 자발적 정확 사용)",
-   "first": "2026-12-12",
-   "recent": "2026-12-23",
-   "status": "진행"
-  },
-  {
    "pattern": "집 앞 전치사·귀가 동사 (arrived at home / came back home → got home / came home)",
    "count": 2,
-   "correct": 2,
+   "correct": 3,
    "wrong": "my son will come back home / my wife comes back home",
-   "better": "my son gets home / when my wife gets home (Retell·Feedback에서 `gets home` 정확 사용)",
+   "better": "my son gets home / when my wife gets home (2026-12-25 Step 1 `my son got home`, `my wife got home` 자발적 정확 사용)",
    "first": "2026-12-21",
-   "recent": "2026-12-23",
+   "recent": "2026-12-25",
    "status": "진행"
   },
   {
-   "pattern": "가산명사 앞 관사 빠짐 (a good catch / on a weekday)",
+   "pattern": "원격 접속 구동사 대신 직역 (work on remote / remote the computer → remote into my office computer)",
    "count": 2,
-   "correct": 0,
-   "wrong": "on weekday",
-   "better": "on a weekday",
-   "first": "2026-12-13",
-   "recent": "2026-12-16",
+   "correct": 2,
+   "wrong": "After I remote my office computer",
+   "better": "Then I remoted into my office computer (2026-12-25 Feedback #1 `I remoted into my office PC to work` 정확 사용)",
+   "first": "2026-12-23",
+   "recent": "2026-12-25",
    "status": "진행"
   },
   {
@@ -74,21 +84,61 @@ window.STUDY_LOG = {
   {
    "pattern": "짧게 끊기는 문장 (같은 말 반복 후 연결)",
    "count": 1,
-   "correct": 6,
+   "correct": 7,
    "wrong": "Today I woke up late to online meeting. Today I have an online meeting with my co-workers. So I was very frustrated.",
-   "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated.",
+   "better": "I woke up late for an online meeting with my co-workers, so I was really frustrated. (2026-12-25 최장 125단어 연속 발화)",
    "first": "2026-12-11",
-   "recent": "2026-12-23",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
+   "pattern": "구동사 대명사 어순 (dropped him off)",
+   "count": 1,
+   "correct": 5,
+   "wrong": "I dropped off him at the dentist",
+   "better": "I dropped him off at the dentist (2026-12-25 `pick him up` 2회 자발적 정확 사용)",
+   "first": "2026-12-12",
+   "recent": "2026-12-25",
    "status": "진행"
   },
   {
    "pattern": "식사 명사 앞 불필요한 관사 (have a lunch/dinner → have lunch/dinner)",
    "count": 1,
-   "correct": 1,
+   "correct": 2,
    "wrong": "we will have a lunch/dinner together",
-   "better": "we'll have lunch/dinner together (Retell 2에서 바로 교정)",
+   "better": "we'll have lunch/dinner together (2026-12-25 `had lunch/dinner` 전 구간 관사 없이 정확 사용)",
    "first": "2026-12-23",
-   "recent": "2026-12-23",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
+   "pattern": "재귀대명사 (for me → for myself)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "buy some presents for me / buy a new keyboard for me",
+   "better": "buy a new keyboard for myself (Feedback #2에서 정확 사용)",
+   "first": "2026-12-25",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
+   "pattern": "예정된 계획 시제 (will → be going to)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "Tomorrow, I will spend time... I will buy a new keyboard",
+   "better": "Tomorrow I'm going to buy a new keyboard for myself (Retell 2·Feedback #2에서 정확 사용)",
+   "first": "2026-12-25",
+   "recent": "2026-12-25",
+   "status": "진행"
+  },
+  {
+   "pattern": "영어식 동사·구동사 대신 직역 (the typing feeling is good / add function → feels great to type on / set up)",
+   "count": 1,
+   "correct": 1,
+   "wrong": "the typing feeling is really good / add some new function to the button",
+   "better": "it feels great to type on / set them up to open websites (Feedback #3 `It feels good to type on` 정확 사용)",
+   "first": "2026-12-25",
+   "recent": "2026-12-25",
    "status": "진행"
   },
   {
@@ -97,16 +147,6 @@ window.STUDY_LOG = {
    "correct": 0,
    "wrong": "I almost practice golf every day... to send a ball more distance",
    "better": "I practice golf almost every day... to hit the ball farther",
-   "first": "2026-12-23",
-   "recent": "2026-12-23",
-   "status": "진행"
-  },
-  {
-   "pattern": "원격 접속 구동사 대신 직역 (work on remote / remote the computer → remote into my office computer)",
-   "count": 1,
-   "correct": 1,
-   "wrong": "I have to work on remote. I can remote the computer in my office",
-   "better": "I have to remote into my office computer (Feedback에서 정확 사용)",
    "first": "2026-12-23",
    "recent": "2026-12-23",
    "status": "진행"
@@ -242,16 +282,6 @@ window.STUDY_LOG = {
    "status": "진행"
   },
   {
-   "pattern": "구동사 대명사 어순 (dropped him off)",
-   "count": 1,
-   "correct": 4,
-   "wrong": "I dropped off him at the dentist",
-   "better": "I dropped him off at the dentist",
-   "first": "2026-12-12",
-   "recent": "2026-12-12",
-   "status": "진행"
-  },
-  {
    "pattern": "다른 사람 먼저·주격 (me and my wife → my wife and I)",
    "count": 1,
    "correct": 0,
@@ -273,6 +303,54 @@ window.STUDY_LOG = {
   }
  ],
  "days": [
+  {
+   "date": "2026-12-25",
+   "sessions": [
+    {
+     "title": "세션 1",
+     "summary": [
+      "Gemini Live (대화 기록: data/conversations/2026-12-25-1.txt) / 새 표현 0개(후보 6개 적립) / 복습 good 0 · hard 4 · again 1 (스토리 묶음 1개 완료: `week-weekend-routine`; `health-condition`은 STT 오인식 루프로 미진행·미채점)",
+      "학습자 발화 25회: 한국어만 2 / 섞임 0 / 영어만 21 / 따라 말하기만 2 (최장 발화 125단어 — 최고 기록 경신)"
+     ],
+     "story": [
+      "지난 이야기 다시 말하기: 지난 쉬는 날 간식을 먹으며 대화하고, 아들과 점심, 아내와 저녁을 먹은 뒤 회사 컴퓨터에 원격 접속해 동료와 공유할 작업을 했다고 다시 말했다.",
+      "복습 스토리 묶음(`week-weekend-routine`): 토요일마다 아들을 수학 학원에 데려다주고 2시간 뒤 데려와 집에서 점심을 먹는 주말 루틴을 이야기했다(`Do you have any plans this weekend?`, `drop my son off` 보강).",
+      "건강 관련 한국어 발화: Pack 2 도입부에서 실제로는 나이에 비해 몸 상태가 괜찮은 편이고 거의 매일 골프를 쳐서 건강을 잘 유지하고 있다고 말했다(`in pretty good shape for my age`, `staying healthy`).",
+      "오늘 이야기(크리스마스 주말 계획): 내일 가족과 차로 30분 거리의 대형 쇼핑몰에 가서 크리스마스 분위기를 즐기고 각자 선물을 고를 예정이다. 본인은 집에서 쓰기엔 꽤 비싸지만 타건감이 좋고 브라우저·영상·자주 쓰는 폴더를 열 수 있는 커스터마이징 버튼이 많은 새 키보드를 사고 싶다고 말했다."
+     ],
+     "day_talks": [],
+     "expressions": [],
+     "corrections": [
+      {
+       "raw": "Maybe I will buy some presents for me. / Tomorrow, I want to buy a new keyboard for me. → Tomorrow I'm going to buy a new keyboard for myself. (재귀대명사 `for myself` + 예정된 계획 `be going to` — Retell 2·Feedback #2에서 정확 사용)",
+       "wrong": "Maybe I will buy some presents for me. / Tomorrow, I want to buy a new keyboard for me.",
+       "better": "Tomorrow I'm going to buy a new keyboard for myself.",
+       "note": "재귀대명사 `for myself` + 예정된 계획 `be going to` — Retell 2·Feedback #2에서 정확 사용"
+      },
+      {
+       "raw": "It's so expensive to use at home, but I want to buy it because the typing feeling is really good. → It's pretty expensive just to use at home, but I really want it because it feels great to type on. (한국어 직역 명사구 대신 영어식 동사 구문 `feels great to type on` — Feedback #3에서 정확 사용)",
+       "wrong": "It's so expensive to use at home, but I want to buy it because the typing feeling is really good.",
+       "better": "It's pretty expensive just to use at home, but I really want it because it feels great to type on.",
+       "note": "한국어 직역 명사구 대신 영어식 동사 구문 `feels great to type on` — Feedback #3에서 정확 사용"
+      },
+      {
+       "raw": "I can add some new function to the button like opening the website and playing the video... → It has lots of customizable buttons I can set up to open a browser, play videos, or open my favorite folders. (구동사 `set up` + 가산명사 관사 `a browser` / 복수 `videos` + 관계절 중복 목적어 `them` 제거)",
+       "wrong": "I can add some new function to the button like opening the website and playing the video...",
+       "better": "It has lots of customizable buttons I can set up to open a browser, play videos, or open my favorite folders.",
+       "note": "구동사 `set up` + 가산명사 관사 `a browser` / 복수 `videos` + 관계절 중복 목적어 `them` 제거"
+      }
+     ],
+     "notes": [
+      "**최장 발화 125단어 경신(직전 110단어)**: Step 4 Retell 1에서 크리스마스 주말 계획부터 쇼핑몰, 타건감·커스터마이징 키보드 이야기까지 한 호흡에 길고 매끄럽게 이어 말했다.",
+      "**이전 교정 패턴 정착 확인**: Step 1에서 `my son got home`, `my wife got home`, `we had lunch together`, `we had dinner together`를 관사 오류 없이 자발적으로 정확히 썼고, Round 1에서도 `in two hours`, `pick him up`을 자연스럽게 꺼냈다. Feedback #1–3(`remoted into`, `I'm going to buy ... for myself`, `It feels good to type on`)을 모두 기억해서 한 번에 정확히 말했다.",
+      "**후보 6개 적립**: 밀린 복습(31개)이 남아 있어 [candidates.md](../data/candidates.md)에 적립했고, 여유가 생기면 등록한다.",
+      "**Pack 2(`health-condition`) 미진행**: `\"rough health day\"`를 따라 말할 때 음성 인식이 `\"rough half day\"`로 5회 연속 오인식되면서 Gemini가 스킵하고 Step 3로 넘어갔다. 다음 세션 지침에 Pack 2가 다시 들어간다.",
+      "**작은 관찰(1회)**: `There are a good shopping mall` → `There's a good shopping mall`(Retell 1에서는 `There is a good mall`로 맞게 씀), `After in 2 hours` → `two hours later`, `we have lunch together home` → `we come home and have lunch together`, `get some ready` → `get something ready`.",
+      "**Gemini 지침 개선 제안 후보**: 음성 인식이 같은 단어를 두 번 이상 오인식할 때 계속 따라 말하게 하지 말고 바로 다음으로 넘어가도록 `prompts/gemini-template.md`에 한 줄 추가할지 학습자 확인 필요."
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-23",
    "sessions": [

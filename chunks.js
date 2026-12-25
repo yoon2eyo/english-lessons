@@ -78,7 +78,7 @@ window.CHUNKS = [
   "situation": "에둘러 상대 일정을 물을 때",
   "ref": "-SnSgKYIKOM:05",
   "box": 0,
-  "next": "2026-12-17",
+  "next": "2026-12-26",
   "watch": "https://www.youtube.com/watch?v=-SnSgKYIKOM&t=356s"
  },
  {
@@ -87,7 +87,7 @@ window.CHUNKS = [
   "situation": "다음 날 일정이 없어 늦게까지 잘 수 있을 때",
   "ref": "iGBRqzBtcHY:07",
   "box": 0,
-  "next": "2026-12-17",
+  "next": "2026-12-26",
   "watch": "https://www.youtube.com/watch?v=iGBRqzBtcHY&t=1627s"
  },
  {
@@ -105,7 +105,7 @@ window.CHUNKS = [
   "situation": "바쁜 평일 대신 주말을 어떻게 쓰는지 말할 때",
   "ref": "coach-my-life:40",
   "box": 0,
-  "next": "2026-12-21",
+  "next": "2026-12-26",
   "watch": "https://www.youtube.com/watch?v=HzaVgCPDOeE&t=1394s"
  },
  {
@@ -141,7 +141,7 @@ window.CHUNKS = [
   "situation": "매일 아이를 학원에 태워다 주고 끝나면 데려오는 일상을 말할 때",
   "ref": "coach-my-life:25",
   "box": 1,
-  "next": "2026-12-14",
+  "next": "2026-12-27",
   "watch": "https://www.youtube.com/watch?v=AlSs5ECMqLQ&t=1812s"
  },
  {
@@ -177,7 +177,7 @@ window.CHUNKS = [
   "situation": "매 주말 반복되는 일과 같다고 말할 때",
   "ref": null,
   "box": 0,
-  "next": "2026-12-13",
+  "next": "2026-12-26",
   "watch": null
  },
  {
